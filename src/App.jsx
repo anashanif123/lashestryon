@@ -5,6 +5,7 @@ import LashMapEditor from "./components/LashMapEditor.jsx";
 import CompareAll from "./components/CompareAll.jsx";
 import SendLook from "./components/SendLook.jsx";
 import Landing from "./components/Landing.jsx";
+import ContactForm, { CONTACT_EMAIL } from "./components/ContactForm.jsx";
 import { analyseEyes } from "./lib/eyeShape.js";
 import { LASH_STYLES, DEFAULT_ADJUSTMENTS, LASH_COLORS, accentText, safeStyle, specText } from "./lib/lashStyles.js";
 import { getEyes } from "./lib/eyeGeometry.js";
@@ -265,6 +266,8 @@ export default function App() {
   const [looks, setLooks] = useState(() => loadLooks());
   const [tab, setTab] = useState("styles"); // styles | map | finish | saved
   const [sendOpen, setSendOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const closeContact = useCallback(() => setContactOpen(false), []);
   const [toast, setToast] = useState("");
 
   const canvasRef = useRef(null);
@@ -746,6 +749,11 @@ export default function App() {
               {!EMBED && <div className="brand-sub">Virtual lash try-on</div>}
             </div>
           </div>
+          {!EMBED && (
+            <button type="button" className="ghost-btn btn-sm" onClick={() => setContactOpen(true)}>
+              Contact
+            </button>
+          )}
         </header>
       )}
 
@@ -1111,11 +1119,16 @@ export default function App() {
           <span>{SALON_NAME}</span>
           <span>Your photo is processed on your device and never uploaded.</span>
           <span className="footer-contact">
-            Want this try-on for your salon, or have a question? Email{" "}
-            <a href="mailto:anashanifdev@gmail.com?subject=Lash%20Try-On">anashanifdev@gmail.com</a>
+            Want this try-on for your salon, or have a question?{" "}
+            <button type="button" className="link-btn" onClick={() => setContactOpen(true)}>
+              Send us a message
+            </button>{" "}
+            or email <a href={`mailto:${CONTACT_EMAIL}?subject=Lash%20Try-On`}>{CONTACT_EMAIL}</a>
           </span>
         </footer>
       )}
+
+      <ContactForm open={contactOpen} onClose={closeContact} />
 
       {toast && (
         <div className="toast" role="status">

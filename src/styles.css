@@ -711,6 +711,24 @@ select.text-input { appearance: auto; }
 .modal-sheet .send-look { background: none; border: none; padding: 0; }
 .modal-sheet .send-look h2 { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 0; }
 .modal-sheet .step-no { display: none; }
+/* Contact form */
+.contact-form, .contact-done { display: grid; gap: 14px; }
+.contact-head { display: grid; gap: 4px; padding-right: 52px; }
+.contact-head h2, .contact-done h2 { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.contact-head p, .contact-done p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.field-error { font-size: 13px; font-weight: 600; color: #b3261e; margin: 0; }
+.field-error a { color: inherit; }
+.text-input[aria-invalid="true"] { border-color: #b3261e; }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-submit { width: 100%; margin-top: 4px; }
+.contact-alt { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.contact-alt a { color: var(--accent); font-weight: 600; }
+.contact-done { justify-items: center; text-align: center; padding: 18px 4px 6px; }
+.contact-check {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.5l4.5-5' fill='none' stroke='%238c3b5e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 30px no-repeat;
+}
+.site-footer .footer-contact .link-btn { display: inline; font-size: inherit; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(24px); } }
 @media (prefers-reduced-motion: reduce) {
   .stage-style, .sheet-body > *, .takeover, .modal, .modal-sheet { animation: none; }
