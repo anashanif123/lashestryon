@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 
 // Messages go through EmailJS (https://www.emailjs.com) using its REST API, so no extra package is needed.
 // Set these three in Vercel > Project > Settings > Environment Variables, then redeploy.
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+// EmailJS public IDs (safe to ship in the browser). Vercel env vars override them.
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_yz3226x";
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_bugqhmc";
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "_l1e785XeQUJdbpfB";
 export const CONTACT_EMAIL = "anashanifdev@gmail.com";
 const READY = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
