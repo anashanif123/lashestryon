@@ -58,6 +58,34 @@ const STEPS = [
   { title: "Book with confidence", text: "Save the look and send it to your lash artist, lash map included." },
 ];
 
+// Shown on the page and repeated as FAQ structured data in index.html; keep the two in step.
+export const FAQ = [
+  {
+    q: "What is a virtual lash try-on?",
+    a: "It draws lash extension styles onto your own selfie, so you can see classic, hybrid and volume sets on your eyes before you book an appointment.",
+  },
+  {
+    q: "Is my photo uploaded anywhere?",
+    a: "No. The photo is read and drawn on in your own browser. Nothing is sent to a server, and nothing is kept after you close the page.",
+  },
+  {
+    q: "What is the difference between classic, hybrid and volume lashes?",
+    a: "Classic puts one extension on each natural lash for a soft, natural look. Volume uses a small fan of fine lashes on each one for a fuller look, and hybrid mixes the two.",
+  },
+  {
+    q: "What is a lash map?",
+    a: "A lash map is the plan your lash artist follows: the length in millimetres at each point along the eye, plus the curl and thickness. You can change it here and take it to your appointment.",
+  },
+  {
+    q: "Is it free?",
+    a: "Yes. Trying styles, adjusting the lash map and saving your look are free, with no sign-up.",
+  },
+  {
+    q: "Can I add the try-on to my lash salon's website?",
+    a: "Yes. Salons can have their own version with their name, colours and lash menu. Use the contact form on this page to ask.",
+  },
+];
+
 export default function Landing({ styles, salonName, notice, onUpload, onCamera, onPickStyle, dropProps, dragOver }) {
   return (
     <div className="landing">
@@ -192,6 +220,20 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
           <li>Soft daylight, no strong shadows</li>
           <li>No glasses, and your face filling most of the photo</li>
         </ul>
+      </section>
+
+      <section className="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" className="section-title">
+          Questions about lash try-on
+        </h2>
+        <dl className="faq-list">
+          {(salonName === "Lash Try-On" ? FAQ : FAQ.slice(0, -1)).map((f) => (
+            <div key={f.q} className="faq-item">
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </div>
   );
