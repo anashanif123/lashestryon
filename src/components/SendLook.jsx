@@ -70,7 +70,7 @@ export default function SendLook({ style, finish, hasPhoto, onSaveImage }) {
     : null;
 
   return (
-    <section className="panel-section send-look" aria-labelledby="send-look-title">
+    <section id="send-look" className="panel-section send-look" aria-labelledby="send-look-title">
       <h2 id="send-look-title">
         <span className="step-no">4</span> Send this look to {SALON_NAME}
       </h2>
