@@ -70,13 +70,28 @@ export default function SetupPage() {
     <div className="app setup">
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <path d="M6 22c4-6 9-9 14-9s10 3 14 9c-4 6-9 9-14 9s-10-3-14-9z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="20" cy="22" r="4.6" fill="currentColor" />
+              <path
+                d="M9 17.5 6.5 14M13 14.6 11.6 10.6M17.6 13.1 17 8.8M22.4 13.1 23 8.8M27 14.6l1.4-4M31 17.5l2.5-3.5"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
           <div>
             <div className="brand-name">Set up your try-on</div>
             <div className="brand-sub">Your own link and website code</div>
           </div>
         </div>
       </header>
+      <p className="setup-intro">
+        Fill in your salon's details and your own try-on link and website code appear, ready to copy. Nothing is saved
+        on a server: everything lives in the link.
+      </p>
 
       <main className="setup-layout">
         <section className="panel">

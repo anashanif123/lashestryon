@@ -4,14 +4,26 @@ import Adjustments from "./components/Adjustments.jsx";
 import LashMapEditor from "./components/LashMapEditor.jsx";
 import CompareAll from "./components/CompareAll.jsx";
 import SendLook from "./components/SendLook.jsx";
-import SalonProof from "./components/SalonProof.jsx";
+import Landing from "./components/Landing.jsx";
 import { analyseEyes } from "./lib/eyeShape.js";
 import { LASH_STYLES, DEFAULT_ADJUSTMENTS, LASH_COLORS, accentText, safeStyle, specText } from "./lib/lashStyles.js";
 import { getEyes } from "./lib/eyeGeometry.js";
 import { drawLashes, drawDebugPoints, drawMapGuide } from "./lib/lashRenderer.js";
 import { getLandmarker, preloadLandmarker, detectImage, detectVideoFrame, setVideoMode } from "./lib/faceLandmarker.js";
 import { loadLooks, storeLooks } from "./lib/savedLooks.js";
-import { ACCENT, BOOKING_URL, DEMO, DEMO_CONTACT, EMBED, MAX_PHOTO_SIDE, ONLY_STYLES, SALON_NAME, START_STYLE } from "./config.js";
+import {
+  ACCENT,
+  BOOKING_URL,
+  DEMO,
+  DEMO_CONTACT,
+  EMBED,
+  MAX_PHOTO_SIDE,
+  ONLY_STYLES,
+  SALON_EMAIL,
+  SALON_NAME,
+  SALON_WHATSAPP,
+  START_STYLE,
+} from "./config.js";
 
 // ---------- drawing helpers ----------
 
@@ -583,63 +595,112 @@ export default function App() {
   const colourLabel = LASH_COLORS.find((c) => c.id === adj.color)?.label;
   const accent = accentText(adj);
 
+  const dropProps = {
+    onDragOver: (e) => {
+      e.preventDefault();
+      setDragOver(true);
+    },
+    onDragLeave: () => setDragOver(false),
+    onDrop: (e) => {
+      e.preventDefault();
+      setDragOver(false);
+      handleFile(e.dataTransfer.files?.[0]);
+    },
+  };
+  const canSendLook = !!(SALON_WHATSAPP || SALON_EMAIL || DEMO);
+  const photoReady = mode === "photo" && !!landmarks;
+
+  function scrollToSend() {
+    const el = document.getElementById("send-look");
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => el.querySelector("input")?.focus({ preventScroll: true }), 500);
+  }
+
+  const notice = (status.type === "error" || status.type === "warn") && (
+    <div className={`notice notice-${status.type} notice-row`} role="alert">
+      <svg className="notice-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <span>{status.message}</span>
+      {status.retry && (
+        <button type="button" className="secondary-btn notice-btn" onClick={retry}>
+          Try again
+        </button>
+      )}
+    </div>
+  );
+
+  const progress = (() => {
+    const m = /(\d+)%/.exec(status.message || "");
+    return m ? Number(m[1]) : null;
+  })();
+
   return (
-    <div className={`app${EMBED ? " is-embed" : ""}`}>
+    <div className={`app${EMBED ? " is-embed" : ""}${showStage ? " is-working" : " is-start"}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       {DEMO && (
         <div className="demo-banner" role="note">
-          Sample try-on made for {SALON_NAME}. Want it on your website or Instagram?{" "}
-          <a href={`mailto:${DEMO_CONTACT}?subject=${encodeURIComponent(`Lash try-on for ${SALON_NAME}`)}`}>Get in touch</a>
+          <span>Sample try-on made for {SALON_NAME}.</span>{" "}
+          <span>
+            Want it on your website or Instagram?{" "}
+            <a href={`mailto:${DEMO_CONTACT}?subject=${encodeURIComponent(`Lash try-on for ${SALON_NAME}`)}`}>
+              Get in touch
+            </a>
+          </span>
         </div>
       )}
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true" />
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <path d="M6 22c4-6 9-9 14-9s10 3 14 9c-4 6-9 9-14 9s-10-3-14-9z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="20" cy="22" r="4.6" fill="currentColor" />
+              <path
+                d="M9 17.5 6.5 14M13 14.6 11.6 10.6M17.6 13.1 17 8.8M22.4 13.1 23 8.8M27 14.6l1.4-4M31 17.5l2.5-3.5"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
           <div>
             <div className="brand-name">{SALON_NAME}</div>
             {!EMBED && <div className="brand-sub">Virtual lash try-on</div>}
           </div>
         </div>
         {showStage && (
-          <button type="button" className="ghost-btn" onClick={reset}>
+          <button type="button" className="ghost-btn btn-sm" onClick={reset}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             Start again
           </button>
         )}
       </header>
 
-      <main className="layout">
-        <section className={`stage-col${showAll ? " is-grid" : ""}`}>
-          {!showStage ? (
-            <div
-              className={`dropzone${dragOver ? " is-over" : ""}`}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragOver(true);
-              }}
-              onDragLeave={() => setDragOver(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDragOver(false);
-                handleFile(e.dataTransfer.files?.[0]);
-              }}
-            >
-              <h1>See your lashes before you book</h1>
-              <p>
-                Upload a front-facing photo or use your camera. Try {styles.length} styles in real millimetres, fine-tune
-                the lash map, and save the look for your appointment.
-              </p>
-              <div className="cta-row">
-                <button type="button" className="primary-btn" onClick={chooseFile}>
-                  Upload a photo
-                </button>
-                <button type="button" className="secondary-btn" onClick={startCamera}>
-                  Use camera
-                </button>
-              </div>
-              <p className="hint">Tip: face the camera, eyes open, good light, no glasses.</p>
-            </div>
-          ) : (
-            <>
-              <div className={`stage${showAll ? " is-hidden" : ""}`}>
+      <main id="main" tabIndex={-1}>
+        {!showStage ? (
+          <Landing
+            styles={styles}
+            salonName={SALON_NAME}
+            notice={notice}
+            onUpload={chooseFile}
+            onCamera={startCamera}
+            onPickStyle={(id) => {
+              chooseStyle(id);
+              chooseFile();
+            }}
+            dropProps={dropProps}
+            dragOver={dragOver}
+          />
+        ) : (
+          <div className="layout">
+            <section className={`stage-col${showAll ? " is-grid" : ""}`} aria-label="Your try-on">
+              <div className={`stage${showAll ? " is-hidden" : ""}`} {...dropProps}>
                 <canvas
                   ref={canvasRef}
                   className={`stage-canvas${compare ? " is-comparing" : ""}`}
@@ -655,292 +716,371 @@ export default function App() {
                   onPointerCancel={() => (dragging.current = false)}
                 />
                 {busy && (
-                  <div className="overlay">
-                    <span className="spinner" aria-hidden="true" />
-                    <span>{status.message}</span>
+                  <div className="overlay" role="status" aria-live="polite">
+                    <div className="overlay-card">
+                      <span className="loader-eye" aria-hidden="true" />
+                      <span className="overlay-text">{status.message.replace(/\s*\d+%$/, "")}</span>
+                      <span className="progress" aria-hidden="true">
+                        <span
+                          className={`progress-bar${progress == null ? " is-indeterminate" : ""}`}
+                          style={progress == null ? undefined : { transform: `scaleX(${progress / 100})` }}
+                        />
+                      </span>
+                    </div>
                   </div>
                 )}
+                {hasResult && !busy && (
+                  <div className="stage-hud">
+                    {photoReady ? (
+                      <div className="segmented" role="group" aria-label="View">
+                        {VIEWS.map((v) => (
+                          <button
+                            key={v.id}
+                            type="button"
+                            className={view === v.id ? "is-active" : ""}
+                            aria-pressed={view === v.id}
+                            onClick={() => setView(v.id)}
+                          >
+                            {v.label}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <span />
+                    )}
+                    <button
+                      type="button"
+                      className={`hud-btn${compare ? " is-active" : ""}`}
+                      aria-pressed={compare}
+                      onClick={() => setCompare((v) => !v)}
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M12 3v18M8 7H5v10h3m8-10h3v10h-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Before / after
+                    </button>
+                  </div>
+                )}
+                {compare && hasResult && !busy && <span className="drag-hint">Drag across the photo to compare</span>}
               </div>
-              {showAll && mode === "photo" && photo && landmarks && (
-                <CompareAll
-                  styles={styles}
-                  photo={photo}
-                  landmarks={landmarks}
-                  adj={adj}
-                  activeId={styleId}
-                  recommended={recommended}
-                  onPick={(id) => {
-                    chooseStyle(id);
-                    setShowAll(false);
-                  }}
-                />
-              )}
-            </>
-          )}
-
-          {(status.type === "error" || status.type === "warn") && (
-            <div className={`notice notice-${status.type} notice-row`} role="alert">
-              <span>{status.message}</span>
-              {status.retry && (
-                <button type="button" className="secondary-btn notice-btn" onClick={retry}>
-                  Try again
-                </button>
-              )}
-            </div>
-          )}
-          {smallFace && (
-            <p className="notice notice-warn">
-              Your face is quite small in this photo. For the most realistic preview, use a closer photo.
-            </p>
-          )}
-
-          {showStage && hasResult && !showAll && (
-            <div className="spec-card">
-              <div>
-                <div className="spec-name">{style.name}</div>
-                <div className="spec-line">{specText(style)}</div>
-                <div className="spec-line">
-                  {colourLabel}
-                  {accent ? ` · ${accent}` : ""}
-                  {adj.lower ? " · Bottom lashes" : ""}
+              {showAll && photoReady && (
+                <div className="all-styles">
+                  <div className="section-head">
+                    <div>
+                      <h2 className="section-title">All styles on you</h2>
+                      <p>Tap one to keep it.</p>
+                    </div>
+                    <button type="button" className="ghost-btn btn-sm" onClick={() => setShowAll(false)}>
+                      Back to photo
+                    </button>
+                  </div>
+                  <CompareAll
+                    styles={styles}
+                    photo={photo}
+                    landmarks={landmarks}
+                    adj={adj}
+                    activeId={styleId}
+                    recommended={recommended}
+                    onPick={(id) => {
+                      chooseStyle(id);
+                      setShowAll(false);
+                    }}
+                  />
                 </div>
-              </div>
-              <div className="spec-actions">
-                <button type="button" className="secondary-btn" onClick={saveLook}>
-                  ♡ Save look
-                </button>
-                {bookHref && (
-                  <a className="primary-btn spec-book" href={bookHref} target="_blank" rel="noreferrer">
-                    Book this look
-                  </a>
+              )}
+
+              {notice}
+              {smallFace && (
+                <p className="notice notice-warn">
+                  Your face is quite small in this photo. For the most realistic preview, use a closer photo.
+                </p>
+              )}
+
+              {hasResult && !showAll && (
+                <div className="spec-card">
+                  <div className="spec-text">
+                    <div className="spec-kicker">Your look</div>
+                    <div className="spec-name">{style.name}</div>
+                    <div className="spec-line spec-map">{specText(style)}</div>
+                    <div className="spec-line">
+                      {colourLabel}
+                      {accent ? ` · ${accent}` : ""}
+                      {adj.lower ? " · Bottom lashes" : ""}
+                    </div>
+                  </div>
+                  <div className="spec-actions">
+                    <button type="button" className="secondary-btn" onClick={saveLook}>
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                        <path
+                          d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      Save look
+                    </button>
+                    {bookHref ? (
+                      <a className="primary-btn spec-book" href={bookHref} target="_blank" rel="noreferrer">
+                        Book this look
+                      </a>
+                    ) : (
+                      canSendLook && (
+                        <button type="button" className="primary-btn" onClick={scrollToSend}>
+                          Send to {SALON_NAME === "Lash Try-On" ? "salon" : SALON_NAME}
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div className="toolbar" role="toolbar" aria-label="Photo actions">
+                {mode === "camera" ? (
+                  <button type="button" className="primary-btn shutter-btn" onClick={takePhoto} disabled={busy}>
+                    <span className="shutter-dot" aria-hidden="true" />
+                    Take photo
+                  </button>
+                ) : (
+                  <button type="button" className="tool-btn" onClick={chooseFile}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                      <path d="m6.5 16 4-4.5 3 3 2-2 2.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                    </svg>
+                    New photo
+                  </button>
+                )}
+                {photoReady && (
+                  <button
+                    type="button"
+                    className={`tool-btn${showAll ? " is-active" : ""}`}
+                    aria-pressed={showAll}
+                    onClick={() => setShowAll((v) => !v)}
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                    </svg>
+                    {showAll ? "Back to photo" : "All styles"}
+                  </button>
+                )}
+                {photoReady && !showAll && (
+                  <>
+                    <button type="button" className="tool-btn" onClick={download}>
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Save image
+                    </button>
+                    {canShareFiles && (
+                      <button type="button" className="tool-btn" onClick={share}>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                          <path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7h12v-7" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Share
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
-            </div>
-          )}
 
-          {showStage && (
-            <div className="stage-tools">
-              {mode === "camera" ? (
-                <button type="button" className="primary-btn" onClick={takePhoto} disabled={busy}>
-                  Take photo
-                </button>
-              ) : (
-                <button type="button" className="secondary-btn" onClick={chooseFile}>
-                  Change photo
-                </button>
-              )}
-              {mode === "photo" && landmarks && (
-                <button
-                  type="button"
-                  className={showAll ? "primary-btn" : "secondary-btn"}
-                  onClick={() => setShowAll((v) => !v)}
-                >
-                  {showAll ? "Back to photo" : "See all styles"}
-                </button>
-              )}
-              {mode === "photo" && landmarks && !showAll && (
-                <>
-                  <button type="button" className="ghost-btn" onClick={download}>
-                    Save image
-                  </button>
-                  {canShareFiles && (
-                    <button type="button" className="ghost-btn" onClick={share}>
-                      Share
-                    </button>
+              {!showAll && hasResult && (
+                <div className="toggles">
+                  <label className="switch" htmlFor="opt-guide">
+                    <input id="opt-guide" type="checkbox" checked={guide} onChange={(e) => setGuide(e.target.checked)} />
+                    <span className="switch-track" aria-hidden="true" />
+                    <span>Mapping guide</span>
+                  </label>
+                  {!EMBED && (
+                    <label className="switch" htmlFor="opt-points">
+                      <input
+                        id="opt-points"
+                        type="checkbox"
+                        checked={showPoints}
+                        onChange={(e) => setShowPoints(e.target.checked)}
+                      />
+                      <span className="switch-track" aria-hidden="true" />
+                      <span>Eye points</span>
+                    </label>
                   )}
-                </>
-              )}
-            </div>
-          )}
-
-          {showStage && !showAll && (
-            <div className="stage-tools stage-options">
-              {mode === "photo" && landmarks && (
-                <div className="chip-row view-chips" role="group" aria-label="View">
-                  {VIEWS.map((v) => (
-                    <button
-                      key={v.id}
-                      type="button"
-                      className={`chip${view === v.id ? " is-active" : ""}`}
-                      aria-pressed={view === v.id}
-                      onClick={() => setView(v.id)}
-                    >
-                      {v.label}
-                    </button>
-                  ))}
                 </div>
               )}
-              <label className="check" htmlFor="opt-guide">
-                <input id="opt-guide" type="checkbox" checked={guide} onChange={(e) => setGuide(e.target.checked)} />
-                <span>Mapping guide</span>
-              </label>
-              <label className="check" htmlFor="opt-compare">
-                <input
-                  id="opt-compare"
-                  type="checkbox"
-                  checked={compare}
-                  onChange={(e) => setCompare(e.target.checked)}
-                />
-                <span>Before / after</span>
-              </label>
-              {!EMBED && (
-                <label className="check" htmlFor="opt-points">
+
+              {compare && !showAll && (
+                <label className="slider compare-slider" htmlFor="opt-split">
+                  <span className="slider-head">
+                    <span>Before / after split</span>
+                    <span className="slider-value">{Math.round(split * 100)}%</span>
+                  </span>
                   <input
-                    id="opt-points"
-                    type="checkbox"
-                    checked={showPoints}
-                    onChange={(e) => setShowPoints(e.target.checked)}
+                    id="opt-split"
+                    type="range"
+                    min="0.02"
+                    max="0.98"
+                    step="0.01"
+                    value={split}
+                    onChange={(e) => setSplit(Number(e.target.value))}
                   />
-                  <span>Eye points</span>
                 </label>
               )}
-            </div>
-          )}
 
-          {compare && showStage && !showAll && (
-            <label className="slider compare-slider" htmlFor="opt-split">
-              <span className="slider-head">
-                <span>Drag to compare</span>
-              </span>
-              <input
-                id="opt-split"
-                type="range"
-                min="0.02"
-                max="0.98"
-                step="0.01"
-                value={split}
-                onChange={(e) => setSplit(Number(e.target.value))}
-              />
-            </label>
-          )}
-
-          <p className="privacy">Your photo stays on this device. Nothing is uploaded.</p>
-
-          {!showStage && <SalonProof />}
-
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(e) => {
-              handleFile(e.target.files?.[0]);
-              e.target.value = "";
-            }}
-          />
-          <video ref={videoRef} playsInline muted hidden />
-        </section>
-
-        <aside className="panel">
-          {analysis && (
-            <div className="shape-card">
-              <div className="shape-title">Your eye shape</div>
-              <div className="shape-tags">
-                <span>{LABELS[analysis.shape]}</span>
-                <span>{LABELS[analysis.tilt]}</span>
-                <span>{LABELS[analysis.spacing]}</span>
-              </div>
-              {recommended.length > 0 && (
-                <>
-                  <p>
-                    Suggested for you: <strong>{recommended.map(styleName).join(" or ")}</strong>
-                  </p>
-                  <button type="button" className="link-btn" onClick={() => chooseStyle(recommended[0])}>
-                    Try {styleName(recommended[0])}
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-
-          <section className="panel-section">
-            <h2>
-              <span className="step-no">1</span> Choose a style
-            </h2>
-            <StylePicker styles={styles} value={styleId} onChange={chooseStyle} recommended={recommended} />
-          </section>
-
-          <section className="panel-section">
-            <h2>
-              <span className="step-no">2</span> Lash map
-            </h2>
-            <p className="section-note">
-              Lengths in mm at the 5 points lash artists map: inner corner, where the iris starts, the pupil, where
-              the iris ends, and the outer corner. They are found on your own eye; turn on{" "}
-              <button type="button" className="inline-link" onClick={() => setGuide(true)}>
-                Mapping guide
-              </button>{" "}
-              to see them on the photo.
-            </p>
-            <LashMapEditor
-              style={style}
-              changed={!!custom}
-              onChange={(patch) => setCustom((c) => ({ ...(c || {}), ...patch }))}
-              onReset={() => setCustom(null)}
-            />
-          </section>
-
-          <section className="panel-section">
-            <h2>
-              <span className="step-no">3</span> Colour &amp; finish
-            </h2>
-            <Adjustments value={adj} onChange={setAdj} />
-            <button type="button" className="link-btn" onClick={() => setAdj(DEFAULT_ADJUSTMENTS)}>
-              Reset colour &amp; finish
-            </button>
-          </section>
-
-          <SendLook
-            style={style}
-            finish={[colourLabel, accent, adj.lower ? "Bottom lashes" : null].filter(Boolean).join(" · ")}
-            hasPhoto={mode === "photo" && !!landmarks}
-            onSaveImage={download}
-          />
-
-          {looks.length > 0 && (
-            <section className="panel-section">
-              <h2>Saved looks</h2>
-              <ul className="looks">
-                {looks.map((look) => {
-                  const lookStyle = safeStyle({
-                    ...(LASH_STYLES.find((s) => s.id === look.styleId) ?? LASH_STYLES[0]),
-                    ...(look.custom || {}),
-                  });
-                  return (
-                    <li key={look.id} className="look">
-                      <button type="button" className="look-main" onClick={() => applyLook(look)}>
-                        <StyleThumb style={lookStyle} adj={{ ...DEFAULT_ADJUSTMENTS, ...look.adj }} width={72} height={40} />
-                        <span>
-                          <span className="look-name">{look.name}</span>
-                          <span className="look-spec">{look.spec}</span>
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        className="look-remove"
-                        aria-label={`Remove ${look.name}`}
-                        onClick={() => removeLook(look.id)}
-                      >
-                        ×
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+              <p className="privacy">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                </svg>
+                Your photo stays on this device. Nothing is uploaded.
+              </p>
             </section>
-          )}
 
-          {bookHref && (
-            <a className="book-btn" href={bookHref} target="_blank" rel="noreferrer">
-              Book {style.baseName} lashes
-            </a>
-          )}
-          <p className="disclaimer">
-            Preview only. Lengths are estimated from your iris size; your lash artist will tailor the final set to your
-            natural lashes and eye shape.
-          </p>
-        </aside>
+            <aside className="panel" aria-label="Customise your look">
+              {analysis && (
+                <div className="shape-card">
+                  <div className="shape-title">Your eye shape</div>
+                  <div className="shape-tags">
+                    <span>{LABELS[analysis.shape]}</span>
+                    <span>{LABELS[analysis.tilt]}</span>
+                    <span>{LABELS[analysis.spacing]}</span>
+                  </div>
+                  {recommended.length > 0 && (
+                    <>
+                      <p>
+                        Suggested for you: <strong>{recommended.map(styleName).join(" or ")}</strong>
+                      </p>
+                      <button type="button" className="link-btn" onClick={() => chooseStyle(recommended[0])}>
+                        Try {styleName(recommended[0])} →
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+
+              <section className="panel-section">
+                <h2>
+                  <span className="step-no">1</span> Choose a style
+                </h2>
+                <StylePicker styles={styles} value={styleId} onChange={chooseStyle} recommended={recommended} />
+              </section>
+
+              <section className="panel-section">
+                <h2>
+                  <span className="step-no">2</span> Lash map
+                </h2>
+                <p className="section-note">
+                  Lengths in mm at the 5 points lash artists map: inner corner, where the iris starts, the pupil, where
+                  the iris ends, and the outer corner. They are found on your own eye; turn on{" "}
+                  <button type="button" className="inline-link" onClick={() => setGuide(true)}>
+                    Mapping guide
+                  </button>{" "}
+                  to see them on the photo.
+                </p>
+                <LashMapEditor
+                  style={style}
+                  changed={!!custom}
+                  onChange={(patch) => setCustom((c) => ({ ...(c || {}), ...patch }))}
+                  onReset={() => setCustom(null)}
+                />
+              </section>
+
+              <section className="panel-section">
+                <h2>
+                  <span className="step-no">3</span> Colour &amp; finish
+                </h2>
+                <Adjustments value={adj} onChange={setAdj} />
+                <button type="button" className="link-btn" onClick={() => setAdj(DEFAULT_ADJUSTMENTS)}>
+                  Reset colour &amp; finish
+                </button>
+              </section>
+
+              <SendLook
+                style={style}
+                finish={[colourLabel, accent, adj.lower ? "Bottom lashes" : null].filter(Boolean).join(" · ")}
+                hasPhoto={photoReady}
+                onSaveImage={download}
+              />
+
+              {looks.length > 0 && (
+                <section className="panel-section">
+                  <h2>Saved looks</h2>
+                  <ul className="looks">
+                    {looks.map((look) => {
+                      const lookStyle = safeStyle({
+                        ...(LASH_STYLES.find((s) => s.id === look.styleId) ?? LASH_STYLES[0]),
+                        ...(look.custom || {}),
+                      });
+                      return (
+                        <li key={look.id} className="look">
+                          <button type="button" className="look-main" onClick={() => applyLook(look)}>
+                            <StyleThumb style={lookStyle} adj={{ ...DEFAULT_ADJUSTMENTS, ...look.adj }} width={72} height={40} />
+                            <span>
+                              <span className="look-name">{look.name}</span>
+                              <span className="look-spec">{look.spec}</span>
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            className="look-remove"
+                            aria-label={`Remove ${look.name}`}
+                            onClick={() => removeLook(look.id)}
+                          >
+                            ×
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+
+              {bookHref && (
+                <a className="book-btn" href={bookHref} target="_blank" rel="noreferrer">
+                  Book {style.baseName} lashes
+                </a>
+              )}
+              <p className="disclaimer">
+                Preview only. Lengths are estimated from your iris size; your lash artist will tailor the final set to
+                your natural lashes and eye shape.
+              </p>
+            </aside>
+          </div>
+        )}
+
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => {
+            handleFile(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+        <video ref={videoRef} playsInline muted hidden />
       </main>
+
+      {!showStage && !EMBED && (
+        <footer className="site-footer">
+          <span>{SALON_NAME}</span>
+          <span>Your photo is processed on your device and never uploaded.</span>
+        </footer>
+      )}
+
+      {photoReady && !showAll && (bookHref || canSendLook) && (
+        <div className="mobile-cta">
+          <div className="mobile-cta-text">
+            <span className="mobile-cta-kicker">Love this look?</span>
+            <span className="mobile-cta-name">{style.name}</span>
+          </div>
+          {bookHref ? (
+            <a className="primary-btn" href={bookHref} target="_blank" rel="noreferrer">
+              Book it
+            </a>
+          ) : (
+            <button type="button" className="primary-btn" onClick={scrollToSend}>
+              Send to salon
+            </button>
+          )}
+        </div>
+      )}
 
       {toast && (
         <div className="toast" role="status">
