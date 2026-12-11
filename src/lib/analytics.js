@@ -1,8 +1,7 @@
-// Google Analytics 4. Loads only when a measurement ID is set (VITE_GA_ID or GA_ID below),
-// and never inside the salon embed or the setup page, so salons' own sites are not tracked.
+// Google Analytics 4 for lashtryon.com (VITE_GA_ID can override the ID). It never loads inside the salon embed or the setup page, so salons' own sites are not tracked.
 import { EMBED, SETUP } from "../config.js";
 
-const GA_ID = import.meta.env.VITE_GA_ID || "";
+const GA_ID = import.meta.env.VITE_GA_ID || "G-R2H11EXNB8"; // lashtryon.com web stream
 
 let ready = false;
 
