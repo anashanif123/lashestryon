@@ -1110,6 +1110,10 @@ export default function App() {
         <footer className="site-footer">
           <span>{SALON_NAME}</span>
           <span>Your photo is processed on your device and never uploaded.</span>
+          <span className="footer-contact">
+            Want this try-on for your salon, or have a question? Email{" "}
+            <a href="mailto:anashanifdev@gmail.com?subject=Lash%20Try-On">anashanifdev@gmail.com</a>
+          </span>
         </footer>
       )}
 
