@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { track } from "./lib/analytics.js";
 import StylePicker, { StyleThumb } from "./components/StylePicker.jsx";
 import Adjustments from "./components/Adjustments.jsx";
 import LashMapEditor from "./components/LashMapEditor.jsx";
@@ -324,6 +325,7 @@ export default function App() {
   function chooseStyle(id) {
     setStyleId(id);
     setCustom(null);
+    track("style_selected", { style: id });
   }
 
   // Eye shape and suggested styles (photos only).
@@ -435,6 +437,7 @@ export default function App() {
     stopCamera();
     setMode("photo");
     setPhoto(canvas);
+    track("photo_added", { method: "camera" });
     analyse(canvas);
   }
 
@@ -485,6 +488,7 @@ export default function App() {
       const canvas = toScaledCanvas(img, img.naturalWidth, img.naturalHeight, MAX_PHOTO_SIDE);
       setMode("photo");
       setPhoto(canvas);
+      track("photo_added", { method: "upload" });
       await analyse(canvas);
     } catch {
       setStatus({

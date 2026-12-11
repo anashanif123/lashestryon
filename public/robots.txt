@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /*?embed=
+Disallow: /*?setup=
+
+Sitemap: https://lashtryon.com/sitemap.xml

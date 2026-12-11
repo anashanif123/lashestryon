@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { track } from "../lib/analytics.js";
 
 // Messages go through EmailJS (https://www.emailjs.com) using its REST API, so no extra package is needed.
 // Set these three in Vercel > Project > Settings > Environment Variables, then redeploy.
@@ -93,6 +94,7 @@ export default function ContactForm({ open, onClose }) {
         }),
       });
       if (!res.ok) throw new Error(`EmailJS ${res.status}`);
+      track("generate_lead", { method: "contact_form" });
       setStatus("sent");
       setForm(EMPTY);
     } catch {
