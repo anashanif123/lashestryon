@@ -36,6 +36,13 @@ browser: no API key, no server, and photos never leave the device.
 - Eyes / Face / Whole photo views (phones open on Eyes), before/after slider, warning
   when the face is too small in the photo
 - On phones the photo stays pinned at the top while the settings scroll
+- **Send my look**: the client adds a name and phone or email, and the style, lash map and
+  contact go to the salon on WhatsApp or by email, from the client's own app (no server)
+- **Real results**: the salon's before/after photos and client reviews on the start screen
+- **Setup page** (`?setup=1`): a salon fills in its details and gets its link and website code
+- **Reliable loading**: the face model is served from this site, with public CDNs as a
+  fallback, a time limit, download progress, a "Try again" button and clear messages
+  (for example when a browser has WebGL turned off, or inside Instagram's browser)
 
 ## Run it
 
@@ -53,8 +60,8 @@ Open the link Vite prints (usually http://localhost:5173).
 Build for production:
 
 ```bash
-npm run build            # output in dist/, loads MediaPipe from Google's CDN
-npm run build:selfhost   # output in dist/, serves MediaPipe files from your own site
+npm run build            # output in dist/, loads MediaPipe from the public CDNs
+npm run build:selfhost   # output in dist/, serves MediaPipe files from your own site (CDNs as fallback)
 npm run preview          # check the build locally
 ```
 
@@ -83,7 +90,15 @@ Eye point numbers used (MediaPipe face mesh):
 
 Turn on **Eye points** in the app to see them on the photo while tuning.
 
+Vercel runs `npm run build:selfhost` (set in `vercel.json`), so the WASM files and the model
+come from the same site as the app. If a file is missing there, the app falls back to jsDelivr,
+unpkg and Google's model server.
+
 ## Settings for each salon (no code needed)
+
+The easiest way: open `https://lashestryon.vercel.app/?setup=1`, fill in the salon's details,
+and copy the link and website code it makes. For before/after photos and reviews, add a salon
+file (`public/salons/<id>.json`, see `public/salons/README.md`) and use the short link `?s=<id>`.
 
 Add these to the link. Every salon can get its own link from the same deployment:
 
@@ -98,6 +113,10 @@ https://lashestryon.vercel.app/?salon=Glow%20Lash%20Studio&book=https://glow.exa
 | `accent` | Brand colour, 6-digit hex without `#` |
 | `styles` | Only show these styles (ids: natural, cat-eye, doll-eye, open-eye, squirrel, fox-eye, hybrid, wispy, volume, mega-volume, wet-look, anime, lash-lift) |
 | `style` | Style selected at the start |
+| `wa` | Salon WhatsApp number with country code, digits only. Shows "Send this look" with a WhatsApp button |
+| `email` | Salon email. Shows "Send this look" with an email button |
+| `s` | Salon file id: reads `public/salons/<id>.json` (gallery, reviews and all settings above) |
+| `demo=1` | Sample banner for outreach; also shows where the salon's photos go and what a client request looks like |
 | `embed=1` | Compact header, for putting the page inside the salon's website |
 
 Embed in a website:
@@ -114,13 +133,16 @@ Embed in a website:
 ```
 src/
   App.jsx                 screens, upload, camera loop, before/after, save image
-  config.js               salon link settings, MediaPipe URLs
+  config.js               salon link settings, salon files, MediaPipe URLs
   styles.css              all styling
   components/
     StylePicker.jsx       style cards with drawn previews
     LashMapEditor.jsx     mm per zone, curl, thickness, fan type
     Adjustments.jsx       colour, coloured tips, fullness, darkness, bottom lashes
     CompareAll.jsx        all styles side by side
+    SendLook.jsx          "Send this look" request to the salon (WhatsApp / email)
+    SalonProof.jsx        before/after photos and reviews
+    SetupPage.jsx         ?setup=1 link and embed code builder
   lib/
     faceLandmarker.js     MediaPipe setup and detection
     eyeGeometry.js        eyelid curves, directions, mm scale from the iris
@@ -128,8 +150,10 @@ src/
     lashStyles.js         style definitions (lash maps in mm), colours
     savedLooks.js         saved looks on the device
     eyeShape.js           eye shape and suggestions
+public/salons/            salon files (settings, before/after photos, reviews)
 scripts/
   copy-mediapipe.mjs      prepares public/mediapipe for build:selfhost
+vercel.json               build command (self-hosted MediaPipe) and cache headers
 ```
 
 ## Known limits
@@ -141,5 +165,9 @@ scripts/
   Smiling narrows the eyes, so a neutral face gives the best reading.
 - Live camera speed depends on the device. On weak devices the lashes can lag
   slightly behind fast head movement.
-- The model (~3.7 MB) downloads from Google the first time; later visits use the
-  browser cache.
+- The model (~3.7 MB) downloads the first time; later visits use the browser cache.
+  The download starts as soon as the client taps "Upload a photo".
+- MediaPipe needs WebGL2. Almost every phone has it (iPhone from iOS 15); a browser with
+  hardware acceleration turned off gets a message saying so.
+- "Send this look" opens the client's WhatsApp or email app with the request filled in;
+  the client presses Send there. The try-on image is attached by the client (Save image).

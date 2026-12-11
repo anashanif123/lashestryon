@@ -3,11 +3,13 @@ import StylePicker, { StyleThumb } from "./components/StylePicker.jsx";
 import Adjustments from "./components/Adjustments.jsx";
 import LashMapEditor from "./components/LashMapEditor.jsx";
 import CompareAll from "./components/CompareAll.jsx";
+import SendLook from "./components/SendLook.jsx";
+import SalonProof from "./components/SalonProof.jsx";
 import { analyseEyes } from "./lib/eyeShape.js";
 import { LASH_STYLES, DEFAULT_ADJUSTMENTS, LASH_COLORS, accentText, safeStyle, specText } from "./lib/lashStyles.js";
 import { getEyes } from "./lib/eyeGeometry.js";
 import { drawLashes, drawDebugPoints, drawMapGuide } from "./lib/lashRenderer.js";
-import { getLandmarker, detectImage, detectVideoFrame, setVideoMode } from "./lib/faceLandmarker.js";
+import { getLandmarker, preloadLandmarker, detectImage, detectVideoFrame, setVideoMode } from "./lib/faceLandmarker.js";
 import { loadLooks, storeLooks } from "./lib/savedLooks.js";
 import { ACCENT, BOOKING_URL, DEMO, DEMO_CONTACT, EMBED, MAX_PHOTO_SIDE, ONLY_STYLES, SALON_NAME, START_STYLE } from "./config.js";
 
@@ -206,6 +208,24 @@ const LABELS = {
   balanced: "Balanced spacing",
 };
 
+// In-app browsers (Instagram, Facebook, TikTok) are where many salon clients open the link.
+const IN_APP = typeof navigator !== "undefined" && /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent);
+
+function loadErrorMessage(err) {
+  const openElsewhere = IN_APP
+    ? " Tip: tap the ··· menu and choose Open in browser."
+    : "";
+  if (err?.code === "no-webgl") {
+    return `This browser has graphics (WebGL) turned off, and the try-on needs it. Open this page in Safari or Chrome, or turn on hardware acceleration in the browser settings.${openElsewhere}`;
+  }
+  if (err?.code === "network") {
+    return `Couldn't download the face model. Check your internet connection and try again.${openElsewhere}`;
+  }
+  return `The face model couldn't start in this browser. Try again, or open this page in Safari or Chrome.${openElsewhere}`;
+}
+
+const loadingText = (p) => (p > 0 && p < 1 ? `Loading face model… ${Math.round(p * 100)}%` : "Loading face model…");
+
 // ---------- app ----------
 
 export default function App() {
@@ -343,9 +363,11 @@ export default function App() {
     setLandmarks(null);
     setShowAll(false);
     setMode("camera");
-    setStatus({ type: "loading", message: "Loading face model…" });
+    setStatus({ type: "loading", message: loadingText(0) });
+    let modelReady = false;
     try {
-      await getLandmarker();
+      await getLandmarker((p) => setStatus({ type: "loading", message: loadingText(p) }));
+      modelReady = true;
       await setVideoMode();
       setStatus({ type: "loading", message: "Opening camera…" });
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -365,9 +387,12 @@ export default function App() {
       const blocked = err?.name === "NotAllowedError" || err?.name === "SecurityError";
       setStatus({
         type: "error",
+        retry: blocked ? null : "camera",
         message: blocked
           ? "Camera access was blocked. Allow the camera in your browser settings, or upload a photo instead."
-          : "Couldn't start the camera or load the face model. Check your connection and try again.",
+          : modelReady
+            ? "Couldn't start the camera. Check that no other app is using it, or upload a photo instead."
+            : loadErrorMessage(err),
       });
     }
   }
@@ -388,9 +413,9 @@ export default function App() {
   async function analyse(canvas) {
     setLandmarks(null);
     setShowAll(false);
-    setStatus({ type: "loading", message: "Loading face model…" });
+    setStatus({ type: "loading", message: loadingText(0) });
     try {
-      await getLandmarker();
+      await getLandmarker((p) => setStatus({ type: "loading", message: loadingText(p) }));
       setStatus({ type: "loading", message: "Finding your eyes…" });
       const lm = await detectImage(canvas);
       setLandmarks(lm);
@@ -402,12 +427,19 @@ export default function App() {
               message: "We couldn't find a face. Try a clear, front-facing photo with your eyes open and good light.",
             }
       );
-    } catch {
-      setStatus({
-        type: "error",
-        message: "Couldn't load the face model. Check your internet connection and try again.",
-      });
+    } catch (err) {
+      setStatus({ type: "error", retry: "photo", message: loadErrorMessage(err) });
     }
+  }
+
+  function retry() {
+    if (status.retry === "camera") startCamera();
+    else if (status.retry === "photo" && photo) analyse(photo);
+  }
+
+  function chooseFile() {
+    preloadLandmarker(); // start the model download while the client picks a photo
+    fileRef.current?.click();
   }
 
   async function handleFile(file) {
@@ -596,7 +628,7 @@ export default function App() {
                 the lash map, and save the look for your appointment.
               </p>
               <div className="cta-row">
-                <button type="button" className="primary-btn" onClick={() => fileRef.current?.click()}>
+                <button type="button" className="primary-btn" onClick={chooseFile}>
                   Upload a photo
                 </button>
                 <button type="button" className="secondary-btn" onClick={startCamera}>
@@ -647,9 +679,14 @@ export default function App() {
           )}
 
           {(status.type === "error" || status.type === "warn") && (
-            <p className={`notice notice-${status.type}`} role="alert">
-              {status.message}
-            </p>
+            <div className={`notice notice-${status.type} notice-row`} role="alert">
+              <span>{status.message}</span>
+              {status.retry && (
+                <button type="button" className="secondary-btn notice-btn" onClick={retry}>
+                  Try again
+                </button>
+              )}
+            </div>
           )}
           {smallFace && (
             <p className="notice notice-warn">
@@ -688,7 +725,7 @@ export default function App() {
                   Take photo
                 </button>
               ) : (
-                <button type="button" className="secondary-btn" onClick={() => fileRef.current?.click()}>
+                <button type="button" className="secondary-btn" onClick={chooseFile}>
                   Change photo
                 </button>
               )}
@@ -779,6 +816,8 @@ export default function App() {
 
           <p className="privacy">Your photo stays on this device. Nothing is uploaded.</p>
 
+          {!showStage && <SalonProof />}
+
           <input
             ref={fileRef}
             type="file"
@@ -850,6 +889,13 @@ export default function App() {
               Reset colour &amp; finish
             </button>
           </section>
+
+          <SendLook
+            style={style}
+            finish={[colourLabel, accent, adj.lower ? "Bottom lashes" : null].filter(Boolean).join(" · ")}
+            hasPhoto={mode === "photo" && !!landmarks}
+            onSaveImage={download}
+          />
 
           {looks.length > 0 && (
             <section className="panel-section">
