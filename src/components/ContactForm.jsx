@@ -78,10 +78,16 @@ export default function ContactForm({ open, onClose }) {
           template_id: TEMPLATE_ID,
           user_id: PUBLIC_KEY,
           template_params: {
+            // Names used by the "Contact Us" EmailJS template.
+            name: form.name.trim(),
+            email: form.email.trim(),
+            title: `Lash Try-On enquiry${form.salon.trim() ? ` from ${form.salon.trim()}` : ""}`,
+            time: new Date().toLocaleString(),
+            message: `${form.message.trim()}\n\nSalon: ${form.salon.trim() || "Not given"}\nEmail: ${form.email.trim()}`,
+            // Kept for templates that use these names.
             from_name: form.name.trim(),
             reply_to: form.email.trim(),
             salon: form.salon.trim() || "Not given",
-            message: form.message.trim(),
             page: window.location.href,
           },
         }),
