@@ -1,0 +1,18 @@
+{
+  "salon": "Example Lash Studio",
+  "book": "https://example.com/book",
+  "accent": "8c3b5e",
+  "styles": ["natural", "cat-eye", "hybrid", "volume", "wispy"],
+  "style": "hybrid",
+  "email": "bookings@example.com",
+  "gallery": [
+    {
+      "before": "salons/example/1-before.svg",
+      "after": "salons/example/1-after.svg",
+      "caption": "Sample: replace with a real client's Hybrid set, shared with her permission"
+    }
+  ],
+  "reviews": [
+    { "name": "Sample", "text": "Replace this with a real review from one of your clients." }
+  ]
+}

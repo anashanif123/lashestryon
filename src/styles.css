@@ -304,3 +304,62 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .demo-banner { background: var(--accent-soft); color: #2a1a24; border: 1px solid var(--accent);
   border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: 13px; text-align: center; }
 .demo-banner a { color: var(--accent); font-weight: 700; }
+
+/* Loading errors with a retry button */
+.notice-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.notice-row > span { flex: 1 1 240px; }
+.notice-btn { padding: 6px 14px; font-size: 14px; background: var(--panel); }
+.notice-ok { background: #e8f4ec; color: #1f6b3a; }
+
+/* Forms (send my look, setup page) */
+.form-grid { display: grid; gap: 10px; }
+.text-input {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px;
+  background: var(--panel); color: var(--ink); font: inherit; font-size: 15px;
+}
+textarea.text-input { resize: vertical; min-height: 44px; }
+.text-input:focus-visible, .color-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.optional { font-weight: 400; color: var(--muted); }
+.send-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.send-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; flex: 1 1 150px; }
+.send-btn:not([href]) { opacity: 0.85; }
+.inline-link { background: none; border: none; padding: 0; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.demo-preview { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+.demo-preview pre { margin: 0; white-space: pre-wrap; font-family: var(--body); font-size: 13.5px; }
+
+/* Real results: before/after and reviews */
+.proof { display: grid; gap: 14px; margin-top: 6px; }
+.proof h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0; }
+.proof-placeholder {
+  border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 20px; text-align: center; color: var(--muted);
+}
+.proof-placeholder h2 { color: var(--ink); }
+.proof-placeholder p { margin: 0; }
+.proof-gallery, .proof-reviews { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.proof-gallery { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.proof-item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: grid; gap: 6px; }
+.proof-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.proof-pair.is-single { grid-template-columns: 1fr; }
+.proof-pair figure { margin: 0; position: relative; }
+.proof-pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; background: var(--line); }
+.proof-pair figcaption {
+  position: absolute; left: 6px; bottom: 6px; background: rgba(27, 17, 23, 0.65); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+}
+.proof-caption { margin: 0 4px 2px; font-size: 13px; color: var(--muted); }
+.proof-reviews { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.proof-reviews blockquote { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+.proof-reviews p { margin: 0; font-size: 14.5px; }
+.proof-reviews p::before { content: "\201C"; }
+.proof-reviews p::after { content: "\201D"; }
+.proof-reviews footer { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+/* Setup page */
+.setup-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .setup-layout { grid-template-columns: 1fr; } }
+.code-box {
+  display: block; background: #f9f4f6; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  font-size: 12.5px; word-break: break-all; white-space: pre-wrap; user-select: all;
+}
+.color-input { width: 64px; height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 2px; background: var(--panel); }
+select.text-input { appearance: auto; }
