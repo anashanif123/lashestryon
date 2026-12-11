@@ -18,6 +18,8 @@ import {
   DEMO,
   DEMO_CONTACT,
   EMBED,
+  SALON_ID,
+  SETUP,
   MAX_PHOTO_SIDE,
   ONLY_STYLES,
   SALON_EMAIL,
@@ -25,6 +27,9 @@ import {
   SALON_WHATSAPP,
   START_STYLE,
 } from "./config.js";
+
+const CONTACT_PROMPT_KEY = "lash-contact-prompted";
+const CONTACT_PROMPT_DELAY = 15000; // 15 seconds
 
 // ---------- drawing helpers ----------
 
@@ -268,6 +273,14 @@ export default function App() {
   const [sendOpen, setSendOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const closeContact = useCallback(() => setContactOpen(false), []);
+  const openContact = useCallback(() => {
+    try {
+      localStorage.setItem(CONTACT_PROMPT_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    setContactOpen(true);
+  }, []);
   const [toast, setToast] = useState("");
 
   const canvasRef = useRef(null);
@@ -617,6 +630,27 @@ export default function App() {
   const canSendLook = !!(SALON_WHATSAPP || SALON_EMAIL || DEMO);
   const photoReady = mode === "photo" && !!landmarks;
 
+  // Open the contact form by itself once per visitor, after they have looked at the home page for a bit.
+  useEffect(() => {
+    if (showStage || EMBED || SALON_ID || SETUP || contactOpen) return undefined;
+    let seen = false;
+    try {
+      seen = localStorage.getItem(CONTACT_PROMPT_KEY) === "1";
+    } catch {
+      seen = false;
+    }
+    if (seen) return undefined;
+    const timer = window.setTimeout(() => {
+      try {
+        localStorage.setItem(CONTACT_PROMPT_KEY, "1");
+      } catch {
+        /* private mode: it may show again next visit */
+      }
+      setContactOpen(true);
+    }, CONTACT_PROMPT_DELAY);
+    return () => window.clearTimeout(timer);
+  }, [showStage, contactOpen]);
+
   // Close the send sheet or the all-styles view with Escape.
   useEffect(() => {
     if (!sendOpen && !showAll) return undefined;
@@ -750,7 +784,7 @@ export default function App() {
             </div>
           </div>
           {!EMBED && (
-            <button type="button" className="ghost-btn btn-sm" onClick={() => setContactOpen(true)}>
+            <button type="button" className="ghost-btn btn-sm" onClick={openContact}>
               Contact
             </button>
           )}
@@ -1120,7 +1154,7 @@ export default function App() {
           <span>Your photo is processed on your device and never uploaded.</span>
           <span className="footer-contact">
             Want this try-on for your salon, or have a question?{" "}
-            <button type="button" className="link-btn" onClick={() => setContactOpen(true)}>
+            <button type="button" className="link-btn" onClick={openContact}>
               Send us a message
             </button>{" "}
             or email <a href={`mailto:${CONTACT_EMAIL}?subject=Lash%20Try-On`}>{CONTACT_EMAIL}</a>
