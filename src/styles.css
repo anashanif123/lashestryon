@@ -199,6 +199,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .section-title { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
 .section-head p { margin: 0; color: var(--muted); }
+.guide-link { margin: 0; color: var(--muted); font-size: 15px; }
+.guide-link a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 
 /* How it works */
 .how { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr); gap: 32px; align-items: start; }
