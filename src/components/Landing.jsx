@@ -206,6 +206,12 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
             </li>
           ))}
         </ul>
+        {salonName === "Lash Try-On" && (
+          <p className="guide-link">
+            Not sure which map suits your eyes? <a href="/lash-map-guide/">See lash maps by eye shape</a>, in mm for
+            almond, round, hooded and downturned eyes.
+          </p>
+        )}
       </section>
 
       <SalonProof />
