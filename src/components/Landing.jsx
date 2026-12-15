@@ -209,7 +209,8 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
         {salonName === "Lash Try-On" && (
           <p className="guide-link">
             Not sure which map suits your eyes? <a href="/lash-map-guide/">See lash maps by eye shape</a>, in mm for
-            almond, round, hooded and downturned eyes.
+            almond, round, hooded and downturned eyes. Or compare{" "}
+            <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.
           </p>
         )}
       </section>

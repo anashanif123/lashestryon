@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:selfhost": "node scripts/copy-mediapipe.mjs && VITE_SELF_HOST_MEDIAPIPE=1 vite build",
     "preview": "vite preview",
-    "guide": "node scripts/lash-map-guide.mjs"
+    "guide": "node scripts/lash-map-guide.mjs",
+    "guide:types": "node scripts/lash-types-guide.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.21",
