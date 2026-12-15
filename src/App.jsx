@@ -89,7 +89,7 @@ function drawScene(ctx, source, w, h, landmarks, opts, view = { x: 0, y: 0, w, h
     ctx.beginPath();
     ctx.arc(x, ch / 2, unit * 2.2, 0, Math.PI * 2);
     ctx.fill();
-    ctx.font = `600 ${Math.round(unit * 2.4)}px Manrope, Arial, sans-serif`;
+    ctx.font = `600 ${Math.round(unit * 2.4)}px Geist, Manrope, Arial, sans-serif`;
     ctx.textBaseline = "top";
     const pad = unit * 1.6;
     const label = (text, lx, align) => {
@@ -188,17 +188,17 @@ function exportCanvas(source, style, adj) {
   const small = Math.round(footer * 0.19);
   ctx.textBaseline = "top";
   ctx.fillStyle = "#2a1a24";
-  ctx.font = `700 ${big}px Manrope, Arial, sans-serif`;
+  ctx.font = `700 ${big}px Geist, Manrope, Arial, sans-serif`;
   ctx.fillText(style.name, pad, source.height + pad);
   ctx.fillStyle = "#6b5562";
-  ctx.font = `500 ${small}px Manrope, Arial, sans-serif`;
+  ctx.font = `500 ${small}px Geist, Manrope, Arial, sans-serif`;
   const colour = LASH_COLORS.find((c) => c.id === adj.color)?.label ?? "Black";
   const extra = [colour, accentText(adj), adj.lower ? "bottom lashes" : null]
     .filter(Boolean)
     .join(" · ");
   ctx.fillText(`${specText(style)} · ${extra}`, pad, source.height + pad + big * 1.25, w - pad * 2);
   ctx.textAlign = "right";
-  ctx.font = `600 ${small}px Manrope, Arial, sans-serif`;
+  ctx.font = `600 ${small}px Geist, Manrope, Arial, sans-serif`;
   ctx.fillStyle = "#2a1a24";
   ctx.fillText(SALON_NAME, w - pad, source.height + pad + 2, w * 0.4);
   return out;
