@@ -11,7 +11,9 @@
     "guide": "node scripts/lash-map-guide.mjs",
     "guide:types": "node scripts/lash-types-guide.mjs",
     "guide:about": "node scripts/about-page.mjs",
-    "guide:all": "npm run guide && npm run guide:types && npm run guide:about"
+    "guide:salons": "node scripts/salons-page.mjs",
+    "guide:blog": "node scripts/blog.mjs",
+    "guide:all": "npm run guide && npm run guide:types && npm run guide:about && npm run guide:salons && npm run guide:blog"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "0.10.21",

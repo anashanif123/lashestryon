@@ -1,0 +1,449 @@
+// Builds the blog: public/blog/index.html and one page per post in public/blog/<slug>/index.html.
+// Plain HTML (no JavaScript needed to read it), in the same look as the lash map guide
+// (run `npm run guide` first). Every feature a post mentions exists in the app; specs come
+// from src/lib/lashStyles.js so they always match the try-on. Run: npm run guide:blog
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://lashtryon.com";
+const GA_ID = "G-R2H11EXNB8";
+
+const guideHtml = readFileSync(join(root, "public", "lash-map-guide", "index.html"), "utf8");
+const css = guideHtml.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+if (!css) throw new Error("Run npm run guide first: the lash map guide's styles are missing");
+
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const style = (id) => {
+  const s = LASH_STYLES.find((x) => x.id === id);
+  if (!s) throw new Error(`Unknown style ${id}`);
+  return s;
+};
+const spec = (id) => specText(style(id));
+const niceDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem}.answer strong{color:var(--ink)}
+.toc{font-size:.95rem}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
+article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
+.code{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);white-space:nowrap}
+.check{list-style:none;padding:0}.check li{padding-left:1.6em;position:relative;margin:6px 0}.check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.posts{list-style:none;padding:0;display:grid;gap:16px}.posts li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.posts h2{font-size:1.6rem;margin:0 0 .3em}.posts h2 a{color:var(--ink);text-decoration:none}.posts h2 a:hover{color:var(--accent)}.posts p{margin:.3em 0}
+.related{display:grid;gap:10px;padding:0;list-style:none}@media(min-width:640px){.related{grid-template-columns:1fr 1fr}}.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;font-weight:600}`;
+
+// ---------- Posts ----------
+
+const POSTS = [
+  {
+    slug: "how-to-try-on-lash-extensions-online",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    title: "How to Try On Lash Extensions Online Before You Book",
+    seoTitle: "How to Try On Lash Extensions Online (Free Virtual Try-On)",
+    description:
+      "Try lash extensions on your own selfie before you book: the photo to take, which styles to compare and what to show your lash artist. Free, no app.",
+    ogTitle: "How to try on lash extensions online",
+    lead:
+      "You can see classic, hybrid and volume lash extensions on your own eyes before you book. Here's how to get a realistic preview from a virtual lash try-on, what to look at in each style, and how to turn the look you like into something your lash artist can work from.",
+    answer: `<p class="answer"><strong>The short answer:</strong> take a front-facing selfie in soft daylight, open it in a <a href="/">virtual lash try-on</a>, try three or four styles on your own eyes and compare them side by side. Adjust the lash map if a style is close but not quite right, then save the look and show it to your lash artist. On Lash Try-On this is free, there's no sign-up, and your photo is never uploaded.</p>`,
+    toc: [
+      ["why", "Why try lashes online first"],
+      ["photo", "Step 1: Take a photo the try-on can read"],
+      ["shortlist", "Step 2: Start with styles that suit your eyes"],
+      ["compare", "Step 3: Compare styles side by side"],
+      ["look-at", "Step 4: What to look at in each style"],
+      ["adjust", "Step 5: Fine-tune the lash map"],
+      ["artist", "Step 6: Save the look for your lash artist"],
+      ["limits", "What a try-on can't tell you"],
+    ],
+    body: () => `
+<h2 id="why">Why try lashes online first</h2>
+<p>A set of lash extensions stays on for weeks, and you keep paying for fills to maintain it. That's a long time to live with a style you picked from a photo of someone else's eyes. The same "cat eye" or "wispy" set looks different on round eyes than on almond or hooded eyes, and style names mean different things at different salons.</p>
+<p>Trying lashes online closes that gap. You see the style on your own eye shape, at your own eye size, before anyone glues anything on. It also gives you and your lash artist a shared picture to talk about instead of "natural, but fuller".</p>
+
+<h2 id="photo">Step 1: Take a photo the try-on can read</h2>
+<p>A virtual lash try-on finds the points of your eyes in the photo and draws each lash along your lid. The clearer the photo, the more realistic the result. Use a selfie, or the camera right in the page, and check these four things:</p>
+<ul class="check">
+<li><strong>Face the camera straight on.</strong> Lash Try-On sizes lashes in millimetres using your iris, which is about 11.7 mm across in most adults. A tilted head throws that measurement off.</li>
+<li><strong>Eyes open, looking at the lens.</strong> Half-closed eyes hide where your lid line really sits.</li>
+<li><strong>Soft daylight, no strong shadows.</strong> A window in front of you works better than an overhead light.</li>
+<li><strong>No glasses, face filling most of the photo.</strong> If your face is too small in the frame, the try-on tells you so.</li>
+</ul>
+<p>Leave your makeup as it is on a normal day. You want to see how the lashes look on the face you actually wear.</p>
+
+<h2 id="shortlist">Step 2: Start with styles that suit your eyes</h2>
+<p>There are ${LASH_STYLES.length} styles in the try-on, from Natural and Cat Eye to Mega Volume and Lash Lift. You don't need to try them all first. When you add a photo, Lash Try-On reads your eye shape (almond or round, the tilt of your eyes and how far apart they sit) and suggests styles to start with.</p>
+<p>A few rules of thumb lash artists use:</p>
+<ul>
+<li><strong>Almond eyes</strong> suit most maps, so choose by mood: Cat Eye for lift, Natural for soft.</li>
+<li><strong>Round eyes</strong> often look longer with the length moved outward, as in Cat Eye or Squirrel.</li>
+<li><strong>Hooded eyes</strong> usually need the longest lashes near the centre and a lifting curl, so the fold doesn't push them down.</li>
+<li><strong>Downturned eyes</strong> look lifted with a map that peaks in the middle and stays short at the outer corner.</li>
+</ul>
+<p>Our <a href="/lash-map-guide/">lash maps by eye shape</a> guide has a starting map in millimetres for each of these, plus upturned and monolid eyes.</p>
+
+<h2 id="compare">Step 3: Compare styles side by side</h2>
+<p>Switching back and forth between two styles is hard to judge. Use <strong>See all styles</strong> to see every style next to each other on your own eyes, then narrow it down to two or three. For each one, drag the before and after slider to see your own lashes against the set, and switch between the Eyes, Face and Whole photo views. A style can look great close up and too heavy from arm's length, which is how most people will see you.</p>
+<p>If you're torn between lash types, read <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>. It explains what changes between them and what the 2D, 3D and 5D numbers mean.</p>
+
+<h2 id="look-at">Step 4: What to look at in each style</h2>
+<p>Most people judge a try-on by "do I like it?". These four questions make the choice faster and give your lash artist something precise to work with.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Look at</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><td><strong>Where the longest lash sits</strong></td><td>Near the outer corner lifts and stretches the eye (cat eye, fox eye). In the middle it opens the eye up (doll eye, open eye).</td></tr>
+<tr><td><strong>How dark the lash line is</strong></td><td>Classic gives definition. Volume fans make a darker, fuller line, like eyeliner.</td></tr>
+<tr><td><strong>How much the lashes lift</strong></td><td>That's the curl. A stronger curl like D rises higher and looks more dramatic. A softer C looks more natural.</td></tr>
+<tr><td><strong>Whether it looks like you</strong></td><td>Picture it at work, at the gym and with no makeup on. You'll wear it every day for weeks.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="adjust">Step 5: Fine-tune the lash map</h2>
+<p>Often a style is close but not right: the outer corner is a little too long, or the lashes look too heavy. Open the lash map editor and change it in the units lash artists use:</p>
+<ul>
+<li><strong>Length</strong> at five points: the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner, in millimetres.</li>
+<li><strong>Curl</strong>: J, B, C, CC or D, plus the flat-base L and M curls.</li>
+<li><strong>Type and thickness</strong>: classic, or volume fans from 2D to 8D. The try-on only offers pairs a lash artist would actually use, so you won't design a set your natural lashes can't hold.</li>
+</ul>
+<p>Every look shows a spec card under the photo. The Cat Eye style, for example, reads <span class="code">${esc(spec("cat-eye"))}</span>. That's 8 mm at the inner corner rising to 13 mm at the outer corner, in a C curl, 0.15 mm thick, classic.</p>
+
+<h2 id="artist">Step 6: Save the look for your lash artist</h2>
+<p>When you've found a look you like, tap <strong>Save image</strong>. It saves your photo with the lash map printed underneath, so your lash artist sees both the look and the numbers behind it. On phones you can share it straight to a message. Looks you save are kept on your device, so you can come back and compare later.</p>
+<p>If your salon has its own version of the try-on, you can also tap <strong>Send my look</strong> to send the style and lash map to the salon on WhatsApp or by email, or tap <strong>Book</strong> to go straight to its booking page.</p>
+
+<h2 id="limits">What a try-on can't tell you</h2>
+<p>A virtual lash try-on shows you how a style looks. It can't see how strong your natural lashes are, how many you have, or how long they can safely carry. Your lash artist will check that at the appointment and may suggest a shorter length or a lighter thickness so your own lashes stay healthy. Take your saved look as the starting point for that conversation, not a fixed order.</p>
+<p>If you have sensitive eyes or have reacted to lash glue before, ask the salon about a patch test before your first full set.</p>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Before your appointment</h2>
+<ul class="check">
+<li>Two or three styles you liked, saved as images with their lash maps</li>
+<li>The one you'd choose if you had to pick now</li>
+<li>Anything you didn't like, such as outer corners too long or a lash line too dark</li>
+<li>How much upkeep you want: a natural classic set is lower-key than mega volume</li>
+</ul>
+</section>`,
+    cta: {
+      h: "Try lash extensions on your selfie",
+      p: `Upload a photo and see all ${LASH_STYLES.length} styles on your own eyes. It's free, there's no sign-up, and your photo never leaves your phone.`,
+      btn: "Try lashes on your selfie",
+    },
+    faqs: [
+      {
+        q: "Can I try on lash extensions online for free?",
+        a: "Yes. On Lash Try-On you can try every style on your own selfie, compare them, change the lash map and save your look for free, with no sign-up and no app to download.",
+      },
+      {
+        q: "How accurate is a virtual lash try-on?",
+        a: "It depends on the tool. Lash Try-On sizes lashes in millimetres from your iris and places them at the same five points a lash artist maps, so a 10 mm lash looks like 10 mm on your eye. It's still a preview: your artist will fit the set to your natural lashes.",
+      },
+      {
+        q: "Do I need to download an app to try lashes?",
+        a: "No. Lash Try-On runs in your phone or computer browser, including the browsers inside Instagram, Facebook and TikTok.",
+      },
+      {
+        q: "Is my photo uploaded when I try lashes online?",
+        a: "Not on Lash Try-On. The photo is read and drawn on in your own browser, nothing is sent to a server, and nothing is kept after you close the page.",
+      },
+      {
+        q: "Which lash style should I try first?",
+        a: "Start with the styles the try-on suggests for your eye shape. If you've never had extensions, Natural or a hybrid set is a gentle first look, and you can compare it with something fuller using See all styles.",
+      },
+      {
+        q: "Can I show my lash artist the look I tried on?",
+        a: "Yes. Save image keeps your photo with the lash map in millimetres, curl, thickness and type printed underneath, which is the information your lash artist needs.",
+      },
+    ],
+    related: [
+      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to tell if it's realistic"],
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
+      ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
+    ],
+  },
+  {
+    slug: "eyelash-extension-simulator",
+    published: "2026-12-15",
+    updated: "2026-12-15",
+    title: "Eyelash Simulator: How to Preview Lash Extensions Realistically",
+    seoTitle: "Eyelash Simulator: See Lash Extensions on You, in Real mm",
+    description:
+      "What an eyelash simulator is, the three kinds you'll find, and five checks that show whether the lashes you see match what a lash artist can do.",
+    ogTitle: "Eyelash simulator: how to preview lash extensions realistically",
+    lead:
+      "An eyelash simulator shows lash extensions on a photo of your face. Some are quick filters, some are AI images, and some measure your eyes and build the set the way a lash artist would. Here's how to tell them apart, and how to check that what you see is something you can actually book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> an eyelash simulator is a tool that draws lash extensions onto your own photo so you can preview a style before you book. The realistic ones size the lashes in millimetres to your eye, place them at the five mapping points lash artists use, and only offer curl and thickness combinations a real set can have. <a href="/">Lash Try-On</a> is a free eyelash simulator that works this way in your browser.</p>`,
+    toc: [
+      ["what", "What an eyelash simulator does"],
+      ["kinds", "The three kinds of lash simulator"],
+      ["checks", "Five checks for a realistic simulator"],
+      ["test", "Test any simulator in two minutes"],
+      ["artists", "Eyelash simulators for lash artists"],
+      ["limits", "What no simulator can show"],
+    ],
+    body: () => `
+<h2 id="what">What an eyelash simulator does</h2>
+<p>An eyelash simulator, or lash extension simulator, takes a photo of your face and adds lash extensions to it. You pick a style such as natural, cat eye or volume and see it on your own eyes instead of on a model's.</p>
+<p>The aim is simple: a set of extensions stays on for weeks, so it's worth seeing a style on yourself before an artist spends a couple of hours applying it. How useful the preview is depends on how the simulator builds the lashes.</p>
+
+<h2 id="kinds">The three kinds of lash simulator</h2>
+<p>Most eyelash simulators you'll find fall into one of three groups.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">How it works</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td><strong>Lash filters and overlays</strong></td><td>A picture of a lash strip is placed over your eye and stretched to fit.</td><td>A quick, fun look at a style.</td><td>The lashes aren't sized to your eye, and a style is a fixed picture you can't map.</td></tr>
+<tr><td><strong>AI image generators</strong></td><td>An AI model makes a new version of your photo with lashes added.</td><td>Glossy, styled images.</td><td>The result can change your face, varies each time and has no lengths you can take to a salon.</td></tr>
+<tr><td><strong>Measured simulators</strong></td><td>Finds the points of your eyes, measures them and draws each lash from a lash map.</td><td>Choosing a set you'll actually book.</td><td>Needs a clear, front-facing photo to measure well.</td></tr>
+</tbody>
+</table></div>
+<p>Filters and AI images are fine for fun. If you're choosing a set to book, a measured simulator is the one that gives you numbers your lash artist can use.</p>
+
+<h2 id="checks">Five checks for a realistic simulator</h2>
+<ol class="steps">
+<li><strong>Lengths in millimetres, sized to your eye.</strong> Lash extensions are sold and applied in mm, from about 6 mm to 15 mm or more. A realistic simulator needs a real scale on your photo. Lash Try-On takes it from your iris, which is about 11.7 mm across in most adults, so a 10 mm lash looks like 10 mm on your eye, whatever your phone or distance.</li>
+<li><strong>Mapped at the points artists use.</strong> Lash artists set lengths at the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner. A simulator that maps at those points on your own eye lets you see why a cat eye (${esc(style("cat-eye").map.join("-"))} mm) and a doll eye (${esc(style("doll-eye").map.join("-"))} mm) look so different with similar lengths.</li>
+<li><strong>Curls you can name, seen from the front.</strong> J, B, C, CC and D curls lift more and more, and flat-base L and M curls lift sharply. From the front, a straighter curl points at the camera and looks shorter, while a stronger curl rises and lifts. A good simulator shows that difference, instead of drawing every curl the same.</li>
+<li><strong>Only sets a real lash line can hold.</strong> Thicker lashes and bigger volume fans weigh more. Lash Try-On only offers safe pairs: classic from 0.10 to 0.20 mm, and volume at 0.05 mm up to 8D, 0.07 mm up to 5D and 0.10 mm up to 3D. If a simulator lets you pick 8D fans at 0.15 mm, it's showing you a set no artist should apply.</li>
+<li><strong>Your photo stays private and your face stays yours.</strong> Look for a simulator that doesn't upload your photo and doesn't reshape your face. Lash Try-On reads and draws on the photo in your own browser and never sends it to a server.</li>
+</ol>
+
+<h2 id="test">Test any simulator in two minutes</h2>
+<p>You can check how realistic an eyelash simulator is with your own photo:</p>
+<ol class="steps">
+<li><strong>Change one length.</strong> Set the outer corner to 9 mm, then to 13 mm. The lashes should grow by about the width of a third of your iris, not double in size.</li>
+<li><strong>Swap the curl.</strong> Go from C to D. The lashes should rise and lift, and look a little longer from the front.</li>
+<li><strong>Go from classic to volume.</strong> The lash line should get darker and fuller, while the lengths stay the same.</li>
+<li><strong>Look at the corners.</strong> The inner corner should stay soft and short, and the set should carry on just past the outer corner along your lid, then taper.</li>
+</ol>
+<p>Every look in Lash Try-On shows a spec card you can check against, like <span class="code">${esc(spec("volume"))}</span> for the Volume style.</p>
+
+<h2 id="artists">Eyelash simulators for lash artists</h2>
+<p>Lash artists use simulators for consultations. A client who has already tried a few styles on their own eyes arrives knowing what they want, and the saved look shows the map, curl and thickness. That saves the "what does natural mean to you?" back and forth.</p>
+<p>Salons can have their own version of Lash Try-On with their name, colours, lash menu and a booking button, and clients can send their chosen look straight to the salon on WhatsApp or by email. See <a href="/lash-try-on-for-salons/">lash try-on for salons</a> for how it works.</p>
+
+<h2 id="limits">What no simulator can show</h2>
+<p>A simulator shows a style on a photo. It can't feel how strong your natural lashes are or how many there are, and those decide what your lashes can safely carry. Your lash artist may adjust the length or thickness at the appointment. That's normal, and a saved look with its lash map makes the adjustment easy to talk about.</p>`,
+    cta: {
+      h: "Try a free eyelash simulator",
+      p: `See ${LASH_STYLES.length} lash styles on your own selfie, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Open the lash simulator",
+    },
+    faqs: [
+      {
+        q: "What is an eyelash simulator?",
+        a: "An eyelash simulator is a tool that adds lash extensions to a photo of your face, so you can preview styles such as natural, cat eye or volume on your own eyes before you book.",
+      },
+      {
+        q: "Is there a free eyelash extension simulator online?",
+        a: "Yes. Lash Try-On is free and runs in your browser. You can try 13 styles, change the lash map in millimetres and save your look, with no sign-up.",
+      },
+      {
+        q: "How accurate are eyelash simulators?",
+        a: "Filters and AI images give a rough idea. A measured simulator that sizes lashes in mm from your iris and maps them at the inner corner, iris, pupil and outer corner is much closer to what a lash artist applies, though your artist will still fit the set to your natural lashes.",
+      },
+      {
+        q: "Can an eyelash simulator show a lash lift?",
+        a: "Lash Try-On includes a Lash Lift style, which shows your own lashes lifted with a strong curl and tinted, so you can compare it with extensions.",
+      },
+      {
+        q: "Do lash artists use eyelash simulators?",
+        a: "Some do, for consultations. Clients try styles on their own eyes before the appointment and bring or send the look with its lash map. Salons can also have their own branded version of Lash Try-On.",
+      },
+    ],
+    related: [
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
+      ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
+    ],
+  },
+];
+
+// ---------- Page shell ----------
+
+function head({ title, description, url, ogType, ogTitle, jsonLd }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="${url}" />
+<meta name="theme-color" content="#faf6f2" />
+<meta property="og:type" content="${ogType}" />
+<meta property="og:site_name" content="Lash Try-On" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${esc(ogTitle)}" />
+<meta property="og:description" content="${esc(description)}" />
+<meta property="og:image" content="${SITE}/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${esc(ogTitle)}" />
+<meta name="twitter:description" content="${esc(description)}" />
+<meta name="twitter:image" content="${SITE}/og-image.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
+<style>${css}${extraCss}</style>
+</head>`;
+}
+
+const FOOTER = `<footer><a href="/">Lash Try-On</a> · <a href="/blog/">Blog</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/about/">About</a></footer>`;
+const PUBLISHER = { "@type": "Organization", name: "Lash Try-On", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } };
+
+function postPage(p) {
+  const url = `${SITE}/blog/${p.slug}/`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#post`,
+        headline: p.title,
+        description: p.description,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: "en",
+        datePublished: p.published,
+        dateModified: p.updated,
+        image: `${SITE}/og-image.png`,
+        author: { "@type": "Organization", name: "Lash Try-On", url: `${SITE}/` },
+        publisher: PUBLISHER,
+        isPartOf: { "@type": "Blog", "@id": `${SITE}/blog/#blog`, name: "Lash Try-On blog", url: `${SITE}/blog/` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Lash Try-On", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+          { "@type": "ListItem", position: 3, name: p.title, item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
+  return `${head({ title: p.seoTitle, description: p.description, url, ogType: "article", ogTitle: p.ogTitle, jsonLd })}
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / <a href="/blog/">Blog</a> / ${esc(p.title)}</nav>
+<main>
+<article>
+<h1>${esc(p.title)}</h1>
+<p class="lead">${esc(p.lead)}</p>
+<p class="updated">Published ${niceDate(p.published)}${p.updated !== p.published ? ` · Updated ${niceDate(p.updated)}` : ""}</p>
+
+<section class="panel" aria-label="Short answer">
+${p.answer}
+</section>
+
+<nav class="toc" aria-labelledby="toc-h"><strong id="toc-h">In this guide</strong>
+<ol>${p.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ol>
+</nav>
+${p.body()}
+
+<section class="cta" aria-labelledby="cta-h">
+<h2 id="cta-h">${esc(p.cta.h)}</h2>
+<p>${esc(p.cta.p)}</p>
+<a class="btn" href="/">${esc(p.cta.btn)}</a>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Questions</h2>
+<dl>
+${p.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
+</dl>
+</section>
+
+<section aria-labelledby="related-h">
+<h2 id="related-h">Keep reading</h2>
+<ul class="related">${p.related.map(([href, t]) => `<li><a href="${href}">${esc(t)}</a></li>`).join("")}</ul>
+</section>
+</article>
+</main>
+${FOOTER}
+</div>
+</body>
+</html>
+`;
+}
+
+function indexPage() {
+  const url = `${SITE}/blog/`;
+  const title = "Lash Extension Guides and Tips | Lash Try-On Blog";
+  const description =
+    "Guides for choosing lash extensions: how to try on lashes online, how to tell a realistic eyelash simulator from a filter, lash maps and lash types explained.";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${url}#blog`,
+        name: "Lash Try-On blog",
+        description,
+        url,
+        inLanguage: "en",
+        publisher: PUBLISHER,
+        blogPost: POSTS.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          url: `${SITE}/blog/${p.slug}/`,
+          datePublished: p.published,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Lash Try-On", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: url },
+        ],
+      },
+    ],
+  };
+  return `${head({ title, description, url, ogType: "website", ogTitle: "Lash Try-On blog", jsonLd })}
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / Blog</nav>
+<main>
+<h1>Lash extension guides</h1>
+<p class="lead">Practical guides for choosing lash extensions you'll love: how to preview styles on your own eyes, what the numbers on a lash map mean, and what to take to your lash artist.</p>
+<ul class="posts">
+${POSTS.map(
+  (p) => `<li><h2><a href="/blog/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><p class="updated">${niceDate(p.published)}</p></li>`,
+).join("\n")}
+<li><h2><a href="/lash-map-guide/">Lash maps by eye shape</a></h2><p>Starting lash maps in mm for almond, round, hooded, downturned, upturned and monolid eyes, with the curl to ask for.</p></li>
+<li><h2><a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a></h2><p>What changes between lash types, and what 2D, 3D and 5D mean.</p></li>
+</ul>
+</main>
+${FOOTER}
+</div>
+</body>
+</html>
+`;
+}
+
+function write(rel, html) {
+  const out = join(root, "public", rel, "index.html");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  console.log(`Wrote ${out} (${html.length} bytes)`);
+}
+
+write("blog", indexPage());
+for (const p of POSTS) write(join("blog", p.slug), postPage(p));
