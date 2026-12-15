@@ -385,7 +385,7 @@ export function drawMapGuide(ctx, eyes, style) {
       // Label: mm value in a small pill above the line.
       const text = `${+style.map[i].toFixed(1)}`;
       ctx.setLineDash([]);
-      ctx.font = `700 ${font}px Manrope, Arial, sans-serif`;
+      ctx.font = `700 ${font}px Geist, Manrope, Arial, sans-serif`;
       const tw = ctx.measureText(text).width;
       const r = font * 0.75;
       const cx = b.x + eye.up.x * r;

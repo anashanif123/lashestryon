@@ -18,6 +18,14 @@ function HeroShowcase({ styles }) {
   const style = styles[i];
 
   return (
+    <div className="showcase-wrap">
+    <span className="float-chip chip-a" aria-hidden="true">
+      <span className="chip-dot" />
+      Real mm, sized to your iris
+    </span>
+    <span className="float-chip chip-b" aria-hidden="true">
+      {styles.length} styles · free
+    </span>
     <figure
       className="showcase"
       onMouseEnter={() => setPaused(true)}
@@ -49,6 +57,7 @@ function HeroShowcase({ styles }) {
         ))}
       </div>
     </figure>
+    </div>
   );
 }
 
@@ -128,42 +137,18 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
             </button>
           </div>
           {notice}
-          <ul className="trust-row">
+          <ul className="trust-row stat-row">
             <li>
-              <span className="trust-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16">
-                  <path
-                    d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              Private: nothing is uploaded
+              <strong>{styles.length}</strong>
+              <span>lash styles to try</span>
             </li>
             <li>
-              <span className="trust-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16">
-                  <path d="M3 17h18M6 17v-3m4 3v-5m4 5v-5m4 5v-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </span>
-              Real lash maps in mm
+              <strong>5</strong>
+              <span>mapping points in mm</span>
             </li>
             <li>
-              <span className="trust-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16">
-                  <path
-                    d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.3L12 15.4 7.1 18.1l1.1-5.3-4-3.7 5.4-.6z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-              Free, no sign-up
+              <strong>0</strong>
+              <span>photos uploaded</span>
             </li>
           </ul>
           <p className="drop-hint">or drop a photo anywhere here</p>
