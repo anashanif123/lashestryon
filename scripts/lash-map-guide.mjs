@@ -327,7 +327,7 @@ ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </section>
 </article>
 </main>
-<footer>These maps are starting points to discuss with your lash artist, who will fit them to your natural lashes. <a href="/">Lash Try-On</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a></footer>
+<footer>These maps are starting points to discuss with your lash artist, who will fit them to your natural lashes. <a href="/">Lash Try-On</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/about/">About</a></footer>
 </div>
 </body>
 </html>

@@ -1158,6 +1158,11 @@ export default function App() {
           <span>Your photo is processed on your device and never uploaded.</span>
           <span className="footer-contact">
             Want this try-on for your salon, or have a question?{" "}
+            {SALON_NAME === "Lash Try-On" && (
+              <>
+                <a href="/about/">Read about us</a>,{" "}
+              </>
+            )}
             <button type="button" className="link-btn" onClick={openContact}>
               Send us a message
             </button>{" "}
