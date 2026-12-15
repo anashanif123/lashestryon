@@ -283,6 +283,10 @@ export default function App() {
     setContactOpen(true);
   }, []);
   const [toast, setToast] = useState("");
+  // /#contact (linked from the salons page) opens the contact form straight away.
+  useEffect(() => {
+    if (window.location.hash === "#contact") setContactOpen(true);
+  }, []);
 
   const canvasRef = useRef(null);
   const videoRef = useRef(null);
@@ -1160,7 +1164,8 @@ export default function App() {
             Want this try-on for your salon, or have a question?{" "}
             {SALON_NAME === "Lash Try-On" && (
               <>
-                <a href="/about/">Read about us</a>,{" "}
+                <a href="/lash-try-on-for-salons/">See how it works for salons</a>,{" "}
+                <a href="/about/">read about us</a>,{" "}
               </>
             )}
             <button type="button" className="link-btn" onClick={openContact}>

@@ -210,7 +210,8 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
           <p className="guide-link">
             Not sure which map suits your eyes? <a href="/lash-map-guide/">See lash maps by eye shape</a>, in mm for
             almond, round, hooded and downturned eyes. Or compare{" "}
-            <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.
+            <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>. New to this? Read{" "}
+            <a href="/blog/how-to-try-on-lash-extensions-online/">how to try on lash extensions online</a>.
           </p>
         )}
       </section>

@@ -240,7 +240,7 @@ ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </section>
 </article>
 </main>
-<footer>These are general guides. Your lash artist will choose the type and thickness your natural lashes can safely hold. <a href="/">Lash Try-On</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/about/">About</a></footer>
+<footer>These are general guides. Your lash artist will choose the type and thickness your natural lashes can safely hold. <a href="/">Lash Try-On</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/blog/">Blog</a> · <a href="/about/">About</a></footer>
 </div>
 </body>
 </html>

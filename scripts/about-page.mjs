@@ -148,12 +148,12 @@ ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 
 <section class="panel" aria-labelledby="more-h">
 <h2 id="more-h">Guides and pages</h2>
-<p><a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a></p>
+<p><a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/blog/">Blog</a> · <a href="/lash-try-on-for-salons/">For lash salons</a></p>
 <p>Questions or a salon version: use the contact form on the <a href="/">home page</a> or email <a href="mailto:${EMAIL}?subject=Lash%20Try-On">${EMAIL}</a>.</p>
 </section>
 </article>
 </main>
-<footer><a href="/">Lash Try-On</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a></footer>
+<footer><a href="/">Lash Try-On</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/blog/">Blog</a></footer>
 </div>
 </body>
 </html>
@@ -175,6 +175,9 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [About Lash Try-On](${SITE}/about/): what it is, how it works and who makes it
 - [Lash maps by eye shape](${SITE}/lash-map-guide/): lash maps in mm for almond, round, hooded, monolid, downturned and upturned eyes
 - [Classic vs hybrid vs volume lashes](${SITE}/classic-vs-hybrid-vs-volume-lashes/): the lash extension types compared, with 2D to 8D fans explained
+- [Lash try-on for salons](${SITE}/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
+- [How to try on lash extensions online](${SITE}/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
+- [Eyelash simulator: how to preview lash extensions realistically](${SITE}/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
 
 ## Contact
 
