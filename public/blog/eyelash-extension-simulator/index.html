@@ -85,21 +85,120 @@ svg .end{font:500 10.5px var(--body);fill:var(--muted)}
 .cta .btn{background:#fff;color:var(--ink)}.cta .btn:hover{background:var(--accent-soft)}
 .faq dt{font-weight:700;margin-top:16px}.faq dd{margin:4px 0 0;color:var(--ink-soft);max-width:68ch}
 footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:30px}
-.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem}.answer strong{color:var(--ink)}
-.toc{font-size:.95rem}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
+</style>
+<style>
+:root{--bg-deep:#f3ebe5;--line-strong:#dccbc2;--r-lg:24px;--r-md:16px;--shadow-sm:0 1px 2px rgba(58,26,40,.05),0 2px 8px rgba(58,26,40,.04);--shadow-md:0 2px 6px rgba(58,26,40,.05),0 12px 32px rgba(58,26,40,.08);--shadow-lg:0 24px 60px rgba(58,26,40,.16);--ease:cubic-bezier(.22,1,.36,1)}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(176,138,90,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(140,59,94,.07),transparent 60%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased;font-size:16.5px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.22 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body>*{position:relative;z-index:1}
+::selection{background:var(--accent-soft);color:var(--ink)}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:30;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip-link:focus{top:12px}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(250,246,242,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(234,223,216,.8)}
+.site-head-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.site-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--accent);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.brand-text{display:grid;line-height:1}
+.brand-name{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{margin-top:4px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+.site-nav{display:flex;gap:2px;margin-left:auto}
+.site-nav a,.menu-panel a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 13px;border-radius:999px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.site-nav a:hover,.menu-panel a:hover{background:var(--panel);color:var(--accent)}
+.site-nav a[aria-current],.menu-panel a[aria-current]{color:var(--accent);background:var(--accent-soft)}
+.head-cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 20px -8px var(--accent);transition:filter .2s var(--ease),transform .15s var(--ease)}
+.head-cta:hover{filter:brightness(.92)}.head-cta:active{transform:translateY(1px) scale(.985)}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:14px;border:1px solid var(--line-strong);background:var(--panel);display:grid;align-content:center;justify-items:center;gap:4px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s var(--ease),opacity .2s}
+.menu[open] summary span:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu[open] summary span:nth-child(2){opacity:0}.menu[open] summary span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-panel{position:absolute;left:12px;right:12px;top:calc(100% + 8px);display:grid;gap:2px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg)}
+.menu-panel a{padding:13px 14px;font-size:16px}
+.menu-panel .menu-cta{margin-top:6px;color:#fff;justify-content:center}
+.menu-panel .menu-cta:hover{color:#fff;background:var(--accent)}
+@media (max-width:1020px){.site-nav{display:none}.head-cta{margin-left:auto}}
+@media (max-width:1020px){.menu{display:block;margin-left:0}}
+@media (max-width:560px){.site-head-in{padding:10px 16px;gap:10px}.head-cta{display:none}.menu{margin-left:auto}.brand-mark{width:40px;height:40px;border-radius:12px}.brand-name{font-size:23px}.brand-sub{font-size:9.5px}.menu-panel .menu-cta{display:flex}}
+@media (min-width:561px){.menu-panel .menu-cta{display:none}}
+
+/* Page */
+.wrap{max-width:900px;padding:0 24px}
+main{padding:10px 0 20px}
+.crumbs{font-size:.84rem;margin:26px 0 0;letter-spacing:.01em}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--accent);text-decoration:underline}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.crumbs+main .eyebrow,.crumbs+main h1{margin-top:18px}
+h1{font:500 clamp(2.4rem,6.4vw,3.9rem)/1.04 var(--display);letter-spacing:-.02em;margin:.25em 0 .35em;text-wrap:balance}
+article>h2,main>h2,section>h2{font-weight:500;letter-spacing:-.015em}
+h2{font:500 clamp(1.8rem,4.4vw,2.4rem)/1.1 var(--display);letter-spacing:-.015em}
+.lead{font-size:1.15rem;line-height:1.65;color:var(--ink-soft);max-width:60ch;text-wrap:pretty}
+.updated{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:4px 0 6px}
+p,li{text-wrap:pretty}
+a{text-underline-offset:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow-sm);margin:32px 0}
+@media (max-width:560px){.panel{padding:20px 16px;border-radius:20px}.wrap{padding:0 18px}}
+table{border-collapse:separate;border-spacing:0}
+.table-scroll{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);overflow-x:auto}
+.panel .table-scroll{border:0;background:transparent}
+th,td{padding:12px 12px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(244,230,236,.35)}
+.btn{min-height:46px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 20px -8px var(--accent)}
+.cta{position:relative;overflow:hidden;background:radial-gradient(600px 260px at 90% 0%,rgba(140,59,94,.55),transparent 70%),radial-gradient(500px 240px at 0% 100%,rgba(176,138,90,.28),transparent 70%),var(--ink);border-radius:28px;padding:46px 26px;margin:48px 0;box-shadow:var(--shadow-lg)}
+.cta h2{font-size:clamp(2rem,5vw,2.7rem)}
+.cta .btn{box-shadow:none;min-height:50px;padding:13px 26px;font-size:1rem}
+.faq dl{margin:0}
+.faq dt{font-size:1.02rem;margin-top:0;padding-top:18px;border-top:1px solid var(--line)}
+.faq dd{padding-bottom:18px;margin:6px 0 0}
+.faq dl dd:last-of-type{border-bottom:1px solid var(--line)}
+.panel .faq dt:first-child,dl.faq dt:first-child{border-top:0;padding-top:4px}
+
+/* Footer */
+footer.site-foot{margin:56px 0 0;padding:0;border:0;color:#e9dde2;font-size:.94rem;background:var(--ink);position:relative;z-index:1}
+.site-foot-in{max-width:1180px;margin:0 auto;padding:48px 24px 28px}
+.foot-note{margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.12);color:#cdbcc4;font-size:.92rem;max-width:none}
+.foot-grid{display:grid;gap:34px;grid-template-columns:1.6fr 1fr 1fr 1fr}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+.site-foot .site-brand{color:#fff}
+.site-foot .brand-mark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#e8b9cc;box-shadow:none}
+.site-foot .brand-sub{color:#b9a5ae}
+.foot-brand p{color:#cdbcc4;margin:16px 0 18px;max-width:38ch}
+.foot-btn{display:inline-flex;min-height:44px;align-items:center;padding:10px 20px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;font-size:.94rem}
+.foot-btn:hover{background:var(--accent-soft)}
+.site-foot h2{font:700 .75rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#b9a5ae;margin:6px 0 14px}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-foot li a{color:#f4ecef;text-decoration:none}
+.site-foot li a:hover{color:#fff;text-decoration:underline}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:40px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);color:#b9a5ae;font-size:.85rem;max-width:none}
+.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
+.toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
 .code{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);white-space:nowrap}
 .check{list-style:none;padding:0}.check li{padding-left:1.6em;position:relative;margin:6px 0}.check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .posts{list-style:none;padding:0;display:grid;gap:16px}.posts li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.posts h2{font-size:1.6rem;margin:0 0 .3em}.posts h2 a{color:var(--ink);text-decoration:none}.posts h2 a:hover{color:var(--accent)}.posts p{margin:.3em 0}
+.posts li{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}.posts li:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}.posts h2{font-size:1.75rem;margin:0 0 .3em}.posts h2 a{color:var(--ink);text-decoration:none}.posts h2 a:hover{color:var(--accent)}.posts p{margin:.3em 0}
 .related{display:grid;gap:10px;padding:0;list-style:none}@media(min-width:640px){.related{grid-template-columns:1fr 1fr}}.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-head">
+<div class="site-head-in">
+<a class="site-brand" href="/" aria-label="Lash Try-On home"><span class="brand-mark"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 22c4-6 9-9 14-9s10 3 14 9c-4 6-9 9-14 9s-10-3-14-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="22" r="4.6" fill="currentColor"/><path d="M9 17.5 6.5 14M13 14.6 11.6 10.6M17.6 13.1 17 8.8M22.4 13.1 23 8.8M27 14.6l1.4-4M31 17.5l2.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="brand-text"><span class="brand-name">Lash Try-On</span><span class="brand-sub">Virtual lash try-on</span></span></a>
+<nav class="site-nav" aria-label="Main"><a href="/lash-map-guide/">Lash maps</a><a href="/classic-vs-hybrid-vs-volume-lashes/">Lash types</a><a href="/blog/" aria-current="page">Blog</a><a href="/lash-try-on-for-salons/">For salons</a><a href="/about/">About</a></nav>
+<a class="head-cta" href="/">Try it on your selfie</a>
+<details class="menu"><summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+<nav class="menu-panel" aria-label="Main"><a href="/lash-map-guide/">Lash maps</a><a href="/classic-vs-hybrid-vs-volume-lashes/">Lash types</a><a href="/blog/" aria-current="page">Blog</a><a href="/lash-try-on-for-salons/">For salons</a><a href="/about/">About</a><a class="head-cta menu-cta" href="/">Try it on your selfie</a></nav>
+</details>
+</div>
+</header>
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / <a href="/blog/">Blog</a> / Eyelash Simulator: How to Preview Lash Extensions Realistically</nav>
-<main>
+<main id="content">
 <article>
+<p class="eyebrow">Lash Try-On blog</p>
 <h1>Eyelash Simulator: How to Preview Lash Extensions Realistically</h1>
 <p class="lead">An eyelash simulator shows lash extensions on a photo of your face. Some are quick filters, some are AI images, and some measure your eyes and build the set the way a lash artist would. Here's how to tell them apart, and how to check that what you see is something you can actually book.</p>
 <p class="updated">Published 15 December 2026</p>
@@ -177,7 +276,20 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 </section>
 </article>
 </main>
-<footer><a href="/">Lash Try-On</a> · <a href="/blog/">Blog</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/about/">About</a></footer>
 </div>
+<footer class="site-foot">
+<div class="site-foot-in">
+
+<div class="foot-grid">
+<div class="foot-brand"><a class="site-brand" href="/"><span class="brand-mark"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 22c4-6 9-9 14-9s10 3 14 9c-4 6-9 9-14 9s-10-3-14-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="22" r="4.6" fill="currentColor"/><path d="M9 17.5 6.5 14M13 14.6 11.6 10.6M17.6 13.1 17 8.8M22.4 13.1 23 8.8M27 14.6l1.4-4M31 17.5l2.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="brand-text"><span class="brand-name">Lash Try-On</span><span class="brand-sub">Virtual lash try-on</span></span></a>
+<p>Try lash extension styles on your own selfie, with real lash maps in mm. Free, and your photo never leaves your device.</p>
+<a class="foot-btn" href="/">Try lashes on your selfie</a></div>
+<div><h2>Guides</h2><ul><li><a href="/lash-map-guide/">Lash maps by eye shape</a></li><li><a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume</a></li><li><a href="/blog/how-to-try-on-lash-extensions-online/">How to try on lashes online</a></li><li><a href="/blog/eyelash-extension-simulator/">Eyelash simulator guide</a></li></ul></div>
+<div><h2>For salons</h2><ul><li><a href="/lash-try-on-for-salons/">Lash try-on for salons</a></li><li><a href="/?s=example">See a sample salon</a></li><li><a href="/#contact">Get it for your salon</a></li></ul></div>
+<div><h2>Lash Try-On</h2><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+</div>
+<p class="foot-base"><span>© 2026 Lash Try-On</span><span>Your photo is processed on your device and never uploaded.</span></p>
+</div>
+</footer>
 </body>
 </html>

@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES } from "../src/lib/lashStyles.js";
+import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -121,14 +122,16 @@ const html = `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
-<style>${css}${extraCss}</style>
+<style>${css}</style>
+<style>${SITE_CSS}${extraCss}</style>
 </head>
 <body>
+${siteHeader("about")}
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try it on your selfie</a></header>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / About</nav>
-<main>
+<main id="content">
 <article>
+<p class="eyebrow">About</p>
 <h1>About Lash Try-On</h1>
 <p class="lead">${esc(SUMMARY)}</p>
 
@@ -153,8 +156,8 @@ ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </section>
 </article>
 </main>
-<footer><a href="/">Lash Try-On</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/blog/">Blog</a></footer>
 </div>
+${siteFooter()}
 </body>
 </html>
 `;

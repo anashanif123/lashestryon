@@ -5,6 +5,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
+import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(root, "public", "lash-map-guide", "index.html");
@@ -281,13 +282,15 @@ svg .end{font:500 10.5px var(--body);fill:var(--muted)}
 .faq dt{font-weight:700;margin-top:16px}.faq dd{margin:4px 0 0;color:var(--ink-soft);max-width:68ch}
 footer{padding:26px 0 40px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:30px}
 </style>
+<style>${SITE_CSS}</style>
 </head>
 <body>
+${siteHeader("maps")}
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / Lash maps by eye shape</nav>
-<main>
+<main id="content">
 <article>
+<p class="eyebrow">Lash map guide</p>
 <h1>Lash maps by eye shape</h1>
 <p class="lead">The right lash map depends on the shape of your eyes. Below are starting maps in millimetres for almond, round, hooded, downturned, upturned and monolid eyes, with the curl to ask for and what to go easy on.</p>
 <p class="updated">Updated ${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
@@ -327,8 +330,8 @@ ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </section>
 </article>
 </main>
-<footer>These maps are starting points to discuss with your lash artist, who will fit them to your natural lashes. <a href="/">Lash Try-On</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/blog/">Blog</a> · <a href="/about/">About</a></footer>
 </div>
+${siteFooter("These maps are starting points to discuss with your lash artist, who will fit them to your natural lashes.")}
 </body>
 </html>
 `;

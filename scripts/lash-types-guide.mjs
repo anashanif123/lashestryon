@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
+import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SLUG = "classic-vs-hybrid-vs-volume-lashes";
@@ -193,14 +194,16 @@ const html = `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
-<style>${css}${extraCss}</style>
+<style>${css}</style>
+<style>${SITE_CSS}${extraCss}</style>
 </head>
 <body>
+${siteHeader("types")}
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / Classic vs hybrid vs volume lashes</nav>
-<main>
+<main id="content">
 <article>
+<p class="eyebrow">Lash types guide</p>
 <h1>Classic vs hybrid vs volume lashes</h1>
 <p class="lead">The short answer: classic is one extension per natural lash and looks the most natural, volume is a fan of fine extensions per lash and looks the fullest, and hybrid mixes the two. Here's how they compare and how to pick.</p>
 <p class="updated">Updated ${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
@@ -240,8 +243,8 @@ ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </section>
 </article>
 </main>
-<footer>These are general guides. Your lash artist will choose the type and thickness your natural lashes can safely hold. <a href="/">Lash Try-On</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/blog/">Blog</a> · <a href="/about/">About</a></footer>
 </div>
+${siteFooter("These are general guides. Your lash artist will choose the type and thickness your natural lashes can safely hold.")}
 </body>
 </html>
 `;
