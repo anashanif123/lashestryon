@@ -893,11 +893,11 @@ body {
 .hero { padding-top: 48px; gap: 56px; }
 .hero-copy { gap: 22px; }
 .hero h1 {
-  font-weight: 700; letter-spacing: -0.05em; line-height: 0.92; font-size: clamp(46px, 7vw, 96px);
+  font-weight: 700; letter-spacing: -0.042em; line-height: 0.95; font-size: clamp(46px, 6.3vw, 86px);
 }
 .hero h1 em {
   font-style: normal; color: var(--accent); position: relative; white-space: nowrap;
-  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 16%, transparent) 62%, color-mix(in srgb, var(--accent) 16%, transparent) 90%, transparent 90%);
+  background: linear-gradient(transparent 72%, color-mix(in srgb, var(--accent) 18%, transparent) 72%, color-mix(in srgb, var(--accent) 18%, transparent) 88%, transparent 88%);
 }
 .hero-lead { font-size: 18px; color: var(--ink-soft); }
 .primary-btn, .book-btn {
@@ -942,7 +942,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 14px 34px -14px rgba(122, 36, 72, 0.35);
   animation: chip-float 6s ease-in-out infinite;
 }
-.chip-a { left: -22px; top: 34%; }
+.chip-a { left: -22px; top: 12%; }
 .chip-b { right: -16px; bottom: 16%; animation-delay: -3s; background: var(--ink); color: #fff; border-color: var(--ink); }
 .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 4px rgba(47, 163, 107, 0.16); }
 @keyframes chip-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
