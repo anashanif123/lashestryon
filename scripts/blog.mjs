@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
+import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -24,13 +25,13 @@ const style = (id) => {
 const spec = (id) => specText(style(id));
 const niceDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem}.answer strong{color:var(--ink)}
+const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
 .code{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);white-space:nowrap}
 .check{list-style:none;padding:0}.check li{padding-left:1.6em;position:relative;margin:6px 0}.check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .posts{list-style:none;padding:0;display:grid;gap:16px}.posts li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.posts h2{font-size:1.6rem;margin:0 0 .3em}.posts h2 a{color:var(--ink);text-decoration:none}.posts h2 a:hover{color:var(--accent)}.posts p{margin:.3em 0}
+.posts li{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}.posts li:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}.posts h2{font-size:1.75rem;margin:0 0 .3em}.posts h2 a{color:var(--ink);text-decoration:none}.posts h2 a:hover{color:var(--accent)}.posts p{margin:.3em 0}
 .related{display:grid;gap:10px;padding:0;list-style:none}@media(min-width:640px){.related{grid-template-columns:1fr 1fr}}.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;font-weight:600}`;
 
 // ---------- Posts ----------
@@ -296,11 +297,11 @@ function head({ title, description, url, ogType, ogTitle, jsonLd }) {
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
-<style>${css}${extraCss}</style>
+<style>${css}</style>
+<style>${SITE_CSS}${extraCss}</style>
 </head>`;
 }
 
-const FOOTER = `<footer><a href="/">Lash Try-On</a> · <a href="/blog/">Blog</a> · <a href="/lash-map-guide/">Lash maps by eye shape</a> · <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> · <a href="/lash-try-on-for-salons/">For lash salons</a> · <a href="/about/">About</a></footer>`;
 const PUBLISHER = { "@type": "Organization", name: "Lash Try-On", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } };
 
 function postPage(p) {
@@ -339,11 +340,12 @@ function postPage(p) {
   };
   return `${head({ title: p.seoTitle, description: p.description, url, ogType: "article", ogTitle: p.ogTitle, jsonLd })}
 <body>
+${siteHeader("blog")}
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / <a href="/blog/">Blog</a> / ${esc(p.title)}</nav>
-<main>
+<main id="content">
 <article>
+<p class="eyebrow">Lash Try-On blog</p>
 <h1>${esc(p.title)}</h1>
 <p class="lead">${esc(p.lead)}</p>
 <p class="updated">Published ${niceDate(p.published)}${p.updated !== p.published ? ` · Updated ${niceDate(p.updated)}` : ""}</p>
@@ -376,8 +378,8 @@ ${p.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </section>
 </article>
 </main>
-${FOOTER}
 </div>
+${siteFooter()}
 </body>
 </html>
 `;
@@ -417,10 +419,11 @@ function indexPage() {
   };
   return `${head({ title, description, url, ogType: "website", ogTitle: "Lash Try-On blog", jsonLd })}
 <body>
+${siteHeader("blog")}
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Lash Try-On</a><a class="btn btn-sm" href="/">Try on your selfie</a></header>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Lash Try-On</a> / Blog</nav>
-<main>
+<main id="content">
+<p class="eyebrow">Lash Try-On blog</p>
 <h1>Lash extension guides</h1>
 <p class="lead">Practical guides for choosing lash extensions you'll love: how to preview styles on your own eyes, what the numbers on a lash map mean, and what to take to your lash artist.</p>
 <ul class="posts">
@@ -431,8 +434,8 @@ ${POSTS.map(
 <li><h2><a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a></h2><p>What changes between lash types, and what 2D, 3D and 5D mean.</p></li>
 </ul>
 </main>
-${FOOTER}
 </div>
+${siteFooter()}
 </body>
 </html>
 `;
