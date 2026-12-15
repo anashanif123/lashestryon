@@ -111,7 +111,7 @@ const jsonLd = {
   ],
 };
 
-const extraCss = `.features{display:grid;gap:14px;margin:16px 0 0;padding:0;list-style:none}@media(min-width:720px){.features{grid-template-columns:1fr 1fr}}.features li{border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:14px 16px;background:#fff}.features h3{margin:0 0 6px;font-size:1.02rem}.features p{margin:0}.steps{margin:12px 0 0;padding-left:1.3em}.steps li{margin:6px 0}.cta .btn{margin:6px}.cta .btn.btn-ghost{background:transparent;color:#fff;border:1px solid #fff}.cta .btn.btn-ghost:hover{background:rgba(255,255,255,.12)}`;
+const extraCss = `.features{display:grid;gap:14px;margin:16px 0 0;padding:0;list-style:none}@media(min-width:720px){.features{grid-template-columns:1fr 1fr}}.features li{border:1px solid var(--line);border-radius:22px;padding:16px 18px;background:rgba(255,255,255,.035)}.features h3{margin:0 0 6px;font-size:1.02rem}.features p{margin:0}.steps{margin:12px 0 0;padding-left:1.3em}.steps li{margin:6px 0}.cta .btn{margin:6px}.cta .btn.btn-ghost{background:transparent;color:#fff;border:1px solid #fff}.cta .btn.btn-ghost:hover{background:rgba(255,255,255,.12)}`;
 
 const html = `<!doctype html>
 <html lang="en">
