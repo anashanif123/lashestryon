@@ -50,7 +50,20 @@
             "@id": "https://lashtryon.com/#website",
             "url": "https://lashtryon.com/",
             "name": "Lash Try-On",
+            "alternateName": "LashTryOn",
+            "publisher": { "@id": "https://lashtryon.com/#org" },
             "inLanguage": "en"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://lashtryon.com/#org",
+            "name": "Lash Try-On",
+            "alternateName": ["LashTryOn", "lashtryon.com", "Virtual Lash Try-On"],
+            "url": "https://lashtryon.com/",
+            "logo": "https://lashtryon.com/icon-512.png",
+            "description": "Lash Try-On makes a free virtual lash extension try-on that runs in the browser, and branded versions of it for lash salons and lash artists.",
+            "email": "anashanifdev@gmail.com",
+            "founder": { "@type": "Person", "@id": "https://lashtryon.com/about/#maker", "name": "Muhammad Anas" }
           },
           {
             "@type": "WebApplication",
@@ -68,6 +81,18 @@
               "priceCurrency": "USD"
             },
             "image": "https://lashtryon.com/og-image.png",
+            "screenshot": "https://lashtryon.com/og-image.png",
+            "featureList": [
+              "13 lash extension styles, from Natural to Mega Volume, drawn on your own selfie",
+              "Lash map editor in millimetres with J, B, C, CC, D, L and M curls",
+              "Classic or 2D to 8D volume fans with safe thickness pairs",
+              "Before and after slider and all styles side by side",
+              "Save and share your look with the lash map",
+              "Photo processed on your device, never uploaded",
+              "Branded versions for lash salons with a booking button"
+            ],
+            "publisher": { "@id": "https://lashtryon.com/#org" },
+            "creator": { "@id": "https://lashtryon.com/#org" },
             "inLanguage": "en"
           },
           {
@@ -127,9 +152,58 @@
         ]
       }
     </script>
+    <style>
+      .prerender { max-width: 720px; margin: 0 auto; padding: 48px 20px; font-family: Manrope, system-ui, sans-serif; color: #2b2320; line-height: 1.6; }
+      .prerender h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.2rem; line-height: 1.15; margin: 0 0 16px; }
+      .prerender h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+      .prerender dt { font-weight: 700; margin-top: 10px; }
+      .prerender dd { margin: 2px 0 0; }
+      .prerender a { color: inherit; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Plain HTML for search engines and AI assistants that don't run JavaScript. React replaces it on load. -->
+      <div class="prerender">
+        <h1>Virtual Lash Try-On: see your lashes before you book</h1>
+        <p>
+          Lash Try-On is a free virtual lash extension try-on, an eyelash simulator that lets you try lashes online. Upload a selfie or use your camera and try 13 lash
+          extension styles on your own eyes: Natural, Cat Eye, Doll Eye, Open Eye, Squirrel, Fox Eye, Hybrid, Wispy,
+          Volume, Mega Volume, Wet Look, Anime and Lash Lift. Fine-tune the lash map in millimetres, then take the look
+          to your lash artist. Your photo is processed on your device and never uploaded. No app and no sign-up.
+        </p>
+        <h2>How it works</h2>
+        <ol>
+          <li>Add a selfie: upload a front-facing photo or use your camera.</li>
+          <li>Try every style: natural to mega volume, drawn on your own eyes in real millimetres.</li>
+          <li>Book with confidence: save the look and send it to your lash artist, lash map included.</li>
+        </ol>
+        <h2>Questions</h2>
+        <dl>
+          <dt>What is a virtual lash try-on?</dt>
+          <dd>It draws lash extension styles onto your own selfie, so you can see classic, hybrid and volume sets on your eyes before you book an appointment.</dd>
+          <dt>Is my photo uploaded anywhere?</dt>
+          <dd>No. The photo is read and drawn on in your own browser. Nothing is sent to a server, and nothing is kept after you close the page.</dd>
+          <dt>What is the difference between classic, hybrid and volume lashes?</dt>
+          <dd>Classic puts one extension on each natural lash for a soft, natural look. Volume uses a small fan of fine lashes on each one for a fuller look, and hybrid mixes the two.</dd>
+          <dt>What is a lash map?</dt>
+          <dd>A lash map is the plan your lash artist follows: the length in millimetres at each point along the eye, plus the curl and thickness. You can change it here and take it to your appointment.</dd>
+          <dt>Is it free?</dt>
+          <dd>Yes. Trying styles, adjusting the lash map and saving your look are free, with no sign-up.</dd>
+          <dt>Can I add the try-on to my lash salon's website?</dt>
+          <dd>Yes. Salons can have their own version with their name, colours and lash menu. Use the contact form on this page to ask.</dd>
+        </dl>
+        <p>
+          <a href="/lash-map-guide/">Lash maps by eye shape</a> ·
+          <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume lashes</a> ·
+          <a href="/about/">About Lash Try-On</a>
+        </p>
+      </div>
+    </div>
+    <script>
+      // Salon links, the embed and the setup page show their own content, so don't flash the general text there.
+      if (location.search) document.querySelector(".prerender").style.display = "none";
+    </script>
     <noscript>
       <h1>Virtual Lash Try-On: see your lashes before you book</h1>
       <p>

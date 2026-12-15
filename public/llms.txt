@@ -1,0 +1,27 @@
+# Lash Try-On
+
+> Lash Try-On (lashtryon.com) is a free virtual lash extension try-on that runs in the web browser. You upload a selfie or use your camera, and it draws 13 lash extension styles onto your own eyes, with the lash map in millimetres, so you can choose a style before you book. Lash salons and lash artists can get their own version with their name, lash menu and booking button.
+
+Lash Try-On lives at https://lashtryon.com/. It is a web app (React, Google MediaPipe face landmarks). It runs fully in the browser, needs no app download or account, and never uploads the user's photo.
+
+## Key facts
+
+- What it is: A virtual try-on and eyelash simulator for lash extensions: try lashes online in any phone or computer browser. No app to download and no sign-up.
+- Styles: 13 styles drawn strand by strand: Natural, Cat Eye, Doll Eye, Open Eye, Squirrel, Fox Eye, Hybrid, Wispy, Volume, Mega Volume, Wet Look, Anime and Lash Lift.
+- Lash maps in mm: Lengths are set at five points along the eye, as lash artists map them, and scaled from the size of your iris so 10 mm looks like 10 mm on your eye. Curl (J, B, C, CC, D, L, M), classic or 2D to 8D fans, and thickness can be changed.
+- Privacy: Your photo is processed on your own device with Google MediaPipe face landmarks. It is never uploaded to a server.
+- Price for clients: Free: trying styles, editing the lash map, saving and sharing a look.
+- For salons: A salon version shows the salon's name, colours and lash menu, a Book button to its booking page, a way for clients to send their look by WhatsApp or email, before and after photos and reviews, and an embed code for the salon's website.
+- Made by: Muhammad Anas, a full-stack web and app developer, who built it with feedback from working lash artists.
+- Who it is for: Clients choosing lash extensions, and lash artists and salons, mainly in Australia, New Zealand and the United States. The site is in English.
+
+## Pages
+
+- [Virtual lash try-on](https://lashtryon.com/): try lash extension styles on your own selfie, free
+- [About Lash Try-On](https://lashtryon.com/about/): what it is, how it works and who makes it
+- [Lash maps by eye shape](https://lashtryon.com/lash-map-guide/): lash maps in mm for almond, round, hooded, monolid, downturned and upturned eyes
+- [Classic vs hybrid vs volume lashes](https://lashtryon.com/classic-vs-hybrid-vs-volume-lashes/): the lash extension types compared, with 2D to 8D fans explained
+
+## Contact
+
+- Email: anashanifdev@gmail.com
