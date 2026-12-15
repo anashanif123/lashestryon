@@ -7,6 +7,7 @@ import CompareAll from "./components/CompareAll.jsx";
 import SendLook from "./components/SendLook.jsx";
 import Landing from "./components/Landing.jsx";
 import ContactForm, { CONTACT_EMAIL } from "./components/ContactForm.jsx";
+import PillNav from "./components/rb/PillNav.jsx";
 import { analyseEyes } from "./lib/eyeShape.js";
 import { LASH_STYLES, DEFAULT_ADJUSTMENTS, LASH_COLORS, accentText, safeStyle, specText } from "./lib/lashStyles.js";
 import { getEyes } from "./lib/eyeGeometry.js";
@@ -249,6 +250,7 @@ const loadingText = (p) => (p > 0 && p < 1 ? `Loading face model… ${Math.round
 
 // Links to the guide pages in the main site's header (not on salon versions).
 const SITE_PAGES = [
+  ["/", "Try on"],
   ["/lash-map-guide/", "Lash maps"],
   ["/classic-vs-hybrid-vs-volume-lashes/", "Lash types"],
   ["/blog/", "Blog"],
@@ -801,29 +803,16 @@ export default function App() {
             </div>
           </div>
           {!EMBED && SALON_NAME === "Lash Try-On" && !SALON_ID && (
-            <>
-              <nav className="top-nav" aria-label="Main">
-                {SITE_PAGES.map(([href, label]) => (
-                  <a key={href} href={href}>
-                    {label}
-                  </a>
-                ))}
-              </nav>
-              <details className="top-menu">
-                <summary aria-label="Open menu">
-                  <span />
-                  <span />
-                  <span />
-                </summary>
-                <nav className="top-menu-panel" aria-label="Main">
-                  {SITE_PAGES.map(([href, label]) => (
-                    <a key={href} href={href}>
-                      {label}
-                    </a>
-                  ))}
-                </nav>
-              </details>
-            </>
+            <PillNav
+              className="top-pillnav"
+              items={SITE_PAGES.map(([href, label]) => ({ href, label }))}
+              activeHref="/"
+              theme="dark"
+              layout="joined"
+              size="md"
+              indicator="pill"
+              ariaLabel="Main"
+            />
           )}
           {!EMBED && (
             <button type="button" className="ghost-btn btn-sm top-contact" onClick={openContact}>
@@ -1161,7 +1150,7 @@ export default function App() {
 
             {sendOpen && (
               <div className="modal" role="presentation" onClick={(e) => e.target === e.currentTarget && setSendOpen(false)}>
-                <div className="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="send-look-title">
+                <div data-lenis-prevent className="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="send-look-title">
                   <button type="button" className="icon-btn soft modal-close" onClick={() => setSendOpen(false)} aria-label="Close">
                     <Icon name="close" />
                   </button>
