@@ -26,7 +26,7 @@ const spec = (id) => specText(style(id));
 const niceDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
-.toc{font-size:.95rem}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
+.toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
 .code{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);white-space:nowrap}
 .check{list-style:none;padding:0}.check li{padding-left:1.6em;position:relative;margin:6px 0}.check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}

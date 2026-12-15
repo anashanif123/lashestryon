@@ -247,6 +247,15 @@ const loadingText = (p) => (p > 0 && p < 1 ? `Loading face model… ${Math.round
 
 // ---------- app ----------
 
+// Links to the guide pages in the main site's header (not on salon versions).
+const SITE_PAGES = [
+  ["/lash-map-guide/", "Lash maps"],
+  ["/classic-vs-hybrid-vs-volume-lashes/", "Lash types"],
+  ["/blog/", "Blog"],
+  ["/lash-try-on-for-salons/", "For salons"],
+  ["/about/", "About"],
+];
+
 export default function App() {
   const styles = useMemo(() => {
     const only = LASH_STYLES.filter((s) => ONLY_STYLES.includes(s.id));
@@ -791,8 +800,33 @@ export default function App() {
               {!EMBED && <div className="brand-sub">Virtual lash try-on</div>}
             </div>
           </div>
+          {!EMBED && SALON_NAME === "Lash Try-On" && !SALON_ID && (
+            <>
+              <nav className="top-nav" aria-label="Main">
+                {SITE_PAGES.map(([href, label]) => (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+              <details className="top-menu">
+                <summary aria-label="Open menu">
+                  <span />
+                  <span />
+                  <span />
+                </summary>
+                <nav className="top-menu-panel" aria-label="Main">
+                  {SITE_PAGES.map(([href, label]) => (
+                    <a key={href} href={href}>
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+              </details>
+            </>
+          )}
           {!EMBED && (
-            <button type="button" className="ghost-btn btn-sm" onClick={openContact}>
+            <button type="button" className="ghost-btn btn-sm top-contact" onClick={openContact}>
               Contact
             </button>
           )}

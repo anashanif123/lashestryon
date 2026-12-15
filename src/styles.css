@@ -85,6 +85,34 @@ main:focus { outline: none; }
   font-family: var(--display); font-size: 27px; font-weight: 600; line-height: 1; letter-spacing: -0.01em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* Main site's page links (static guide pages); salon versions don't show them */
+.top-nav { display: flex; gap: 2px; margin-left: auto; }
+.top-nav a, .top-menu-panel a {
+  color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 9px 13px; border-radius: 999px;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.top-nav a:hover, .top-menu-panel a:hover { background: var(--panel); color: var(--accent); }
+.topbar { position: relative; }
+.top-menu { display: none; }
+.top-menu summary {
+  list-style: none; cursor: pointer; width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--line-strong);
+  background: var(--panel); display: grid; align-content: center; justify-items: center; gap: 4px;
+}
+.top-menu summary::-webkit-details-marker { display: none; }
+.top-menu summary span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 0.25s var(--ease), opacity 0.2s; }
+.top-menu[open] summary span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.top-menu[open] summary span:nth-child(2) { opacity: 0; }
+.top-menu[open] summary span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.top-menu-panel {
+  position: absolute; left: 0; right: 0; top: calc(100% - 10px); z-index: var(--z-toast); display: grid; gap: 2px; padding: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg);
+}
+.top-menu-panel a { padding: 13px 14px; font-size: 16px; }
+.top-nav + .top-menu + .top-contact { margin-left: 8px; }
+@media (max-width: 960px) {
+  .top-nav { display: none; }
+  .top-menu { display: block; margin-left: auto; }
+}
 .brand-sub { margin-top: 3px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 
 /* Demo banner (outreach links) */
