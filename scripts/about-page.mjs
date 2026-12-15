@@ -28,7 +28,7 @@ const styleList = `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const SUMMARY = `Lash Try-On (lashtryon.com) is a free virtual lash extension try-on that runs in the web browser. You upload a selfie or use your camera, and it draws ${names.length} lash extension styles onto your own eyes, with the lash map in millimetres, so you can choose a style before you book. Lash salons and lash artists can get their own version with their name, lash menu and booking button.`;
 
 const FACTS = [
-  ["What it is", "A virtual try-on for eyelash extensions that works in any phone or computer browser. No app to download and no sign-up."],
+  ["What it is", "A virtual try-on and eyelash simulator for lash extensions: try lashes online in any phone or computer browser. No app to download and no sign-up."],
   ["Styles", `${names.length} styles drawn strand by strand: ${styleList}.`],
   ["Lash maps in mm", "Lengths are set at five points along the eye, as lash artists map them, and scaled from the size of your iris so 10 mm looks like 10 mm on your eye. Curl (J, B, C, CC, D, L, M), classic or 2D to 8D fans, and thickness can be changed."],
   ["Privacy", "Your photo is processed on your own device with Google MediaPipe face landmarks. It is never uploaded to a server."],
