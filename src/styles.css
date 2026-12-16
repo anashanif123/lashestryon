@@ -1171,3 +1171,4 @@ body {
   .brand-name { font-size: 16px; }
   .top-contact { padding: 6px 12px; min-height: 38px; font-size: 13.5px; }
 }
+.top-pillnav .pill-nav__panel { background: rgba(20, 18, 24, 0.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9); }
