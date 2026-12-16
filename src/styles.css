@@ -1156,3 +1156,18 @@ body {
 .lx-final h2 { max-width: 16ch; }
 .lx-final p { margin: 0 0 8px; color: var(--muted); font-size: 18px; }
 @media (max-width: 640px) { .lx-final { padding: 56px 18px; border-radius: 28px; } .lx-final > div { width: 100%; } }
+/* Header on phones: brand, then Contact, then the menu button; the menu opens as a panel on the right */
+.app { overflow-x: clip; }
+.topbar .brand { flex: 1 1 auto; min-width: 0; }
+.top-pillnav.pill-nav[data-collapsed] { width: auto; display: inline-flex; flex: none; }
+.top-pillnav .pill-nav__panel { left: auto; width: min(280px, calc(100vw - 40px)); }
+.top-contact { flex: none; }
+@media (max-width: 960px) {
+  .topbar .brand { order: 1; }
+  .top-pillnav + .top-contact { order: 2; margin-left: 0; }
+  .top-pillnav { order: 3; margin-left: 0; }
+}
+@media (max-width: 420px) {
+  .brand-name { font-size: 16px; }
+  .top-contact { padding: 6px 12px; min-height: 38px; font-size: 13.5px; }
+}
