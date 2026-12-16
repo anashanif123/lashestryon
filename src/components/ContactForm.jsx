@@ -1,3 +1,4 @@
+import { pauseSmoothScroll } from "../lib/smoothScroll.js";
 import { useEffect, useRef, useState } from "react";
 import { track } from "../lib/analytics.js";
 
@@ -28,10 +29,12 @@ export default function ContactForm({ open, onClose }) {
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    pauseSmoothScroll(true);
     return () => {
       clearTimeout(t);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      pauseSmoothScroll(false);
     };
   }, [open, onClose]);
 
@@ -104,7 +107,7 @@ export default function ContactForm({ open, onClose }) {
 
   return (
     <div className="modal" role="presentation" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-sheet contact-sheet" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+      <div data-lenis-prevent className="modal-sheet contact-sheet" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <button type="button" className="icon-btn soft modal-close" onClick={onClose} aria-label="Close">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
