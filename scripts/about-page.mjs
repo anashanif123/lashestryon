@@ -181,6 +181,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Lash try-on for salons](${SITE}/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
 - [How to try on lash extensions online](${SITE}/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
 - [Eyelash simulator: how to preview lash extensions realistically](${SITE}/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
+- [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 
 ## Contact
 
