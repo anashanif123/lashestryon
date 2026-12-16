@@ -6,7 +6,8 @@ import LashMapEditor from "./components/LashMapEditor.jsx";
 import CompareAll from "./components/CompareAll.jsx";
 import SendLook from "./components/SendLook.jsx";
 import Landing from "./components/Landing.jsx";
-import ContactForm, { CONTACT_EMAIL } from "./components/ContactForm.jsx";
+import SiteFooter from "./components/SiteFooter.jsx";
+import ContactForm from "./components/ContactForm.jsx";
 import PillNav from "./components/rb/PillNav.jsx";
 import { analyseEyes } from "./lib/eyeShape.js";
 import { LASH_STYLES, DEFAULT_ADJUSTMENTS, LASH_COLORS, accentText, safeStyle, specText } from "./lib/lashStyles.js";
@@ -1180,23 +1181,7 @@ export default function App() {
       </main>
 
       {!showStage && !EMBED && (
-        <footer className="site-footer">
-          <span>{SALON_NAME}</span>
-          <span>Your photo is processed on your device and never uploaded.</span>
-          <span className="footer-contact">
-            Want this try-on for your salon, or have a question?{" "}
-            {SALON_NAME === "Lash Try-On" && (
-              <>
-                <a href="/lash-try-on-for-salons/">See how it works for salons</a>,{" "}
-                <a href="/about/">read about us</a>,{" "}
-              </>
-            )}
-            <button type="button" className="link-btn" onClick={openContact}>
-              Send us a message
-            </button>{" "}
-            or email <a href={`mailto:${CONTACT_EMAIL}?subject=Lash%20Try-On`}>{CONTACT_EMAIL}</a>
-          </span>
-        </footer>
+        <SiteFooter name={SALON_NAME} onContact={openContact} />
       )}
 
       <ContactForm open={contactOpen} onClose={closeContact} />

@@ -1,3 +1,8 @@
+import { readFileSync } from "node:fs";
+import { footerHTML } from "../src/siteFooter.js";
+
+const FOOTER_CSS = readFileSync(new URL("../src/site-footer.css", import.meta.url), "utf8");
+
 // Shared header, footer and look for the static pages (guides, blog, salons, About), so they
 // match the try-on app (same tokens, fonts, brand mark and buttons as src/styles.css).
 // Each generator puts SITE_CSS in its own <style> tag after the page's base styles, and uses
@@ -33,21 +38,13 @@ export function siteHeader(active = "") {
 </header>`;
 }
 
+// note: a short line about the page (shown above the footer, so the footer itself stays the same
+// on every page). The footer HTML and CSS are shared with the try-on: src/siteFooter.js and
+// src/site-footer.css.
 export function siteFooter(note = "") {
-  const year = 2026;
-  return `<footer class="site-foot">
-<div class="site-foot-in">
-${note ? `<p class="foot-note">${note}</p>` : ""}
-<div class="foot-grid">
-<div class="foot-brand"><a class="site-brand" href="/"><span class="brand-mark">${BRAND_MARK}</span><span class="brand-text"><span class="brand-name">Lash Try-On</span><span class="brand-sub">Virtual lash try-on</span></span></a>
-<p>Try lash extension styles on your own selfie, with real lash maps in mm. Free, and your photo never leaves your device.</p>
-<a class="foot-btn" href="/">Try lashes on your selfie</a></div>
-<div><h2>Guides</h2><ul><li><a href="/lash-map-guide/">Lash maps by eye shape</a></li><li><a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume</a></li><li><a href="/blog/how-to-try-on-lash-extensions-online/">How to try on lashes online</a></li><li><a href="/blog/eyelash-extension-simulator/">Eyelash simulator guide</a></li></ul></div>
-<div><h2>For salons</h2><ul><li><a href="/lash-try-on-for-salons/">Lash try-on for salons</a></li><li><a href="/?s=example">See a sample salon</a></li><li><a href="/#contact">Get it for your salon</a></li></ul></div>
-<div><h2>Lash Try-On</h2><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#contact">Contact</a></li></ul></div>
-</div>
-<p class="foot-base"><span>© ${year} Lash Try-On</span><span>Your photo is processed on your device and never uploaded.</span></p>
-</div>
+  return `${note ? `<p class="page-note">${note}</p>` : ""}
+<footer class="lt-foot">
+${footerHTML()}
 </footer>
 <script src="/vendor/gsap.min.js" defer></script>
 <script src="/vendor/ScrollTrigger.min.js" defer></script>
@@ -59,7 +56,6 @@ export const SITE_CSS = `
 :root{color-scheme:dark;--display:"Geist",system-ui,sans-serif;--body:"Geist","Helvetica Neue",Arial,sans-serif;--bg:#09080b;--panel:#141218;--panel-2:#1b1820;--ink:#f5f1f4;--ink-soft:#d6ced4;--muted:#a69ca5;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);--accent:#ff6b9a;--accent-ink:#1c0710;--accent-soft:rgba(255,107,154,.14);--gold:#ff9ab9;--bg-deep:#0e0c11;--r-lg:26px;--r-md:18px;--shadow-sm:0 2px 10px rgba(0,0,0,.35);--shadow-md:0 14px 36px rgba(0,0,0,.45);--shadow-lg:0 30px 80px rgba(0,0,0,.6);--ease:cubic-bezier(.22,1,.36,1)}
 html:not(.has-smooth-scroll){scroll-behavior:smooth}
 body{background:radial-gradient(1100px 620px at 78% -12%,rgba(255,107,154,.13),transparent 62%),radial-gradient(900px 560px at -10% 8%,rgba(150,110,255,.07),transparent 60%),var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;font-size:16.5px}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 body>*{position:relative;z-index:1}
 ::selection{background:rgba(255,107,154,.35);color:#fff}
 a{color:var(--accent)}
@@ -142,19 +138,9 @@ code,kbd{background:rgba(255,255,255,.06);border-radius:6px;padding:1px 6px}
 .panel .faq dt:first-child,dl.faq dt:first-child{border-top:0;padding-top:4px}
 html.motion-ready main{opacity:0;animation:motion-fallback 0s 2.5s forwards}@keyframes motion-fallback{to{opacity:1}}\nhtml.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
 
-/* Footer */
-footer.site-foot{margin:80px 0 0;padding:0;border:0;color:var(--ink-soft);font-size:.94rem;background:#060508;border-top:1px solid var(--line);position:relative;z-index:1}
-.site-foot-in{max-width:1180px;margin:0 auto;padding:56px 24px 28px}
-.foot-note{margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.92rem;max-width:none}
-.foot-grid{display:grid;gap:34px;grid-template-columns:1.6fr 1fr 1fr 1fr}
-@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
-.site-foot .site-brand{color:#fff}
-.foot-brand p{color:var(--muted);margin:16px 0 18px;max-width:38ch}
-.foot-btn{display:inline-flex;min-height:44px;align-items:center;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:650;text-decoration:none;font-size:.94rem}
-.foot-btn:hover{filter:brightness(1.06)}
-.site-foot h2{font:600 .82rem/1 var(--body);letter-spacing:0;color:var(--muted);margin:6px 0 14px}
-.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.site-foot li a{color:var(--ink-soft);text-decoration:none}
-.site-foot li a:hover{color:#fff;text-decoration:underline}
-.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;max-width:none}
-`;
+/* Note about the page, just above the footer */
+.page-note{max-width:900px;margin:56px auto 0;padding:0 24px;color:var(--muted);font-size:.92rem}
+/* Smooth on phones: no live blur behind the sticky header on touch screens */
+@media (hover:none),(max-width:960px){.site-head-in{background:rgba(14,12,17,.94);-webkit-backdrop-filter:none;backdrop-filter:none}.menu-panel{background:#141218;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Footer (shared with the try-on) */
+${FOOTER_CSS}`;

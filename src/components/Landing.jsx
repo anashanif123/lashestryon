@@ -185,7 +185,7 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
             className="lx-title"
             text="See your lashes before you book."
             splitType="words"
-            effect="blur"
+            effect="wave"
             delay={70}
             duration={1.1}
             textAlign="left"
@@ -314,7 +314,7 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
       <SalonProof />
 
       <section className="lx-statement" aria-label="Privacy">
-        <ScrollReveal baseOpacity={0.12} enableBlur baseRotation={2} blurStrength={6} textClassName="lx-statement-text">
+        <ScrollReveal baseOpacity={0.14} enableBlur={false} baseRotation={0} textClassName="lx-statement-text">
           Your photo is read and drawn on inside your own browser. Nothing is uploaded, and nothing is kept when you
           close the page.
         </ScrollReveal>

@@ -5,8 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // Fades and lifts a section's direct children in as it scrolls into view, one after another,
-// so each section arrives in reading order. Static for reduced motion.
-export default function Reveal({ as: Tag = "div", children, className = "", stagger = 0.08, y = 28, ...rest }) {
+// so each section arrives in reading order. Only opacity and transform move (no blur), so it
+// stays smooth on phones. Static for reduced motion.
+export default function Reveal({ as: Tag = "div", children, className = "", stagger = 0.08, y = 22, ...rest }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -15,11 +16,11 @@ export default function Reveal({ as: Tag = "div", children, className = "", stag
       gsap.from(el.children, {
         opacity: 0,
         y,
-        filter: "blur(6px)",
-        duration: 0.9,
-        ease: "power3.out",
+        duration: 0.7,
+        ease: "power2.out",
         stagger,
-        clearProps: "filter,transform,opacity",
+        force3D: true,
+        clearProps: "transform,opacity",
         scrollTrigger: { trigger: el, start: "top 85%", once: true },
       });
     }, el);

@@ -52,11 +52,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-/* Fine grain, so the cream background doesn't look flat */
-body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+
 #root { position: relative; z-index: 1; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -200,7 +196,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .showcase-glow {
   position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%; top: 4%;
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%);
-  filter: blur(10px);
 }
 .showcase::after {
   content: ""; position: absolute; inset: 14px; border-radius: 22px; pointer-events: none;
@@ -208,7 +203,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 }
 .showcase-eye { animation: eye-in 0.7s var(--ease) both; max-width: 100%; }
 .showcase-eye canvas { max-width: 100%; height: auto !important; }
-@keyframes eye-in { from { opacity: 0; transform: translateY(6px) scale(0.985); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes eye-in { from { opacity: 0; transform: translateY(6px) scale(0.985); } to { opacity: 1; transform: none; } }
 .showcase-caption { display: grid; justify-items: center; gap: 2px; text-align: center; }
 .showcase-name { font-family: var(--display); font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
 .showcase-spec { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -269,14 +264,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
   background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.5l4.5-5' fill='none' stroke='%238c3b5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
 }
 
-.site-footer {
-  margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between;
-  flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted);
-}
-.site-footer span:first-child { font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--ink); }
-.site-footer .footer-contact { flex-basis: 100%; color: var(--ink-soft, var(--muted)); }
-.site-footer .footer-contact a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.site-footer .footer-contact a:hover { text-decoration-thickness: 2px; }
 
 /* ==========================================================================
    Try-on workspace
@@ -758,7 +745,6 @@ select.text-input { appearance: auto; }
   width: 56px; height: 56px; border-radius: 50%;
   background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2 7 10.5l4.5-5' fill='none' stroke='%238c3b5e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 30px no-repeat;
 }
-.site-footer .footer-contact .link-btn { display: inline; font-size: inherit; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(24px); } }
 @media (prefers-reduced-motion: reduce) {
   .stage-style, .sheet-body > *, .takeover, .modal, .modal-sheet { animation: none; }
@@ -846,7 +832,6 @@ select.text-input { appearance: auto; }
   .bar-track { height: 54px; }
   .segmented button { padding: 7px 11px; font-size: 12.5px; }
   .demo-banner { font-size: 12.5px; padding: 7px 14px; }
-  .site-footer { flex-direction: column; }
 }
 @media (max-width: 370px) {
   .segmented button { padding: 7px 8px; }
@@ -949,7 +934,6 @@ body {
   background:
     radial-gradient(closest-side, rgba(255, 107, 154, 0.28), transparent 70%),
     radial-gradient(closest-side at 30% 70%, rgba(160, 120, 255, 0.16), transparent 70%);
-  filter: blur(30px);
 }
 .lx-hero-copy { display: grid; gap: 24px; justify-items: start; align-content: center; }
 .lx-pill {
@@ -974,7 +958,6 @@ body {
 .lx-secondary {
   display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; cursor: pointer;
   font-size: 16px; font-weight: 600; color: var(--ink); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-strong);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.15s var(--ease);
 }
 .lx-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
@@ -1171,4 +1154,14 @@ body {
   .brand-name { font-size: 16px; }
   .top-contact { padding: 6px 12px; min-height: 38px; font-size: 13.5px; }
 }
-.top-pillnav .pill-nav__panel { background: rgba(20, 18, 24, 0.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9); }
+.top-pillnav .pill-nav__panel { background: #141218; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9); }
+
+/* Smooth on phones: no live blur behind the sticky header on touch screens (it repaints on every
+   scroll frame), the marquee runs on the compositor, and nothing on the page animates filters. */
+.lx-marquee-track { will-change: transform; }
+@media (hover: none), (max-width: 960px) {
+  .topbar { background: rgba(14, 12, 17, 0.94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (hover: none), (max-width: 960px) {
+  .top-pillnav, .top-pillnav * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}

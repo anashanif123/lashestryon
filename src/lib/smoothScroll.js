@@ -6,12 +6,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 let lenis = null;
 
-// Smooth, eased page scrolling for the whole site (Lenis driven by GSAP's ticker, so
-// ScrollTrigger animations stay in step). Off for people who ask for reduced motion.
+// Smooth wheel scrolling on computers (Lenis driven by GSAP's ticker, so ScrollTrigger stays in
+// step). Phones and tablets keep the browser's own touch scrolling, which is already smooth and
+// runs off the main thread. Off for people who ask for reduced motion.
 export function startSmoothScroll() {
   if (lenis || typeof window === "undefined") return lenis;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return null;
-  lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true, anchors: true });
+  const mq = (q) => window.matchMedia?.(q).matches;
+  if (mq("(prefers-reduced-motion: reduce)") || !mq("(hover: hover) and (pointer: fine)")) return null;
+  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, anchors: true });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
