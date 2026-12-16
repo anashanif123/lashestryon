@@ -24,6 +24,7 @@ Lash Try-On lives at https://lashtryon.com/. It is a web app (React, Google Medi
 - [Lash try-on for salons](https://lashtryon.com/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
 - [How to try on lash extensions online](https://lashtryon.com/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
 - [Eyelash simulator: how to preview lash extensions realistically](https://lashtryon.com/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
+- [Wispy lash map](https://lashtryon.com/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 
 ## Contact
 

@@ -38,6 +38,141 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 
 const POSTS = [
   {
+    slug: "wispy-lash-map",
+    published: "2026-12-16",
+    updated: "2026-12-16",
+    title: "Wispy Lash Map: Lengths, Spikes and Where to Place Them",
+    seoTitle: "Wispy Lash Map in mm: Spike Lengths and Placement by Eye Shape",
+    description:
+      "A wispy lash map in mm: the base lengths, how much longer the spikes are, where to place spikes for your eye shape, and how to try wispy lashes on your selfie.",
+    ogTitle: "Wispy lash map: lengths, spikes and where to place them",
+    lead:
+      "Wispy lashes get their texture from two layers: a soft base set and longer spikes spaced through it. Here's a wispy lash map in millimetres, how much longer the spikes usually are, where to put them for your eye shape, and how to see the look on your own eyes before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> a wispy lash map is a base map plus spikes. A good starting point, and the one the Wispy style in <a href="/">Lash Try-On</a> uses, is a base of <span class="code">${esc(style("wispy").map.join("-"))} mm</span> in a C curl with light 3D fans, and every fourth lash about 30% longer from just before the iris, which makes spikes of roughly 12 to 14 mm. Keep the inner corner free of spikes, and move the longest spikes to suit your eye shape.</p>`,
+    toc: [
+      ["what", "What makes a lash map wispy"],
+      ["map", "A starting wispy lash map in mm"],
+      ["spacing", "How many spikes, and how far apart"],
+      ["placement", "Where to place spikes for your eye shape"],
+      ["compare", "Wispy vs hybrid, wet look and anime lashes"],
+      ["try", "Try a wispy map on your own eyes"],
+      ["artist", "What to agree with your lash artist"],
+    ],
+    body: () => {
+      const w = style("wispy");
+      const points = ["Inner corner", "Iris start", "Pupil", "Iris end", "Outer corner"];
+      const spikeAt = (v, i) => (i === 0 ? "No spikes" : `about ${Math.round(v * w.spikes.boost)} mm`);
+      return `
+<h2 id="what">What makes a lash map wispy</h2>
+<p>A normal lash map gives one length at each of five points along your eye: the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner. A wispy map adds a second layer on top: spikes, which are lashes a few millimetres longer than the ones around them, spaced through the set.</p>
+<p>The gap between the base and the spikes is what makes wispy lashes look fluttery and textured instead of even. The base is usually soft, with light fans or a hybrid mix, so the spikes stand out against it.</p>
+
+<h2 id="map">A starting wispy lash map in mm</h2>
+<p>This is the map behind the Wispy style in the try-on. Its spec card reads <span class="code">${esc(spec("wispy"))}</span>, with every fourth lash drawn as a spike about 30% longer than the base.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Point on the eye</th><th scope="col">Base length</th><th scope="col">Spike length</th></tr></thead>
+<tbody>
+${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td><td>${spikeAt(v, i)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>Spike lengths are rounded to the nearest millimetre. In this map the spikes are about 3 mm longer than the lashes around them. A smaller gap of 1 to 2 mm gives a softer, more natural wispy look. A bigger gap makes the spikes stand out more, but very long spikes are heavier, so your lash artist will check what your natural lashes can carry.</p>
+<p>The base here builds gently to the outer corner. If you want a different shape underneath the spikes, such as a cat eye or a doll eye, start from that base map instead. Our <a href="/lash-map-guide/">lash maps by eye shape</a> guide has a starting base map in mm for almond, round, hooded, downturned, upturned and monolid eyes.</p>
+
+<h2 id="spacing">How many spikes, and how far apart</h2>
+<p>The try-on puts a spike on every fourth lash. Lash artists space them differently from set to set, and the spacing changes the look as much as the length does:</p>
+<ul>
+<li><strong>Closer together</strong> (more spikes): a spikier, more dramatic set.</li>
+<li><strong>Further apart</strong> (fewer spikes): a softer look, closer to a natural lash line.</li>
+<li><strong>Even spacing</strong> along the lid looks balanced. Spikes grouped towards the outer corner pull the eye outwards, like a cat eye.</li>
+</ul>
+<p>Most wispy sets keep the inner corner short and free of spikes, because long lashes there can poke and make the eye look heavy. In the try-on, spikes start just before the point where the iris begins.</p>
+
+<h2 id="placement">Where to place spikes for your eye shape</h2>
+<p>The spikes draw attention to wherever they're longest, so place them the way you'd place length in any lash map.</p>
+<ul>
+<li><strong>Almond eyes:</strong> spikes spread evenly from the iris to the outer corner, or a little longer at the outer corner for lift.</li>
+<li><strong>Round eyes:</strong> put the longest spikes in the outer third. That stretches the eye outwards so it looks longer and less round.</li>
+<li><strong>Hooded eyes:</strong> keep the longest spikes near the centre, above the iris, and choose a lifting curl such as L or M. Long spikes at the outer corner tend to disappear under the fold.</li>
+<li><strong>Downturned eyes:</strong> peak the spikes in the middle and keep the outer corner spikes short, so they don't pull the eye further down.</li>
+<li><strong>Upturned eyes:</strong> spread the spikes evenly or peak them at the centre. Long outer spikes can make the tilt look sharp.</li>
+<li><strong>Monolid eyes:</strong> the curl matters most. An L or M curl lifts the spikes away from the lid so they show.</li>
+</ul>
+
+<h2 id="compare">Wispy vs hybrid, wet look and anime lashes</h2>
+<p>These styles are easy to mix up. Here's how they differ in the try-on, with each style's spec card:</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Style</th><th scope="col">What it looks like</th><th scope="col">Spec card</th></tr></thead>
+<tbody>
+<tr><td><strong>Wispy</strong></td><td>${esc(style("wispy").blurb)}</td><td><span class="code">${esc(spec("wispy"))}</span></td></tr>
+<tr><td><strong>Hybrid</strong></td><td>${esc(style("hybrid").blurb)}, with no spikes</td><td><span class="code">${esc(spec("hybrid"))}</span></td></tr>
+<tr><td><strong>Wet Look</strong></td><td>${esc(style("wet-look").blurb)}</td><td><span class="code">${esc(spec("wet-look"))}</span></td></tr>
+<tr><td><strong>Anime</strong></td><td>${esc(style("anime").blurb)}</td><td><span class="code">${esc(spec("anime"))}</span></td></tr>
+</tbody>
+</table></div>
+<p>Wispy and anime both use spikes. Anime spikes are thicker and more spaced out, every fifth lash, with very light lashes between them, so each spike stands on its own. Wispy spikes blend into a fuller base. For more on fans and what 2D or 3D means, see <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.</p>
+
+<h2 id="try">Try a wispy map on your own eyes</h2>
+<ol class="steps">
+<li><strong>Add a selfie.</strong> Face the camera straight on, eyes open, in soft daylight. The try-on sizes the lashes in millimetres from your iris.</li>
+<li><strong>Pick Wispy</strong> from the lash menu. The spikes are drawn on your own lash line.</li>
+<li><strong>Compare it.</strong> Use <strong>See all styles</strong> to put Wispy next to Hybrid and Anime on your eyes, and pick the amount of texture you like.</li>
+<li><strong>Change the base map.</strong> Open the lash map editor and change the length at any of the five points. In the try-on the spikes follow the base, staying about 30% longer, so making the outer corner longer also makes the outer spikes longer.</li>
+<li><strong>Try another curl.</strong> Switch from C to CC or D for more lift, or to L or M if you have hooded eyes or monolids.</li>
+<li><strong>Save image.</strong> It saves your photo with the lash map, curl and thickness printed underneath, ready to show your lash artist.</li>
+</ol>
+
+<h2 id="artist">What to agree with your lash artist</h2>
+<p>A saved look gives your artist the base map. Also tell them how spiky you want it, using words like "soft wispy" or "lots of spikes", and where you want the longest spikes. They'll fit the lengths to your natural lashes, and may make the spikes shorter if your own lashes are fine or short, so the set stays healthy.</p>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Your wispy set, in one note</h2>
+<ul class="check">
+<li>The base map in mm, from your saved look</li>
+<li>Spike spacing: every 3rd lash for spiky, every 4th or 5th for softer</li>
+<li>Where the longest spikes go: even, centre or outer corner</li>
+<li>Curl and thickness from the spec card</li>
+</ul>
+</section>`;
+    },
+    cta: {
+      h: "See wispy lashes on your selfie",
+      p: `Try Wispy and the other ${LASH_STYLES.length - 1} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Try wispy lashes",
+    },
+    faqs: [
+      {
+        q: "What is a wispy lash map?",
+        a: "A wispy lash map is a base lash map with longer spikes spaced through it. A common starting point is a base of 7-9-10-11-11 mm in a C curl, with spikes of about 12 to 14 mm from the iris to the outer corner.",
+      },
+      {
+        q: "How much longer should spikes be in wispy lashes?",
+        a: "Usually a few millimetres longer than the lashes around them. The Wispy style in Lash Try-On makes spikes about 30% longer than the base, which is about 3 mm. A 1 to 2 mm gap looks softer, and your lash artist will keep the spikes to a length your natural lashes can hold.",
+      },
+      {
+        q: "Where do you put the spikes in a wispy set?",
+        a: "Spikes usually start around the iris and run to the outer corner, with the inner corner left soft. Put the longest spikes at the outer corner to lift and elongate the eye, or above the iris to open it up, for example on hooded or downturned eyes.",
+      },
+      {
+        q: "Are wispy lashes good for hooded eyes?",
+        a: "Yes, with the longest spikes near the centre of the eye and a lifting curl such as L or M, so the spikes come out from under the fold instead of being pushed down.",
+      },
+      {
+        q: "What's the difference between wispy and anime lashes?",
+        a: "Both have spikes. In anime lashes the spikes are thicker, further apart and stand alone between very light lashes. In wispy lashes the spikes blend into a fuller, textured base.",
+      },
+      {
+        q: "Can I try wispy lashes on before I book?",
+        a: "Yes. Lash Try-On has a Wispy style you can try on your own selfie for free, compare with other styles, adjust in millimetres and save for your lash artist.",
+      },
+    ],
+    related: [
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to tell if it's realistic"],
+    ],
+  },
+  {
     slug: "how-to-try-on-lash-extensions-online",
     published: "2026-12-15",
     updated: "2026-12-15",
@@ -160,6 +295,7 @@ const POSTS = [
     ],
     related: [
       ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to tell if it's realistic"],
+      ["/blog/wispy-lash-map/", "Wispy lash map: lengths and spikes in mm"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
       ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
       ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
@@ -256,8 +392,8 @@ const POSTS = [
     ],
     related: [
       ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/blog/wispy-lash-map/", "Wispy lash map: lengths and spikes in mm"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
-      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
       ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
     ],
   },
@@ -389,7 +525,7 @@ function indexPage() {
   const url = `${SITE}/blog/`;
   const title = "Lash Extension Guides and Tips | Lash Try-On Blog";
   const description =
-    "Guides for choosing lash extensions: how to try on lashes online, how to tell a realistic eyelash simulator from a filter, lash maps and lash types explained.";
+    "Guides for choosing lash extensions: how to try on lashes online, wispy lash maps with spikes, how to tell a realistic eyelash simulator from a filter, and lash types explained.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
