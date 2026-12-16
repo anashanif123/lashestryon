@@ -1122,3 +1122,37 @@ body {
 .lx-marquee-list { list-style: none; margin: 0; padding: 0 28px 0 0; display: flex; gap: 56px; }
 @keyframes lx-marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .lx-marquee-track { animation: none; } }
+/* Bento visuals */
+.bento-drop { height: 100%; display: grid; place-items: center; align-content: center; gap: 8px; border: 1.5px dashed rgba(255, 107, 154, 0.4); border-radius: 18px; color: var(--accent); font-size: 13px; font-weight: 600; background: rgba(255, 107, 154, 0.05); }
+.bento-tune { height: 100%; display: flex; flex-wrap: wrap; align-content: center; gap: 8px; }
+.bento-tune span { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 13px; font-weight: 600; color: var(--muted); }
+.bento-tune span.is-on { background: var(--ink); color: #120f15; border-color: var(--ink); }
+.bento-tune i { flex-basis: 100%; height: 4px; margin-top: 10px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--p), rgba(255, 255, 255, 0.12) var(--p)); position: relative; }
+.bento-tune i::after { content: ""; position: absolute; left: var(--p); top: 50%; width: 16px; height: 16px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(255, 107, 154, 0.35); }
+.bento-lock { height: 100%; display: grid; place-items: center; color: var(--accent); }
+.bento-lock svg { filter: drop-shadow(0 0 18px rgba(255, 107, 154, 0.55)); }
+.bento-ticket { height: 100%; display: flex; align-items: center; gap: 18px; }
+.bento-ticket .skin-plate { flex: none; padding: 8px 6px; }
+.bento-ticket div:last-child { display: grid; gap: 4px; }
+.bento-ticket strong { font-size: 20px; font-weight: 650; letter-spacing: -0.03em; }
+.bento-ticket span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Lash menu card fills its tile */
+.lx-menu-card.spotlight-card, .lx-menu-card { padding: 0 !important; }
+.lx-menu-card .skin-plate { width: 100%; }
+
+/* Hero sits closer to what follows */
+.lx-hero { min-height: min(660px, calc(100dvh - 140px)); }
+
+/* Closing call to action */
+.lx-final {
+  position: relative; overflow: hidden; display: grid; justify-items: center; text-align: center; gap: 18px;
+  padding: 80px 24px; border-radius: 36px; border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(255, 107, 154, 0.3), transparent 70%),
+    radial-gradient(500px 260px at 0% 100%, rgba(150, 110, 255, 0.14), transparent 70%),
+    #131116;
+}
+.lx-final h2 { max-width: 16ch; }
+.lx-final p { margin: 0 0 8px; color: var(--muted); font-size: 18px; }
+@media (max-width: 640px) { .lx-final { padding: 56px 18px; border-radius: 28px; } .lx-final > div { width: 100%; } }

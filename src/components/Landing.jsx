@@ -73,6 +73,12 @@ function bentoItems(styles, onUpload) {
       id: "selfie",
       label: "Start",
       icon: <Icon icon={CloudUploadIcon} size={16} />,
+      visual: (
+        <div className="bento-drop">
+          <Icon icon={CloudUploadIcon} size={30} />
+          <span>Drop a photo</span>
+        </div>
+      ),
       title: "Add a selfie",
       description: "Upload a front-facing photo or use your camera.",
       onClick: onUpload,
@@ -112,6 +118,16 @@ function bentoItems(styles, onUpload) {
       id: "tune",
       label: "Lash map",
       icon: <Icon icon={SlidersHorizontalIcon} size={16} />,
+      visual: (
+        <div className="bento-tune" aria-hidden="true">
+          {["C", "CC", "D"].map((c, i) => (
+            <span key={c} className={i === 1 ? "is-on" : ""}>
+              {c}
+            </span>
+          ))}
+          <i style={{ "--p": "62%" }} />
+        </div>
+      ),
       title: "Tune every point",
       description: "Change the length at 5 points, then the curl and thickness.",
     },
@@ -119,6 +135,11 @@ function bentoItems(styles, onUpload) {
       id: "private",
       label: "Private",
       icon: <Icon icon={SquareLock02Icon} size={16} />,
+      visual: (
+        <div className="bento-lock">
+          <Icon icon={SquareLock02Icon} size={40} />
+        </div>
+      ),
       title: "Your photo stays on your phone",
       description: "Nothing is uploaded, and nothing is kept.",
     },
@@ -127,6 +148,15 @@ function bentoItems(styles, onUpload) {
       label: "Book",
       icon: <Icon icon={SentIcon} size={16} />,
       colSpan: 4,
+      visual: (
+        <div className="bento-ticket">
+          <SkinPlate style={cat} width={150} height={78} />
+          <div>
+            <strong>{cat.name}</strong>
+            <span>{specText(cat)}</span>
+          </div>
+        </div>
+      ),
       title: "Send the look to your lash artist",
       description: "Save the style with its lash map, curl and thickness, then share it before your appointment.",
     },
@@ -319,6 +349,26 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
           ))}
         </Reveal>
       </section>
+
+      <Reveal as="section" className="lx-final" aria-labelledby="final-title">
+        <h2 id="final-title">Ready to see your lashes?</h2>
+        <p>It takes one selfie and about a minute. Free, with no sign-up.</p>
+        <Magnet padding={60} magnetStrength={4}>
+          <StarBorder
+            className="lx-primary"
+            onClick={onUpload}
+            color={ACCENT}
+            radius={999}
+            thickness={1.5}
+            duration={3.6}
+            backgroundColor="var(--accent)"
+            textColor="var(--accent-ink)"
+          >
+            <Icon icon={CloudUploadIcon} />
+            Upload a selfie
+          </StarBorder>
+        </Magnet>
+      </Reveal>
     </div>
   );
 }
