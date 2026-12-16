@@ -21,7 +21,6 @@ import ShinyText from "./rb/ShinyText.jsx";
 import SplitText from "./rb/SplitText.jsx";
 import SpotlightCard from "./rb/SpotlightCard.jsx";
 import ScrollReveal from "./rb/ScrollReveal.jsx";
-import { LogoLoop } from "./rb/LogoLoop.jsx";
 import { specText } from "../lib/lashStyles.js";
 
 const ACCENT = "#ff6b9a";
@@ -34,8 +33,6 @@ function SkinPlate({ style, width, height, className = "" }) {
     </div>
   );
 }
-
-const marqueeItem = (item) => <span className="lx-marquee-item">{item.title}</span>;
 
 const Icon = ({ icon, size = 20 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.6} />;
 
@@ -140,8 +137,7 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
   const mainSite = salonName === "Lash Try-On";
   const showcase = styles.slice(0, 6);
   const faq = mainSite ? FAQ : FAQ.slice(0, -1);
-  // Stable references: LogoLoop and MagicBento re-measure whenever these change.
-  const marquee = useMemo(() => styles.map((s) => ({ title: s.name })), [styles]);
+  // Stable reference: MagicBento re-measures whenever its items change.
   const uploadRef = useRef(onUpload);
   uploadRef.current = onUpload;
   const bento = useMemo(() => bentoItems(styles, () => uploadRef.current()), [styles]);
@@ -224,17 +220,17 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
       </Reveal>
 
       <div className="lx-marquee" aria-hidden="true">
-        <LogoLoop
-          logos={marquee}
-          renderItem={marqueeItem}
-          speed={60}
-          gap={56}
-          logoHeight={40}
-          fadeOut
-          pauseOnHover
-          draggable={false}
-          ariaLabel="Lash styles"
-        />
+        <div className="lx-marquee-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="lx-marquee-list">
+              {styles.map((st) => (
+                <li key={st.id} className="lx-marquee-item">
+                  {st.name}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
 
       <section className="lx-section" aria-labelledby="how-title">
