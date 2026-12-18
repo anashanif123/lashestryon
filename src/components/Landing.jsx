@@ -183,7 +183,7 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
           <SplitText
             tag="h1"
             className="lx-title"
-            text="See your lashes before you book."
+            text="Try on lashes before you book."
             splitType="words"
             effect="wave"
             delay={70}
@@ -192,7 +192,8 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
             trigger="load"
           />
           <p className="lx-lead">
-            Try {styles.length} lash styles on your own selfie, in real millimetres, then take the look to{" "}
+            A free virtual lash try-on: try {styles.length} lash extension styles on your own selfie, in real
+            millimetres, then take the look to{" "}
             {mainSite ? "your lash artist" : salonName}.
           </p>
           <div className="lx-cta">

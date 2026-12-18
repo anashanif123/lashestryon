@@ -63,7 +63,7 @@ const jsonLd = {
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: EMAIL, availableLanguage: "English" },
       areaServed: ["AU", "NZ", "US", "GB", "CA"],
     },
-    { "@type": "Person", "@id": `${URL}#maker`, name: MAKER, jobTitle: "Full-stack web and app developer" },
+    { "@type": "Person", "@id": `${URL}#maker`, name: MAKER, url: URL, jobTitle: "Full-stack web and app developer, maker of Lash Try-On", worksFor: { "@id": `${SITE}/#org` } },
     {
       "@type": "AboutPage",
       "@id": `${URL}#page`,

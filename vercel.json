@@ -2,6 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:selfhost",
   "outputDirectory": "dist",
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",

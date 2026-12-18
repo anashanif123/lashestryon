@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
+import { SITE_CSS, siteHeader, siteFooter, PUBLISHER } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SLUG = "lash-try-on-for-salons";
@@ -71,7 +71,7 @@ const FAQS = [
 
 const title = "Virtual Lash Try-On for Lash Salons and Lash Artists";
 const description =
-  "Give clients a lash try-on with your salon's name, lash menu and booking button. They preview styles on their own selfie, then book or send you the look. No app for clients.";
+  "A lash try-on with your salon's name, lash menu and Book button. Clients preview styles on their own selfie, then book or send you the look. No app needed.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -95,7 +95,7 @@ const jsonLd = {
       operatingSystem: "Any (runs in the browser)",
       audience: { "@type": "BusinessAudience", name: "Lash salons and lash artists" },
       featureList: FEATURES.map(([h]) => h),
-      publisher: { "@type": "Organization", name: "Lash Try-On", url: "https://lashtryon.com/" },
+      publisher: PUBLISHER,
     },
     {
       "@type": "BreadcrumbList",

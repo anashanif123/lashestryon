@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
+import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(root, "public", "lash-map-guide", "index.html");
@@ -177,8 +177,8 @@ const jsonLd = {
       datePublished: UPDATED,
       dateModified: UPDATED,
       image: "https://lashtryon.com/og-image.png",
-      author: { "@type": "Organization", name: "Lash Try-On", url: "https://lashtryon.com/" },
-      publisher: { "@type": "Organization", name: "Lash Try-On", url: "https://lashtryon.com/" },
+      author: AUTHOR,
+      publisher: PUBLISHER,
     },
     {
       "@type": "BreadcrumbList",
@@ -293,7 +293,7 @@ ${siteHeader("maps")}
 <p class="eyebrow">Lash map guide</p>
 <h1>Lash maps by eye shape</h1>
 <p class="lead">The right lash map depends on the shape of your eyes. Below are starting maps in millimetres for almond, round, hooded, downturned, upturned and monolid eyes, with the curl to ask for and what to go easy on.</p>
-<p class="updated">Updated ${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+${byline(`Updated ${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`)}
 
 <section class="panel" aria-labelledby="quick-h">
 <h2 id="quick-h">Quick picks</h2>
@@ -328,6 +328,7 @@ ${SHAPES.map(shapeSection).join("\n")}
 ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </dl>
 </section>
+${howMade()}
 </article>
 </main>
 </div>

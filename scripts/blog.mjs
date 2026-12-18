@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
+import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -44,7 +44,7 @@ const POSTS = [
     title: "Cat Eye Lash Map: Lengths in mm, Curl and Who It Suits",
     seoTitle: "Cat Eye Lash Map in mm: Lengths, Curl and Eye Shape Guide",
     description:
-      "A cat eye lash map in mm, point by point: how the lengths build to the outer corner, the curl to ask for, softer and bolder versions, and which eye shapes it suits.",
+      "A cat eye lash map in mm, point by point: how the lengths build to the outer corner, the curl to ask for, softer and bolder versions, and who it suits.",
     ogTitle: "Cat eye lash map: lengths in mm, curl and who it suits",
     lead:
       "A cat eye set gets its lift from one thing: the lashes get longer towards the outer corner. Here's a cat eye lash map in millimetres, how to make it softer or more dramatic, which eye shapes it suits, and how to see it on your own eyes before you book.",
@@ -148,6 +148,7 @@ ${c.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       h: "See a cat eye on your selfie",
       p: `Try Cat Eye and the other ${LASH_STYLES.length - 1} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
       btn: "Try cat eye lashes",
+      style: "cat-eye",
     },
     faqs: [
       {
@@ -283,6 +284,7 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       h: "See wispy lashes on your selfie",
       p: `Try Wispy and the other ${LASH_STYLES.length - 1} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
       btn: "Try wispy lashes",
+      style: "wispy",
     },
     faqs: [
       {
@@ -583,7 +585,6 @@ function head({ title, description, url, ogType, ogTitle, jsonLd }) {
 </head>`;
 }
 
-const PUBLISHER = { "@type": "Organization", name: "Lash Try-On", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } };
 
 function postPage(p) {
   const url = `${SITE}/blog/${p.slug}/`;
@@ -601,7 +602,7 @@ function postPage(p) {
         datePublished: p.published,
         dateModified: p.updated,
         image: `${SITE}/og-image.png`,
-        author: { "@type": "Organization", name: "Lash Try-On", url: `${SITE}/` },
+        author: AUTHOR,
         publisher: PUBLISHER,
         isPartOf: { "@type": "Blog", "@id": `${SITE}/blog/#blog`, name: "Lash Try-On blog", url: `${SITE}/blog/` },
       },
@@ -629,7 +630,7 @@ ${siteHeader("blog")}
 <p class="eyebrow">Lash Try-On blog</p>
 <h1>${esc(p.title)}</h1>
 <p class="lead">${esc(p.lead)}</p>
-<p class="updated">Published ${niceDate(p.published)}${p.updated !== p.published ? ` · Updated ${niceDate(p.updated)}` : ""}</p>
+${byline(`Published ${niceDate(p.published)}${p.updated !== p.published ? ` · Updated ${niceDate(p.updated)}` : ""}`)}
 
 <section class="panel" aria-label="Short answer">
 ${p.answer}
@@ -643,7 +644,7 @@ ${p.body()}
 <section class="cta" aria-labelledby="cta-h">
 <h2 id="cta-h">${esc(p.cta.h)}</h2>
 <p>${esc(p.cta.p)}</p>
-<a class="btn" href="/">${esc(p.cta.btn)}</a>
+<a class="btn" href="${p.cta.style ? `/?style=${p.cta.style}` : "/"}">${esc(p.cta.btn)}</a>
 </section>
 
 <section class="faq" aria-labelledby="faq-h">
@@ -652,6 +653,8 @@ ${p.body()}
 ${p.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </dl>
 </section>
+
+${howMade()}
 
 <section aria-labelledby="related-h">
 <h2 id="related-h">Keep reading</h2>
@@ -670,7 +673,7 @@ function indexPage() {
   const url = `${SITE}/blog/`;
   const title = "Lash Extension Guides and Tips | Lash Try-On Blog";
   const description =
-    "Guides for choosing lash extensions: how to try on lashes online, cat eye and wispy lash maps in mm, how to tell a realistic eyelash simulator from a filter, and lash types explained.";
+    "Guides for choosing lash extensions: how to try on lashes online, cat eye and wispy lash maps in mm, realistic eyelash simulators and lash types explained.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
