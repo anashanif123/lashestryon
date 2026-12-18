@@ -20,6 +20,34 @@ const NAV = [
   ["about", "/about/", "About"],
 ];
 
+// Who writes the guides (Google: show who made a page and how). Used in every guide's
+// Article/BlogPosting data and in the byline under its title. The About page holds the same Person.
+export const AUTHOR = {
+  "@type": "Person",
+  "@id": "https://lashtryon.com/about/#maker",
+  name: "Muhammad Anas",
+  url: "https://lashtryon.com/about/",
+  jobTitle: "Full-stack web and app developer, maker of Lash Try-On",
+  worksFor: { "@id": "https://lashtryon.com/#org" },
+};
+export const PUBLISHER = {
+  "@type": "Organization",
+  "@id": "https://lashtryon.com/#org",
+  name: "Lash Try-On",
+  url: "https://lashtryon.com/",
+  logo: { "@type": "ImageObject", url: "https://lashtryon.com/icon-512.png" },
+};
+
+/** Byline under a guide's title: who wrote it, then the dates text. */
+export function byline(dates) {
+  return `<p class="updated"><span>By <a href="/about/" rel="author">Muhammad Anas</a>, maker of Lash Try-On · ${dates}</span></p>`;
+}
+
+/** "How this guide was made" note at the end of a guide. */
+export function howMade(extra = "") {
+  return `<p class="how-made"><strong>How this guide was made:</strong> the lengths, curls and fan types here come from the same style settings the try-on uses to draw lashes on your selfie, so what you read matches what you see. ${extra}Lash maps are starting points: your lash artist fits them to your natural lashes.</p>`;
+}
+
 const navLinks = (active) =>
   NAV.map(([key, href, label]) => `<a href="${href}"${key === active ? ' aria-current="page"' : ""}>${label}</a>`).join("");
 
@@ -106,6 +134,8 @@ h2{font:600 clamp(1.75rem,4vw,2.45rem)/1.05 var(--display);letter-spacing:-.045e
 h3{font-family:var(--display);letter-spacing:-.02em;font-weight:600}
 .lead{font-size:1.2rem;line-height:1.6;color:var(--muted);max-width:60ch;text-wrap:pretty}
 .updated{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:4px 0 6px}
+.updated a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3)}
+.how-made{margin:28px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);font-size:.95rem}
 p,li{text-wrap:pretty}
 p,li,dd{color:var(--ink-soft)}
 a{text-underline-offset:3px}

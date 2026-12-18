@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
+import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SLUG = "classic-vs-hybrid-vs-volume-lashes";
@@ -128,7 +128,7 @@ function typeSection(t) {
 
 const title = "Classic vs Hybrid vs Volume Lashes: Differences and Which to Choose";
 const description =
-  "Classic, hybrid, volume and mega volume lash extensions compared: how many lashes per natural lash, thickness, the look and who each suits. Try all of them on your selfie, free.";
+  "Classic, hybrid and volume lash extensions compared: lashes per natural lash, thickness, the look and who each suits. Try each one on your selfie, free.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -144,8 +144,8 @@ const jsonLd = {
       datePublished: UPDATED,
       dateModified: UPDATED,
       image: "https://lashtryon.com/og-image.png",
-      author: { "@type": "Organization", name: "Lash Try-On", url: "https://lashtryon.com/" },
-      publisher: { "@type": "Organization", name: "Lash Try-On", url: "https://lashtryon.com/" },
+      author: AUTHOR,
+      publisher: PUBLISHER,
     },
     {
       "@type": "BreadcrumbList",
@@ -206,7 +206,7 @@ ${siteHeader("types")}
 <p class="eyebrow">Lash types guide</p>
 <h1>Classic vs hybrid vs volume lashes</h1>
 <p class="lead">The short answer: classic is one extension per natural lash and looks the most natural, volume is a fan of fine extensions per lash and looks the fullest, and hybrid mixes the two. Here's how they compare and how to pick.</p>
-<p class="updated">Updated ${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+${byline(`Updated ${new Date(UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`)}
 
 <section class="panel" aria-labelledby="quick-h">
 <h2 id="quick-h">At a glance</h2>
@@ -241,6 +241,7 @@ ${TYPES.map(typeSection).join("\n")}
 ${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </dl>
 </section>
+${howMade()}
 </article>
 </main>
 </div>
