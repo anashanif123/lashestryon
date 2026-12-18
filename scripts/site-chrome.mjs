@@ -40,7 +40,7 @@ export const PUBLISHER = {
 
 /** Byline under a guide's title: who wrote it, then the dates text. */
 export function byline(dates) {
-  return `<p class="updated">By <a href="/about/" rel="author">Muhammad Anas</a>, maker of Lash Try-On · ${dates}</p>`;
+  return `<p class="updated"><span>By <a href="/about/" rel="author">Muhammad Anas</a>, maker of Lash Try-On · ${dates}</span></p>`;
 }
 
 /** "How this guide was made" note at the end of a guide. */
