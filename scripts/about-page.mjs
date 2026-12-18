@@ -182,6 +182,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [How to try on lash extensions online](${SITE}/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
 - [Eyelash simulator: how to preview lash extensions realistically](${SITE}/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
 - [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
+- [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 
 ## Contact
 

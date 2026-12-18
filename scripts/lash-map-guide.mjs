@@ -308,7 +308,7 @@ ${siteHeader("maps")}
 <div class="how-read">
 <div>
 <p>A lash map lists five lengths, from the inner corner to the outer corner: the inner corner, where the iris starts, the pupil, where the iris ends, and the outer corner.</p>
-<p>So <strong>8-9-10-12-13</strong> is 8 mm at the inner corner rising to 13 mm at the outer corner. Where the longest number sits decides the look: near the outside for a cat eye, in the middle for a doll eye.</p>
+<p>So <strong>8-9-10-12-13</strong> is 8 mm at the inner corner rising to 13 mm at the outer corner. Where the longest number sits decides the look: near the outside for a <a href="/blog/cat-eye-lash-map/">cat eye</a>, in the middle for a doll eye.</p>
 </div>
 ${mapSvg(style("cat-eye").map, style("cat-eye").curl, "Example: cat eye lash map")}
 </div>
