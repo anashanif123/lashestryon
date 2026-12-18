@@ -38,6 +38,151 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 
 const POSTS = [
   {
+    slug: "cat-eye-lash-map",
+    published: "2026-12-18",
+    updated: "2026-12-18",
+    title: "Cat Eye Lash Map: Lengths in mm, Curl and Who It Suits",
+    seoTitle: "Cat Eye Lash Map in mm: Lengths, Curl and Eye Shape Guide",
+    description:
+      "A cat eye lash map in mm, point by point: how the lengths build to the outer corner, the curl to ask for, softer and bolder versions, and which eye shapes it suits.",
+    ogTitle: "Cat eye lash map: lengths in mm, curl and who it suits",
+    lead:
+      "A cat eye set gets its lift from one thing: the lashes get longer towards the outer corner. Here's a cat eye lash map in millimetres, how to make it softer or more dramatic, which eye shapes it suits, and how to see it on your own eyes before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> a cat eye lash map starts short at the inner corner and is longest at the outer corner. A good starting point, and the one the Cat Eye style in <a href="/">Lash Try-On</a> uses, is <span class="code">${esc(style("cat-eye").map.join("-"))} mm</span> in a C curl, 0.15 mm classic lashes. It suits almond and round eyes best. On downturned eyes, a long outer corner can pull the eye further down.</p>`,
+    toc: [
+      ["what", "What makes a lash map a cat eye"],
+      ["map", "A starting cat eye lash map in mm"],
+      ["versions", "Softer and bolder versions"],
+      ["shapes", "Which eye shapes suit a cat eye"],
+      ["types", "Classic, hybrid and volume cat eye"],
+      ["try", "Try a cat eye map on your own eyes"],
+      ["artist", "What to agree with your lash artist"],
+    ],
+    body: () => {
+      const c = style("cat-eye");
+      const points = ["Inner corner", "Iris start", "Pupil", "Iris end", "Outer corner"];
+      const notes = [
+        "Short, so the inner corner stays light and comfortable",
+        "Starts to build",
+        "Middle length, so the eye still looks open",
+        "The step up that starts the lift",
+        "Longest point: this is what pulls the eye outwards",
+      ];
+      return `
+<h2 id="what">What makes a lash map a cat eye</h2>
+<p>A lash map gives one length at each of five points along your eye: the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner. In a cat eye map the numbers keep rising from the inner corner to the outer corner, so the longest lashes sit at the outside of the eye.</p>
+<p>That outward pull is what makes the eye look longer and lifted, a bit like winged eyeliner. Many cat eye sets also angle the outer lashes slightly towards the temple, which adds to the sweep. In the try-on, the Cat Eye style leans its lashes a little towards the outer corner for this reason.</p>
+
+<h2 id="map">A starting cat eye lash map in mm</h2>
+<p>This is the map behind the Cat Eye style in the try-on. Its spec card reads <span class="code">${esc(spec("cat-eye"))}</span>.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Point on the eye</th><th scope="col">Length</th><th scope="col">Why</th></tr></thead>
+<tbody>
+${c.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td><td>${notes[i]}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>The jump of 2 mm between the pupil and where the iris ends is the part that makes it read as a cat eye. A map that rises by only 1 mm at each step looks more like a natural set. These are starting lengths, not rules. Your lash artist will fit them to the length and strength of your own lashes.</p>
+
+<h2 id="versions">Softer and bolder versions</h2>
+<p>Three other maps in the try-on move length towards the outer part of the eye. They're useful if a full cat eye feels like too much, or not enough:</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Style</th><th scope="col">What it looks like</th><th scope="col">Spec card</th></tr></thead>
+<tbody>
+<tr><td><strong>Squirrel</strong></td><td>${esc(style("squirrel").blurb)}</td><td><span class="code">${esc(spec("squirrel"))}</span></td></tr>
+<tr><td><strong>Cat Eye</strong></td><td>${esc(c.blurb)}</td><td><span class="code">${esc(spec("cat-eye"))}</span></td></tr>
+<tr><td><strong>Fox Eye</strong></td><td>${esc(style("fox-eye").blurb)}</td><td><span class="code">${esc(spec("fox-eye"))}</span></td></tr>
+<tr><td><strong>Doll Eye</strong></td><td>${esc(style("doll-eye").blurb)}. The opposite of a cat eye</td><td><span class="code">${esc(spec("doll-eye"))}</span></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Squirrel</strong> is the softer option. It peaks where the iris ends and then drops back at the outer corner, so you get lift without a long, swept corner.</li>
+<li><strong>Fox Eye</strong> is the bolder one. The outer corner goes to 14 mm and the lashes sweep further outwards, for a snatched look.</li>
+<li><strong>Doll Eye</strong> is longest at the pupil instead. If you're torn between a cat eye and a doll eye, try both on your selfie: one stretches the eye outwards, the other makes it look rounder and more open.</li>
+</ul>
+
+<h2 id="shapes">Which eye shapes suit a cat eye</h2>
+<p>These match the starting points in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide:</p>
+<ul>
+<li><strong>Almond eyes:</strong> a cat eye is one of the easiest choices. It stretches the shape a little further for a lifted look. A C or CC curl works well.</li>
+<li><strong>Round eyes:</strong> a cat eye is a good fit, because length at the outer corner makes the eye look longer and less round. Squirrel does the same more softly.</li>
+<li><strong>Hooded eyes:</strong> go carefully. Long outer lashes tend to disappear under the fold. A squirrel map with an L or M curl usually shows better than a full cat eye.</li>
+<li><strong>Downturned eyes:</strong> a cat eye usually isn't the best pick. The long outer corner can make the downward slope look stronger. Lifting the middle of the eye, with a doll eye or open eye map, tends to work better.</li>
+<li><strong>Upturned eyes:</strong> keep the outer corner modest. Your eyes already lift at the corner, and a long sweep can make the tilt look sharp.</li>
+<li><strong>Monolid eyes:</strong> the curl matters more than the map. An L or M curl lifts the lashes away from the lid so the outer length actually shows.</li>
+</ul>
+<p>Not sure which shape you have? When you add a selfie, Lash Try-On reads your eye shape and suggests styles to start with.</p>
+
+<h2 id="types">Classic, hybrid and volume cat eye</h2>
+<p>"Cat eye" describes where the length goes, not how many lashes are in each fan. You can have it in any lash type:</p>
+<ul>
+<li><strong>Classic cat eye:</strong> one extension on each natural lash. This is how the Cat Eye style starts in the try-on, at 0.15 mm.</li>
+<li><strong>Volume cat eye:</strong> open the lash map editor on Cat Eye and change the type to 3D or 5D. The try-on switches to a finer lash that's safe for that fan size, 0.10 mm for 3D and 0.07 mm for 5D, and keeps the same cat eye lengths.</li>
+<li><strong>Hybrid cat eye:</strong> start from the Hybrid style, a mix of classic lashes and light 3D fans, and make the last two points longer in the lash map editor, for example 12 mm where the iris ends and 13 mm at the outer corner.</li>
+</ul>
+<p>For what 2D, 3D and 5D mean, and how the types compare, see <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.</p>
+
+<h2 id="try">Try a cat eye map on your own eyes</h2>
+<ol class="steps">
+<li><strong>Add a selfie.</strong> Face the camera straight on, eyes open, in soft daylight. The try-on sizes the lashes in millimetres from your iris.</li>
+<li><strong>Pick Cat Eye</strong> from the lash menu. The lengths are drawn along your own lash line.</li>
+<li><strong>Compare it.</strong> Use <strong>See all styles</strong> to put Cat Eye next to Squirrel, Fox Eye and Doll Eye on your eyes.</li>
+<li><strong>Change the map.</strong> Open the lash map editor and make any of the five points longer or shorter, 1 mm at a time. Shortening the outer corner by 1 or 2 mm gives a softer cat eye.</li>
+<li><strong>Try another curl.</strong> Switch from C to CC or D for more lift, or to L or M for hooded eyes and monolids.</li>
+<li><strong>Save image.</strong> It saves your photo with the lash map, curl and thickness printed underneath, ready to show your lash artist.</li>
+</ol>
+
+<h2 id="artist">What to agree with your lash artist</h2>
+<p>A saved look gives your artist the exact map. Also tell them how dramatic you want the outer corner, and whether you'd like the lashes swept outwards or kept straight. If your natural lashes are short or fine, they may suggest a shorter outer corner so the set stays healthy.</p>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Your cat eye set, in one note</h2>
+<ul class="check">
+<li>The lash map in mm, from your saved look</li>
+<li>How bold: squirrel for soft, cat eye, or fox eye for dramatic</li>
+<li>Lash type: classic, hybrid or volume</li>
+<li>Curl and thickness from the spec card</li>
+</ul>
+</section>`;
+    },
+    cta: {
+      h: "See a cat eye on your selfie",
+      p: `Try Cat Eye and the other ${LASH_STYLES.length - 1} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Try cat eye lashes",
+    },
+    faqs: [
+      {
+        q: "What is a cat eye lash map?",
+        a: "A cat eye lash map gets longer from the inner corner to the outer corner, so the longest lashes sit at the outside of the eye. A common starting point is 8-9-10-12-13 mm in a C curl.",
+      },
+      {
+        q: "What lengths are used for cat eye lashes?",
+        a: "Often around 8 mm at the inner corner rising to 12 or 13 mm at the outer corner. Your lash artist will adjust the lengths to what your natural lashes can hold.",
+      },
+      {
+        q: "What curl is best for cat eye lashes?",
+        a: "C is the usual starting point. CC or D gives more lift, and an L or M curl helps the lashes show on hooded eyes and monolids.",
+      },
+      {
+        q: "Do cat eye lashes suit hooded or downturned eyes?",
+        a: "Often not as well. On hooded eyes the long outer lashes can hide under the fold, so a squirrel map with an L or M curl usually works better. On downturned eyes a long outer corner can make the eye look more downturned, so a map that lifts the middle tends to suit better.",
+      },
+      {
+        q: "What's the difference between a cat eye and a fox eye?",
+        a: "Both are longest at the outer corner. A fox eye has an even longer outer corner and sweeps the lashes further outwards. In Lash Try-On, Cat Eye is 8-9-10-12-13 mm and Fox Eye is 7-8-9-12-14 mm.",
+      },
+      {
+        q: "Can I try a cat eye lash map on my own eyes?",
+        a: "Yes. Lash Try-On has a Cat Eye style you can try on your own selfie for free, change in millimetres and save for your lash artist.",
+      },
+    ],
+    related: [
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/blog/wispy-lash-map/", "Wispy lash map: lengths, spikes and placement"],
+      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+    ],
+  },
+  {
     slug: "wispy-lash-map",
     published: "2026-12-16",
     updated: "2026-12-16",
@@ -169,7 +314,7 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
       ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
       ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
-      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to tell if it's realistic"],
+      ["/blog/cat-eye-lash-map/", "Cat eye lash map: lengths in mm and curl"],
     ],
   },
   {
@@ -525,7 +670,7 @@ function indexPage() {
   const url = `${SITE}/blog/`;
   const title = "Lash Extension Guides and Tips | Lash Try-On Blog";
   const description =
-    "Guides for choosing lash extensions: how to try on lashes online, wispy lash maps with spikes, how to tell a realistic eyelash simulator from a filter, and lash types explained.";
+    "Guides for choosing lash extensions: how to try on lashes online, cat eye and wispy lash maps in mm, how to tell a realistic eyelash simulator from a filter, and lash types explained.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
