@@ -8,6 +8,7 @@ import {
   detectVideoFrame,
 } from "../lib/handLandmarker.js";
 import { getNails } from "../lib/nailGeometry.js";
+import { fitNails, loadNailModel } from "../lib/nailSegmenter.js";
 import {
   DEFAULT_LOOK,
   NAIL_DESIGNS,
@@ -152,6 +153,7 @@ export default function NailApp() {
   const [mode, setMode] = useState("start"); // start | photo | camera
   const [photo, setPhoto] = useState(null); // canvas
   const [hands, setHands] = useState([]);
+  const [fit, setFit] = useState(null); // { photo, nails, count } once the nail model has fitted the nails
   const [status, setStatus] = useState({ type: "idle" });
   const [look, setLook] = useState(DEFAULT_LOOK);
   const [overrides, setOverrides] = useState({}); // { nailKey: { color, design, ... } }
@@ -179,8 +181,9 @@ export default function NailApp() {
 
   const nails = useMemo(() => {
     if (!photo) return [];
+    if (fit?.photo === photo) return fit.nails;
     return hands.flatMap((h, i) => getNails(h.landmarks, h.handedness, photo.width, photo.height, i));
-  }, [hands, photo]);
+  }, [hands, photo, fit]);
   const painted = nails.filter((n) => n.facing > 0.02 && !edits[n.key]?.hidden).length;
   const lookFor = (nail) => (overrides[nail.key] ? { ...look, ...overrides[nail.key] } : look);
   const skin = useMemo(() => (photo && hands.length ? readSkinTone(photo, hands) : null), [photo, hands]);
@@ -251,6 +254,7 @@ export default function NailApp() {
   async function analyse(canvas) {
     setStatus({ type: "loading", message: "Loading the hand model", progress: 0 });
     try {
+      loadNailModel().catch(() => {}); // starts the nail model download alongside
       await getHandLandmarker((p) => setStatus({ type: "loading", message: "Loading the hand model", progress: p }));
       setStatus({ type: "loading", message: "Finding your nails" });
       const found = await detectHands(canvas);
@@ -260,7 +264,18 @@ export default function NailApp() {
         track("nail_no_hand");
         return;
       }
-      const all = found.flatMap((h, i) => getNails(h.landmarks, h.handedness, canvas.width, canvas.height, i));
+      let all = found.flatMap((h, i) => getNails(h.landmarks, h.handedness, canvas.width, canvas.height, i));
+      // Fit each nail to its real outline with the nail model; keep the estimate if it can't run.
+      setStatus({ type: "loading", message: "Fitting the polish to your nails" });
+      try {
+        all = await fitNails(canvas, all);
+        const count = all.filter((n) => n.fitted && n.facing > 0.02).length;
+        setFit({ photo: canvas, nails: all, count });
+        track("nail_fitted", { count });
+      } catch (err) {
+        console.warn("Nail model unavailable, using the estimate", err);
+        setFit(null);
+      }
       if (!all.some((n) => n.facing > 0.02)) {
         setStatus({ type: "warn", message: "I found your hand, but not your nails. Turn the back of your hand to the camera." });
         track("nail_no_nails");
@@ -276,6 +291,7 @@ export default function NailApp() {
 
   function showPhoto(canvas) {
     setHands([]);
+    setFit(null);
     setEdits({});
     setOverrides({});
     setSelected(null);
@@ -453,8 +469,8 @@ export default function NailApp() {
   }, [mode, photo, hands, nails, look, overrides, edits, selected, compare, split]);
 
   useEffect(() => {
-    if (import.meta.env.DEV || DEBUG) window.__nailDebug = { hands, nails, skin };
-  }, [hands, nails, skin]);
+    if (import.meta.env.DEV || DEBUG) window.__nailDebug = { hands, nails, skin, fit };
+  }, [hands, nails, skin, fit]);
 
   function pointFromEvent(e) {
     const rect = canvasRef.current.getBoundingClientRect();
@@ -827,7 +843,7 @@ export default function NailApp() {
                 <p className="nt-hint">
                   {compare
                     ? "Drag on the photo to move the line."
-                    : `${painted} nail${painted === 1 ? "" : "s"} found. Tap a nail to paint or move just that one.`}
+                    : `${painted} nail${painted === 1 ? "" : "s"} found${fit?.count ? `, ${fit.count} fitted to their real shape` : ""}. Tap a nail to paint or move just that one.`}
                 </p>
               )}
               {ready && sendButtons}

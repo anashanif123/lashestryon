@@ -55,7 +55,8 @@ export function getNails(landmarks, handedness, w, h, hand = 0) {
       Math.max(0, Math.min(1, (bone2d / bone3d - 0.45) / 0.2)) *
       Math.max(0, Math.min(1, (bone3d / knuckle - 0.55) / 0.25));
     // Fully painted when clearly facing the camera, faded out when turned to the side.
-    const facing = Math.max(0, Math.min(1, (-n[2] - 0.2) / 0.35)) * flat;
+    const facingNormal = Math.max(0, Math.min(1, (-n[2] - 0.2) / 0.35));
+    const facing = facingNormal * flat;
     const dir = { x: dx / bone2d, y: dy / bone2d };
     const base = { x: B[0] + dx * f.start, y: B[1] + dy * f.start };
     // MediaPipe's "tip" point sits near the middle of the nail, so the nail runs from about
@@ -63,6 +64,6 @@ export function getNails(landmarks, handedness, w, h, hand = 0) {
     const length = bone2d * (f.end - f.start);
     // Width from the 3D bone length, so a finger tilted toward the camera keeps a normal width.
     const width = bone3d * f.width;
-    return { key: `${hand}-${f.id}`, hand, id: f.id, base, dir, length, width, facing, bone: bone2d };
+    return { key: `${hand}-${f.id}`, hand, id: f.id, base, dir, length, width, facing, facingNormal, bone: bone2d };
   });
 }
