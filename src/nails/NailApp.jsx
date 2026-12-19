@@ -8,7 +8,7 @@ import {
   detectVideoFrame,
 } from "../lib/handLandmarker.js";
 import { getNails } from "../lib/nailGeometry.js";
-import { fitNails, loadNailModel } from "../lib/nailSegmenter.js";
+import { fitNails, loadNailModel, nailCorrection, blendCorrection, applyCorrection } from "../lib/nailSegmenter.js";
 import {
   DEFAULT_LOOK,
   NAIL_DESIGNS,
@@ -354,6 +354,68 @@ export default function NailApp() {
     let raf = 0;
     let stopped = false;
     const smooth = new Map();
+    // Live nail fitting: the model runs in the background on the newest frame (see nailSegmenter.js).
+    const corr = new Map(); // nail key -> { c: correction, t: time }
+    const fitTimes = [];
+    let fitting = false;
+    let liveFit = true;
+    let frameCanvas = null;
+    let latest = [];
+    let model = null;
+    let nextFit = 0;
+    let frames = 0;
+    const fpsStart = performance.now();
+    loadNailModel()
+      .then(() => {
+        model = true;
+      })
+      .catch(() => {
+        liveFit = false;
+      });
+
+    async function fitInBackground(video) {
+      if (fitting || !liveFit || !model || stopped || performance.now() < nextFit) return;
+      const nails = latest.filter((n) => n.facingNormal > 0.02);
+      if (!nails.length) return;
+      fitting = true;
+      const t0 = performance.now();
+      try {
+        const w = video.videoWidth;
+        const h = video.videoHeight;
+        if (!frameCanvas) frameCanvas = document.createElement("canvas");
+        if (frameCanvas.width !== w) frameCanvas.width = w;
+        if (frameCanvas.height !== h) frameCanvas.height = h;
+        frameCanvas.getContext("2d").drawImage(video, 0, 0, w, h);
+        const fitted = await fitNails(frameCanvas, nails);
+        const now = performance.now();
+        fitted.forEach((f, i) => {
+          if (!f.fitted) return;
+          const prev = corr.get(f.key);
+          corr.set(f.key, { c: blendCorrection(prev && now - prev.t < 5000 ? prev.c : null, nailCorrection(nails[i], f)), t: now });
+        });
+        fitTimes.push(now - t0);
+        if (fitTimes.length > 8) fitTimes.shift();
+        const avg = fitTimes.reduce((a, b) => a + b, 0) / fitTimes.length;
+        // Leave the device as much time as the fit took, so the camera stays smooth. The result
+        // is kept relative to the finger, so it stays right while the hand moves until the next one.
+        nextFit = now + Math.min(avg, 2000);
+        // On a device far too slow for it, use the estimate only.
+        if (fitTimes.length >= 4 && avg > 4000) liveFit = false;
+        if (DEBUG)
+          window.__nailDebug = {
+            ...(window.__nailDebug || {}),
+            liveFitMs: Math.round(avg),
+            liveFit,
+            liveFitted: corr.size,
+            fits: (window.__nailDebug?.fits || 0) + 1,
+          };
+      } catch (err) {
+        console.warn("Live nail fit failed", err);
+        liveFit = false;
+      } finally {
+        fitting = false;
+      }
+    }
 
     (async () => {
       try {
@@ -402,6 +464,16 @@ export default function NailApp() {
               });
             smooth.clear();
             list.forEach((n) => smooth.set(n.key, n));
+            latest = list;
+            const now = performance.now();
+            const shown = list.map((n) => {
+              const k = corr.get(n.key);
+              return k && liveFit && now - k.t < 5000 ? applyCorrection(n, k.c) : n;
+            });
+            fitInBackground(video);
+            frames += 1;
+            if (DEBUG && frames % 30 === 0)
+              window.__nailDebug = { ...(window.__nailDebug || {}), fps: Math.round((frames * 1000) / (now - fpsStart)) };
             const { look: L, mirror } = liveRef.current;
             ctx.save();
             if (mirror) {
@@ -409,7 +481,7 @@ export default function NailApp() {
               ctx.scale(-1, 1);
             }
             ctx.drawImage(video, 0, 0, w, h);
-            drawNails(ctx, list, L, null, {}, { fast: true });
+            drawNails(ctx, shown, L, null, {}, { fast: true });
             ctx.restore();
           }
           raf = requestAnimationFrame(loop);

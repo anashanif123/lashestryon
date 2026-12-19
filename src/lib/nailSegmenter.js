@@ -216,3 +216,53 @@ export async function fitNails(source, nails) {
 function cropToImage(cr, u, v) {
   return cr.toImage(u + 0.5, v + 0.5);
 }
+
+// ---------- live camera ----------
+// The model is too slow to run on every video frame, so in the live camera it runs in the
+// background on the latest frame and we keep, for each nail, how the real nail differs from
+// the hand-point estimate (shift, turn, length and width, measured along the finger). Every
+// frame applies that difference to the fresh estimate, so the polish stays on the real nail
+// as the hand moves, and the next model result refreshes it.
+
+/** How the fitted nail differs from the estimate, measured in the estimate's own frame. */
+export function nailCorrection(est, fit) {
+  const d = est.dir;
+  const p = { x: -d.y, y: d.x };
+  const dx = fit.base.x - est.base.x;
+  const dy = fit.base.y - est.base.y;
+  return {
+    u: (dx * d.x + dy * d.y) / est.length,
+    v: (dx * p.x + dy * p.y) / est.length,
+    ang: Math.atan2(d.x * fit.dir.y - d.y * fit.dir.x, d.x * fit.dir.x + d.y * fit.dir.y),
+    kl: fit.length / est.length,
+    kw: fit.width / est.width,
+    hidden: !(fit.facing > 0.02),
+  };
+}
+
+/** Blends a new correction into the old one, so a fresh model result doesn't make the nail jump. */
+export function blendCorrection(prev, next, t = 0.6) {
+  if (!prev) return next;
+  const l = (a, b) => a + (b - a) * t;
+  let da = next.ang - prev.ang;
+  while (da > Math.PI) da -= 2 * Math.PI;
+  while (da < -Math.PI) da += 2 * Math.PI;
+  return { u: l(prev.u, next.u), v: l(prev.v, next.v), ang: prev.ang + da * t, kl: l(prev.kl, next.kl), kw: l(prev.kw, next.kw), hidden: next.hidden };
+}
+
+/** Applies a correction to this frame's estimate of the same nail. */
+export function applyCorrection(est, c) {
+  const d = est.dir;
+  const p = { x: -d.y, y: d.x };
+  const cos = Math.cos(c.ang);
+  const sin = Math.sin(c.ang);
+  return {
+    ...est,
+    base: { x: est.base.x + (c.u * d.x + c.v * p.x) * est.length, y: est.base.y + (c.u * d.y + c.v * p.y) * est.length },
+    dir: { x: d.x * cos - d.y * sin, y: d.x * sin + d.y * cos },
+    length: est.length * c.kl,
+    width: est.width * c.kw,
+    facing: c.hidden ? 0 : Math.max(est.facing, Math.min(1, est.facingNormal * 1.5)),
+    fitted: true,
+  };
+}
