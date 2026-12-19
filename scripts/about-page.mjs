@@ -183,6 +183,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Eyelash simulator: how to preview lash extensions realistically](${SITE}/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
 - [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 - [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
+- [Hybrid lash map](${SITE}/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 
 ## Contact
 

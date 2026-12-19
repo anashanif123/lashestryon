@@ -38,6 +38,148 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 
 const POSTS = [
   {
+    slug: "hybrid-lash-map",
+    published: "2026-12-19",
+    updated: "2026-12-19",
+    title: "Hybrid Lash Map: Lengths in mm, Fan Mix and Eye Shape Picks",
+    seoTitle: "Hybrid Lash Map in mm: Lengths, Mix and Eye Shape Guide",
+    description:
+      "A hybrid lash map in mm, point by point: the lengths to start from, how classic lashes and fans are mixed, cat eye and doll eye hybrids, and which suits your eyes.",
+    ogTitle: "Hybrid lash map: lengths in mm, fan mix and eye shape picks",
+    lead:
+      "A hybrid set mixes single classic lashes with light volume fans, so it looks fuller than classic but softer than full volume. Here's a hybrid lash map in millimetres, how the mix works, how to turn it into a cat eye or doll eye hybrid, and how to see it on your own eyes before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> a hybrid lash map starts short at the inner corner and builds to its longest lengths across the outer half of the eye. A good starting point, and the one the Hybrid style in <a href="/">Lash Try-On</a> uses, is <span class="code">${esc(style("hybrid").map.join("-"))} mm</span> in a C curl, with a light 3D fan on every second lash and classic lashes in between. The lengths decide the shape (natural, cat eye or doll eye). The mix of classics and fans decides how full it looks.</p>`,
+    toc: [
+      ["what", "What a hybrid lash map is"],
+      ["map", "A starting hybrid lash map in mm"],
+      ["mix", "How classic lashes and fans are mixed"],
+      ["shapes", "Cat eye, doll eye and wispy hybrids"],
+      ["eyes", "Which hybrid map suits your eye shape"],
+      ["try", "Try a hybrid map on your own eyes"],
+      ["artist", "What to agree with your lash artist"],
+    ],
+    body: () => {
+      const h = style("hybrid");
+      const points = ["Inner corner", "Iris start", "Pupil", "Iris end", "Outer corner"];
+      const notes = [
+        "Short, so the inner corner stays light and comfortable",
+        "Starts to build",
+        "Middle length, so the eye looks open",
+        "Reaches full length",
+        "Holds the same length, so the outer corner looks full without a sharp wing",
+      ];
+      return `
+<h2 id="what">What a hybrid lash map is</h2>
+<p>A lash map gives one length at each of five points along your eye: the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner. A hybrid lash map is a lash map for a hybrid set, which mixes classic lashes (one extension on one natural lash) with small handmade fans of two to four very fine extensions.</p>
+<p>So a hybrid map answers two questions. The lengths say where the set is longest, which gives it its shape. The mix says how many lashes get a fan instead of a single classic, which gives it its fullness and texture.</p>
+
+<h2 id="map">A starting hybrid lash map in mm</h2>
+<p>This is the map behind the Hybrid style in the try-on. Its spec card reads <span class="code">${esc(spec("hybrid"))}</span>.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Point on the eye</th><th scope="col">Length</th><th scope="col">Why</th></tr></thead>
+<tbody>
+${h.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td><td>${notes[i]}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>It's the same set of lengths as the Wispy style, but without the longer spikes, so it reads as soft and full rather than textured. These are starting lengths, not rules. Your lash artist will fit them to the length and strength of your own lashes.</p>
+
+<h2 id="mix">How classic lashes and fans are mixed</h2>
+<p>There's no single fixed ratio for a hybrid. Artists change the mix to suit how full you want the set and how many natural lashes you have. The idea is always the same: fans add darkness and fullness, and classics in between keep the set looking light and natural.</p>
+<ul>
+<li><strong>In the try-on:</strong> the Hybrid style puts a 3D fan on every second lash, with a classic lash in between, so it's roughly half and half.</li>
+<li><strong>Fan size:</strong> open the lash map editor and change the type. A 2D hybrid is softer. Going above 3D moves the set towards volume, and the try-on switches to a finer, safe thickness for that fan size: 0.10 mm for 3D, 0.07 mm for 4D and 5D.</li>
+<li><strong>Thickness:</strong> in the try-on, every lash in the set uses the one thickness on the spec card. In the salon, many artists use a thicker extension for the classics than for the fans, so ask what they'd use on your lashes.</li>
+</ul>
+<p>For how hybrid compares with classic and full volume, see <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.</p>
+
+<h2 id="shapes">Cat eye, doll eye and wispy hybrids</h2>
+<p>"Hybrid" describes the lash type, not the shape. You can give a hybrid set any lash map. These are the maps from the try-on that work well as hybrids:</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Hybrid look</th><th scope="col">Lengths</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><strong>Natural hybrid</strong></td><td><span class="code">${esc(h.map.join("-"))} mm</span></td><td>Even, full set that builds gently to the outer half</td></tr>
+<tr><td><strong>Cat eye hybrid</strong></td><td><span class="code">${esc(style("cat-eye").map.join("-"))} mm</span></td><td>Longest at the outer corner, for a lifted look</td></tr>
+<tr><td><strong>Doll eye hybrid</strong></td><td><span class="code">${esc(style("doll-eye").map.join("-"))} mm</span></td><td>Longest at the pupil, for a rounder, more open eye</td></tr>
+<tr><td><strong>Wispy hybrid</strong></td><td><span class="code">${esc(style("wispy").map.join("-"))} mm</span> plus spikes</td><td>Longer spikes on top for a textured look</td></tr>
+</tbody>
+</table></div>
+<p>To make a cat eye or doll eye hybrid in the try-on, start from the Hybrid style and type the lengths from the table into the lash map editor. The fan mix stays the same. For spike lengths and placement, see our <a href="/blog/wispy-lash-map/">wispy lash map</a>, and for the full cat eye map, see the <a href="/blog/cat-eye-lash-map/">cat eye lash map</a>.</p>
+
+<h2 id="eyes">Which hybrid map suits your eye shape</h2>
+<p>These match the starting points in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide:</p>
+<ul>
+<li><strong>Almond eyes:</strong> almost any hybrid map works. A cat eye hybrid in a C or CC curl is an easy choice.</li>
+<li><strong>Round eyes:</strong> a cat eye hybrid makes the eye look longer. The natural hybrid also works, because it keeps its length in the outer half.</li>
+<li><strong>Hooded eyes:</strong> keep the longest lashes towards the middle, like an open eye map (7-9-11-10-8 mm), and use an L or M curl so the fans show past the fold.</li>
+<li><strong>Downturned eyes:</strong> a doll eye hybrid in a CC or D curl lifts the middle of the eye. A long outer corner can pull the eye further down.</li>
+<li><strong>Upturned eyes:</strong> a doll eye hybrid keeps the outer corner modest, so the tilt doesn't look sharp.</li>
+<li><strong>Monolid eyes:</strong> the curl matters more than the map. An L or M curl lifts the lashes away from the lid.</li>
+</ul>
+<p>Not sure which shape you have? When you add a selfie, Lash Try-On reads your eye shape and suggests styles to start with.</p>
+
+<h2 id="try">Try a hybrid map on your own eyes</h2>
+<ol class="steps">
+<li><strong>Add a selfie.</strong> Face the camera straight on, eyes open, in soft daylight. The try-on sizes the lashes in millimetres from your iris.</li>
+<li><strong>Pick Hybrid</strong> from the lash menu. The mix of classic lashes and 3D fans is drawn along your own lash line.</li>
+<li><strong>Compare it.</strong> Use <strong>See all styles</strong> to put Hybrid next to Natural, Wispy and Volume on your eyes, so you can see where it sits between classic and volume.</li>
+<li><strong>Change the map.</strong> Open the lash map editor and change any of the five points, 1 mm at a time, to make a cat eye or doll eye hybrid.</li>
+<li><strong>Change the fans.</strong> Try 2D for a softer hybrid or 3D for a fuller one, and switch the curl from C to CC, D, L or M.</li>
+<li><strong>Save image.</strong> It saves your photo with the lash map, curl, thickness and lash type printed underneath, ready to show your lash artist.</li>
+</ol>
+
+<h2 id="artist">What to agree with your lash artist</h2>
+<p>A saved look gives your artist the lengths and the curl. Also tell them how full you want it, since that decides how many fans go in, and whether you want it to look smooth or textured. If your natural lashes are fine or sparse, they may suggest smaller fans or a shorter map so the set stays healthy.</p>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Your hybrid set, in one note</h2>
+<ul class="check">
+<li>The lash map in mm, from your saved look</li>
+<li>The shape: natural, cat eye, doll eye or wispy</li>
+<li>How full: softer (2D fans) or fuller (3D fans)</li>
+<li>Curl and thickness from the spec card</li>
+</ul>
+</section>`;
+    },
+    cta: {
+      h: "See a hybrid set on your selfie",
+      p: `Try Hybrid and the other ${LASH_STYLES.length - 1} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Try hybrid lashes",
+      style: "hybrid",
+    },
+    faqs: [
+      {
+        q: "What is a hybrid lash map?",
+        a: "It's a lash map for a hybrid set: one length at each of five points along the eye, for a set that mixes classic lashes with light volume fans. A common starting point is 7-9-10-11-11 mm in a C curl.",
+      },
+      {
+        q: "What lengths are used for hybrid lashes?",
+        a: "Often around 7 mm at the inner corner, building to 11 mm across the outer half. For a cat eye hybrid the outer corner goes longer, for example 12 to 13 mm. Your lash artist will adjust the lengths to what your natural lashes can hold.",
+      },
+      {
+        q: "What is the ratio of classic to volume in a hybrid?",
+        a: "There's no fixed ratio. Artists change the mix to suit how full you want the set. The Hybrid style in Lash Try-On puts a 3D fan on every second lash, so it's roughly half classic, half fans.",
+      },
+      {
+        q: "Can a hybrid set be a cat eye or doll eye?",
+        a: "Yes. Hybrid is the lash type, and cat eye or doll eye is the shape of the map. A cat eye hybrid is longest at the outer corner, and a doll eye hybrid is longest at the pupil.",
+      },
+      {
+        q: "What curl is best for hybrid lashes?",
+        a: "C is the usual starting point. CC or D gives more lift, and an L or M curl helps the lashes show on hooded eyes and monolids.",
+      },
+      {
+        q: "Can I try a hybrid lash map on my own eyes?",
+        a: "Yes. Lash Try-On has a Hybrid style you can try on your own selfie for free, change in millimetres and save for your lash artist.",
+      },
+    ],
+    related: [
+      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
+      ["/blog/wispy-lash-map/", "Wispy lash map: lengths, spikes and placement"],
+      ["/blog/cat-eye-lash-map/", "Cat eye lash map: lengths in mm and curl"],
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+    ],
+  },
+  {
     slug: "cat-eye-lash-map",
     published: "2026-12-18",
     updated: "2026-12-18",
