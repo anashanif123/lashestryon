@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build:selfhost",
+  "buildCommand": "npm run build:selfhost && node scripts/indexnow.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [
