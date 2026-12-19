@@ -22,11 +22,12 @@ const norm = (a) => Math.hypot(a[0], a[1], a[2]) || 1;
 /**
  * landmarks: one hand's 21 normalized points ({ x, y, z }); handedness: "Left" | "Right"
  * (MediaPipe's label); w, h: image size in pixels.
- * Returns one nail per finger: { id, base: {x, y}, dir: {x, y}, length, width, facing }.
+ * hand: index of the hand in the photo, used in each nail's key ("0-index").
+ * Returns one nail per finger: { key, id, base: {x, y}, dir: {x, y}, length, width, facing }.
  * base = middle of the cuticle line; dir = unit vector toward the fingertip; length = cuticle to
  * the natural free edge; facing: 1 = nail faces the camera, 0 = nail is turned away.
  */
-export function getNails(landmarks, handedness, w, h) {
+export function getNails(landmarks, handedness, w, h, hand = 0) {
   // z is on roughly the same scale as x (image width).
   const P = landmarks.map((p) => [p.x * w, p.y * h, p.z * w]);
   const s = handedness === "Left" ? 1 : -1;
@@ -62,6 +63,6 @@ export function getNails(landmarks, handedness, w, h) {
     const length = bone2d * (f.end - f.start);
     // Width from the 3D bone length, so a finger tilted toward the camera keeps a normal width.
     const width = bone3d * f.width;
-    return { id: f.id, base, dir, length, width, facing, bone: bone2d };
+    return { key: `${hand}-${f.id}`, hand, id: f.id, base, dir, length, width, facing, bone: bone2d };
   });
 }

@@ -89,6 +89,7 @@ async function downloadModel(onProgress) {
 
 let landmarker = null;
 let loading = null;
+let currentMode = "IMAGE";
 const listeners = new Set();
 
 /** Loads the model once; later calls share the first load. onProgress(0..1) while downloading. */
@@ -134,6 +135,30 @@ export async function getHandLandmarker(onProgress) {
   }
 }
 
+async function setMode(mode) {
+  const lm = await getHandLandmarker();
+  if (currentMode !== mode) {
+    await lm.setOptions({ runningMode: mode });
+    currentMode = mode;
+  }
+  return lm;
+}
+
+/** Switch to live camera mode once, before calling detectVideoFrame in a loop. */
+export async function setHandVideoMode() {
+  await setMode("VIDEO");
+}
+
+/** Hands in one camera frame (same shape as detectHands). Empty until setHandVideoMode() is done. */
+export function detectVideoFrame(video, timestampMs) {
+  if (!landmarker || currentMode !== "VIDEO") return [];
+  const r = landmarker.detectForVideo(video, timestampMs);
+  return (r.landmarks || []).map((landmarks, i) => ({
+    landmarks,
+    handedness: r.handedness?.[i]?.[0]?.categoryName || "Right",
+  }));
+}
+
 export function preloadHandLandmarker() {
   if (landmarker || loading) return;
   getHandLandmarker().catch(() => {});
@@ -144,7 +169,7 @@ export function preloadHandLandmarker() {
  * If nothing is found, it tries once more on a smaller copy (helps with very close-up photos).
  */
 export async function detectHands(source) {
-  const lm = await getHandLandmarker();
+  const lm = await setMode("IMAGE");
   const read = (img) => {
     const r = lm.detect(img);
     return (r.landmarks || []).map((landmarks, i) => ({
