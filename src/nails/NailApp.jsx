@@ -149,6 +149,17 @@ const TABS = [
   ["adjust", "Adjust"],
 ];
 
+// The main site's pages, in the same order as the try-on's header.
+const SITE_PAGES = [
+  ["/", "Lash try-on"],
+  ["/nails/", "Nail try-on"],
+  ["/lash-map-guide/", "Lash maps"],
+  ["/classic-vs-hybrid-vs-volume-lashes/", "Lash types"],
+  ["/blog/", "Blog"],
+  ["/lash-try-on-for-salons/", "For salons"],
+  ["/about/", "About"],
+];
+
 export default function NailApp() {
   const [mode, setMode] = useState("start"); // start | photo | camera
   const [photo, setPhoto] = useState(null); // canvas
@@ -177,6 +188,18 @@ export default function NailApp() {
 
   useEffect(() => {
     if (ACCENT) document.documentElement.style.setProperty("--accent", ACCENT);
+  }, []);
+
+  // Start downloading the hand and nail models as soon as the page has settled, so they are
+  // usually ready by the time a photo is picked. Skipped when the phone asks to save data.
+  useEffect(() => {
+    if (navigator.connection?.saveData) return undefined;
+    const start = () => {
+      preloadHandLandmarker();
+      loadNailModel().catch(() => {});
+    };
+    const id = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 2500 }) : window.setTimeout(start, 1200);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : window.clearTimeout(id));
   }, []);
 
   const nails = useMemo(() => {
@@ -252,11 +275,11 @@ export default function NailApp() {
   }
 
   async function analyse(canvas) {
-    setStatus({ type: "loading", message: "Loading the hand model", progress: 0 });
+    setStatus({ type: "loading", message: "Getting the try-on ready", progress: 0 });
     try {
       loadNailModel().catch(() => {}); // starts the nail model download alongside
-      await getHandLandmarker((p) => setStatus({ type: "loading", message: "Loading the hand model", progress: p }));
-      setStatus({ type: "loading", message: "Finding your nails" });
+      await getHandLandmarker((p) => setStatus({ type: "loading", message: "Getting the try-on ready", progress: p }));
+      setStatus({ type: "loading", message: "Looking at your hand" });
       const found = await detectHands(canvas);
       setHands(found);
       if (!found.length) {
@@ -266,7 +289,7 @@ export default function NailApp() {
       }
       let all = found.flatMap((h, i) => getNails(h.landmarks, h.handedness, canvas.width, canvas.height, i));
       // Fit each nail to its real outline with the nail model; keep the estimate if it can't run.
-      setStatus({ type: "loading", message: "Fitting the polish to your nails" });
+      setStatus({ type: "loading", message: "Shaping the polish to your nails" });
       try {
         all = await fitNails(canvas, all);
         const count = all.filter((n) => n.fitted && n.facing > 0.02).length;
@@ -428,8 +451,8 @@ export default function NailApp() {
         const video = videoRef.current;
         video.srcObject = stream;
         await video.play();
-        setStatus({ type: "loading", message: "Loading the hand model", progress: 0 });
-        await getHandLandmarker((p) => setStatus({ type: "loading", message: "Loading the hand model", progress: p }));
+        setStatus({ type: "loading", message: "Getting the camera try-on ready", progress: 0 });
+        await getHandLandmarker((p) => setStatus({ type: "loading", message: "Getting the camera try-on ready", progress: p }));
         await setHandVideoMode();
         if (stopped) return;
         setStatus({ type: "live" });
@@ -752,9 +775,29 @@ export default function NailApp() {
             </div>
           </a>
           {MAIN_SITE ? (
-            <nav className="nt-nav" aria-label="Main">
-              <a href="/">Lash try-on</a>
-            </nav>
+            <>
+              <nav className="site-nav" aria-label="Main">
+                {SITE_PAGES.map(([href, label]) => (
+                  <a key={href} href={href} aria-current={href === "/nails/" ? "page" : undefined}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+              <details className="nav-menu">
+                <summary aria-label="Open menu">
+                  <span />
+                  <span />
+                  <span />
+                </summary>
+                <nav className="nav-menu-panel" aria-label="Main">
+                  {SITE_PAGES.map(([href, label]) => (
+                    <a key={href} href={href} aria-current={href === "/nails/" ? "page" : undefined}>
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+              </details>
+            </>
           ) : (
             BOOKING_URL && (
               <a className="primary-btn btn-sm nt-nav" href={BOOKING_URL} target="_blank" rel="noreferrer">
@@ -790,26 +833,52 @@ export default function NailApp() {
         {mode === "start" ? (
           <>
             <section className={`nt-hero${dragOver ? " is-drag" : ""}`} {...dropProps}>
-              <p className="nt-kicker">Virtual nail try-on · free · beta</p>
-              <h1>Try nail colours and designs on your own hand</h1>
-              <p className="nt-lede">
-                Live camera or photo. 32 polish colours, 15 nail art designs, 6 finishes and 7 shapes, plus accent nails,
-                picks for your skin tone and trending looks.
-              </p>
-              <div className="nt-cta">
-                <button type="button" className="primary-btn btn-lg" onClick={chooseFile}>
-                  Upload a hand photo
-                </button>
-                <button type="button" className="secondary-btn btn-lg" onClick={startCamera}>
-                  Use live camera
-                </button>
+              <div className="nt-hero-copy">
+                <p className="nx-eyebrow">
+                  <span className="nx-eyebrow-dot" aria-hidden="true" />
+                  Virtual nail try-on · free · beta
+                </p>
+                <h1>
+                  Try nail colours and designs on <em>your own</em> hand
+                </h1>
+                <p className="nt-lede">
+                  Live camera or photo. 32 polish colours, 15 nail art designs, 6 finishes and 7 shapes, plus accent
+                  nails, picks for your skin tone and trending looks.
+                </p>
+                <div className="nt-cta">
+                  <button type="button" className="primary-btn btn-lg" onClick={chooseFile}>
+                    Upload a hand photo
+                  </button>
+                  <button type="button" className="secondary-btn btn-lg" onClick={startCamera}>
+                    Use live camera
+                  </button>
+                </div>
+                {notice}
+                <ul className="nt-tips">
+                  <li>Back of your hand to the camera, fingers a little apart</li>
+                  <li>Your whole hand in the picture, in good, even light</li>
+                  <li>Everything runs on your device. Nothing is uploaded.</li>
+                </ul>
               </div>
-              {notice}
-              <ul className="nt-tips">
-                <li>Back of your hand to the camera, fingers a little apart</li>
-                <li>Your whole hand in the picture, in good, even light</li>
-                <li>Everything runs on your device. Nothing is uploaded.</li>
-              </ul>
+              <div className="nt-hero-visual" aria-hidden="true">
+                <div className="nx-device nt-device">
+                  <div className="nx-device-top">
+                    <span className="nx-dot" />
+                    <span className="nx-device-label">Trending looks</span>
+                    <span className="nx-device-tag">{NAIL_LOOKS.length} looks</span>
+                  </div>
+                  <div className="nt-fan">
+                    {NAIL_LOOKS.slice(0, 5).map((l, i) => (
+                      <img key={l.name} src={swatch(l.look)} alt="" width="64" height="96" style={{ "--i": i - 2 }} />
+                    ))}
+                  </div>
+                  <div className="nt-fan-names">
+                    {NAIL_LOOKS.slice(0, 5).map((l) => (
+                      <span key={l.name}>{l.name}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </section>
 
             <section className="nt-features" aria-label="What you can try">
@@ -846,12 +915,19 @@ export default function NailApp() {
                 <video ref={videoRef} className="nt-video" playsInline muted aria-hidden="true" />
                 {status.type === "loading" && (
                   <div className="nt-overlay" role="status" aria-live="polite">
-                    <span>{status.message}</span>
-                    {status.progress > 0 && status.progress < 1 && (
-                      <span className="nt-progress">
-                        <span style={{ width: `${Math.round(status.progress * 100)}%` }} />
+                    {photo && <span className="nt-scan" aria-hidden="true" />}
+                    <span className="nt-overlay-card">
+                      <span className="nt-spinner" aria-hidden="true" />
+                      <span>
+                        {status.message}
+                        {status.progress > 0 && status.progress < 1 ? ` · ${Math.round(status.progress * 100)}%` : ""}
                       </span>
-                    )}
+                      {status.progress > 0 && status.progress < 1 && (
+                        <span className="nt-progress">
+                          <span style={{ width: `${Math.round(status.progress * 100)}%` }} />
+                        </span>
+                      )}
+                    </span>
                   </div>
                 )}
                 {mode === "camera" && status.type === "live" && (

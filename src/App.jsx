@@ -8,7 +8,6 @@ import SendLook from "./components/SendLook.jsx";
 import Landing from "./components/Landing.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import ContactForm from "./components/ContactForm.jsx";
-import PillNav from "./components/rb/PillNav.jsx";
 import { analyseEyes } from "./lib/eyeShape.js";
 import { LASH_STYLES, DEFAULT_ADJUSTMENTS, LASH_COLORS, accentText, safeStyle, specText } from "./lib/lashStyles.js";
 import { getEyes } from "./lib/eyeGeometry.js";
@@ -251,7 +250,8 @@ const loadingText = (p) => (p > 0 && p < 1 ? `Loading face model… ${Math.round
 
 // Links to the guide pages in the main site's header (not on salon versions).
 const SITE_PAGES = [
-  ["/", "Try on"],
+  ["/", "Lash try-on"],
+  ["/nails/", "Nail try-on"],
   ["/lash-map-guide/", "Lash maps"],
   ["/classic-vs-hybrid-vs-volume-lashes/", "Lash types"],
   ["/blog/", "Blog"],
@@ -804,16 +804,29 @@ export default function App() {
             </div>
           </div>
           {!EMBED && SALON_NAME === "Lash Try-On" && !SALON_ID && (
-            <PillNav
-              className="top-pillnav"
-              items={SITE_PAGES.map(([href, label]) => ({ href, label }))}
-              activeHref="/"
-              theme="dark"
-              layout="joined"
-              size="md"
-              indicator="pill"
-              ariaLabel="Main"
-            />
+            <>
+              <nav className="site-nav" aria-label="Main">
+                {SITE_PAGES.map(([href, label]) => (
+                  <a key={href} href={href} aria-current={href === "/" ? "page" : undefined}>
+                    {label}
+                  </a>
+                ))}
+              </nav>
+              <details className="nav-menu">
+                <summary aria-label="Open menu">
+                  <span />
+                  <span />
+                  <span />
+                </summary>
+                <nav className="nav-menu-panel" aria-label="Main">
+                  {SITE_PAGES.map(([href, label]) => (
+                    <a key={href} href={href} aria-current={href === "/" ? "page" : undefined}>
+                      {label}
+                    </a>
+                  ))}
+                </nav>
+              </details>
+            </>
           )}
           {!EMBED && (
             <button type="button" className="ghost-btn btn-sm top-contact" onClick={openContact}>
