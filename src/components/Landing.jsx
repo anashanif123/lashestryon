@@ -17,10 +17,10 @@ import Reveal from "./Reveal.jsx";
 import { specText } from "../lib/lashStyles.js";
 
 // A drawn eye on a soft skin-tone plate, so the lashes read clearly on the page.
-function SkinPlate({ style, width, height, className = "" }) {
+function SkinPlate({ style, width, height, className = "", bare = false }) {
   return (
     <div className={`skin-plate ${className}`}>
-      <StyleThumb style={style} width={width} height={height} />
+      <StyleThumb style={style} width={width} height={height} bare={bare} />
     </div>
   );
 }
@@ -57,18 +57,21 @@ export const FAQ = [
 
 const HERO_STYLES = ["natural", "hybrid", "volume", "cat-eye", "wispy"];
 
-// The hero's preview card: cycles through a few styles until someone taps one.
+// The hero's preview: a before/after of a drawn eye that sweeps by itself until someone drags it,
+// with a few styles to switch between.
 function HeroPreview({ styles }) {
   const list = HERO_STYLES.map((id) => styles.find((s) => s.id === id)).filter(Boolean);
   const shown = list.length ? list : styles.slice(0, 4);
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [cut, setCut] = useState(null); // null: the sweep runs
   useEffect(() => {
     if (!auto || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const t = window.setInterval(() => setI((n) => (n + 1) % shown.length), 2800);
+    const t = window.setInterval(() => setI((n) => (n + 1) % shown.length), 4200);
     return () => window.clearInterval(t);
   }, [auto, shown.length]);
   const s = shown[i] || styles[0];
+  const max = Math.max(...(s.map || [1]));
   return (
     <div className="nx-device">
       <div className="nx-device-top">
@@ -76,8 +79,29 @@ function HeroPreview({ styles }) {
         <span className="nx-device-label">Live preview</span>
         <span className="nx-device-tag">{s.name}</span>
       </div>
-      <div className="nx-device-screen">
-        <SkinPlate key={s.id} style={s} width={420} height={218} className="nx-fade" />
+      <div className={`nx-compare${cut === null ? " is-auto" : ""}`} style={cut === null ? undefined : { "--cut": cut / 100 }}>
+        <SkinPlate style={s} width={440} height={228} bare className="nx-compare-before" />
+        <SkinPlate key={s.id} style={s} width={440} height={228} className="nx-compare-after" />
+        <span className="nx-compare-line" aria-hidden="true">
+          <span className="nx-compare-knob" />
+        </span>
+        <span className="nx-compare-tag is-before" aria-hidden="true">
+          Before
+        </span>
+        <span className="nx-compare-tag is-after" aria-hidden="true">
+          After
+        </span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={cut ?? 50}
+          aria-label="Compare without and with lashes"
+          onChange={(e) => {
+            setAuto(false);
+            setCut(Number(e.target.value));
+          }}
+        />
       </div>
       <div className="nx-device-chips" role="group" aria-label="Preview a style">
         {shown.map((st, n) => (
@@ -97,11 +121,23 @@ function HeroPreview({ styles }) {
       </div>
       <div className="nx-float nx-float-map" aria-hidden="true">
         <span className="nx-float-k">Lash map</span>
-        <span className="nx-float-v">{(s.map || []).join(" · ")} mm</span>
+        <span className="nx-bars">
+          {(s.map || []).map((m, n) => (
+            <span key={n} style={{ "--h": `${Math.round((m / max) * 38)}px` }}>
+              <i />
+              {m}
+            </span>
+          ))}
+        </span>
+        <span className="nx-float-v">mm, inner to outer</span>
       </div>
       <div className="nx-float nx-float-lock" aria-hidden="true">
         <Icon icon={SquareLock02Icon} size={18} />
         <span>Stays on your phone</span>
+      </div>
+      <div className="nx-float nx-float-spec" aria-hidden="true">
+        <span className="nx-float-k">Set</span>
+        <span className="nx-float-v">{specText(s).split(" · ").slice(1, 3).join(" · ")}</span>
       </div>
     </div>
   );
@@ -121,13 +157,20 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
   return (
     <div className="landing nx">
       <section className={`nx-hero${dragOver ? " is-over" : ""}`} {...dropProps}>
+        <div className="nx-hero-bg" aria-hidden="true">
+          <span className="nx-orb nx-orb-1" />
+          <span className="nx-orb nx-orb-2" />
+          <span className="nx-ring" />
+        </div>
         <div className="nx-hero-copy">
           <p className="nx-eyebrow">
             <span className="nx-eyebrow-dot" aria-hidden="true" />
             Free · no sign-up · private
           </p>
           <h1 className="nx-title">
-            Try on lashes <em>before</em> you book.
+            Try on lashes <span className="nx-title-br">
+              <em>before</em> you book.
+            </span>
           </h1>
           <p className="nx-lead">
             A free virtual lash try-on: try {styles.length} lash extension styles on your own selfie, in real
@@ -144,24 +187,29 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
             </button>
           </div>
           {notice}
-          <ul className="nx-stats">
-            <li>
-              <CountUp to={styles.length} className="nx-stat-num" />
-              <span>lash styles</span>
-            </li>
-            <li>
-              <CountUp to={5} className="nx-stat-num" />
-              <span>mapping points</span>
-            </li>
-            <li>
-              <span className="nx-stat-num">0</span>
-              <span>photos uploaded</span>
-            </li>
+          <ul className="nx-checks">
+            <li>No app to install</li>
+            <li>No sign-up</li>
+            <li>Your photo never leaves your phone</li>
           </ul>
         </div>
         <div className="nx-hero-visual">
           <HeroPreview styles={styles} />
         </div>
+        <ul className="nx-stats">
+          <li>
+            <CountUp to={styles.length} className="nx-stat-num" />
+            <span>lash styles to try</span>
+          </li>
+          <li>
+            <CountUp to={5} className="nx-stat-num" />
+            <span>mapping points in mm</span>
+          </li>
+          <li>
+            <span className="nx-stat-num">0</span>
+            <span>photos uploaded</span>
+          </li>
+        </ul>
       </section>
 
       <section className="nx-section" aria-labelledby="how-title">
