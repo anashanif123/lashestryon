@@ -4,7 +4,7 @@ import { syntheticEye } from "../lib/eyeGeometry.js";
 import { drawLashes } from "../lib/lashRenderer.js";
 
 // Small drawn eye showing a style, made with the same code as the try-on.
-export function StyleThumb({ style, adj = DEFAULT_ADJUSTMENTS, width = 120, height = 64 }) {
+export function StyleThumb({ style, adj = DEFAULT_ADJUSTMENTS, width = 120, height = 64, bare = false }) {
   const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -34,8 +34,8 @@ export function StyleThumb({ style, adj = DEFAULT_ADJUSTMENTS, width = 120, heig
     ctx.beginPath();
     ctx.arc(width / 2 + 2, height * 0.64, irisR * 0.45, 0, Math.PI * 2);
     ctx.fill();
-    drawLashes(ctx, [eye], style, { ...adj, lower: false, density: Math.min(adj.density, 1) });
-  }, [style, adj, width, height]);
+    if (!bare) drawLashes(ctx, [eye], style, { ...adj, lower: false, density: Math.min(adj.density, 1) });
+  }, [style, adj, width, height, bare]);
   return <canvas ref={ref} className="thumb-canvas" style={{ width, height }} aria-hidden="true" />;
 }
 

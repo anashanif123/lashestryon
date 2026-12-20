@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Lash Try-On design tokens: soft neumorphism on warm porcelain, berry accent.
+   Shared by the try-on (React), the nail try-on and the static pages
+   (scripts/site-chrome.mjs reads this file), so every page has the same look.
+   Fonts: Instrument Serif for headings, Manrope for text (Google Fonts).
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg: #ece5e1;
+  --bg-deep: #e4dcd7;
+  --panel: #ece5e1;
+  --panel-2: #f3eeeb;
+  --ink: #2a1d24;
+  --ink-soft: #4a3a42;
+  --muted: #76656d;
+  --line: rgba(74, 44, 56, 0.09);
+  --line-strong: rgba(74, 44, 56, 0.17);
+  --accent: #b1386a;
+  --accent-2: #d6779a;
+  --accent-ink: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --gold: #b8876c;
+  --stage: #e2d9d4;
+  --warn: #855300;
+  --warn-bg: rgba(214, 152, 46, 0.16);
+  --error: #9f2430;
+  --error-bg: rgba(206, 72, 84, 0.12);
+  --ok: #1c6e44;
+  --ok-bg: rgba(58, 166, 108, 0.14);
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Light from the top left: a white highlight and a warm shadow. */
+  --hi: rgba(255, 255, 255, 0.92);
+  --lo: rgba(150, 118, 108, 0.40);
+  --neu-1: 4px 4px 10px var(--lo), -4px -4px 10px var(--hi);
+  --neu-2: 9px 9px 22px var(--lo), -9px -9px 22px var(--hi);
+  --neu-3: 20px 20px 48px var(--lo), -18px -18px 44px var(--hi);
+  --neu-in-1: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+  --neu-in-2: inset 6px 6px 14px var(--lo), inset -6px -6px 14px var(--hi);
+  --neu-accent: 7px 9px 20px color-mix(in srgb, var(--accent) 38%, transparent), -6px -6px 16px var(--hi),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.32), inset -2px -3px 8px rgba(0, 0, 0, 0.12);
+  --neu-face: linear-gradient(145deg, #f3edea 0%, #e6ded9 100%);
+  --neu-accent-face: linear-gradient(145deg, color-mix(in srgb, var(--accent-2) 70%, var(--accent)) 0%, var(--accent) 60%);
+
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --shadow-sm: var(--neu-1);
+  --shadow-md: var(--neu-2);
+  --shadow-lg: var(--neu-3);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
