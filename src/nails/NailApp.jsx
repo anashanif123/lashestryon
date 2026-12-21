@@ -1287,7 +1287,8 @@ export default function NailApp() {
               <dt>How are the skin tone picks chosen?</dt>
               <dd>
                 The page reads the colour of the back of your hand and suggests shades that often suit that undertone. Light
-                changes skin colour, so treat it as a starting point.
+                changes skin colour, so treat it as a starting point. More in{" "}
+                <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a>.
               </dd>
               <dt>Is it free?</dt>
               <dd>Yes, with no sign-up.</dd>

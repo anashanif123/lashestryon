@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
+import { NAIL_COLORS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
 import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +26,29 @@ const style = (id) => {
 const spec = (id) => specText(style(id));
 const niceDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
+// Nail colour helpers: shade lists come from src/lib/nailPalette.js, the same picks the nail try-on shows.
+const swatch = (hex) => `<span class="sw" style="background:${hex}" aria-hidden="true"></span>`;
+const picks = (undertone) => {
+  const list = colorsForSkin({ undertone, depth: "medium" }).filter((c) => BY_UNDERTONE[undertone].includes(c.name));
+  if (list.length !== BY_UNDERTONE[undertone].length) throw new Error(`Nail picks for ${undertone} changed`);
+  return list;
+};
+const nailList = (undertone, n) => {
+  const names = picks(undertone).slice(0, n).map((c) => c.name.toLowerCase());
+  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+};
+const nailTable = (undertone) => `<div class="table-scroll"><table>
+<thead><tr><th scope="col">Shade</th><th scope="col">Colour family</th></tr></thead>
+<tbody>
+${picks(undertone).map((c) => `<tr><td>${swatch(c.hex)}<strong>${esc(c.name)}</strong></td><td>${esc(c.group)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>`;
+const NUDES = ["Sand", "Nude", "Latte", "Mocha", "Espresso"].map((n) => {
+  const c = NAIL_COLORS.find((x) => x.name === n);
+  if (!c) throw new Error(`Missing nude ${n}`);
+  return c;
+});
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -32,11 +56,117 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 .check{list-style:none;padding:0}.check li{padding-left:1.6em;position:relative;margin:6px 0}.check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .posts{list-style:none;padding:0;display:grid;gap:16px}.posts li{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .posts li{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}.posts li:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}.posts h2{font-size:1.75rem;margin:0 0 .3em}.posts h2 a{color:var(--ink);text-decoration:none}.posts h2 a:hover{color:var(--accent)}.posts p{margin:.3em 0}
+.sw{display:inline-block;width:1em;height:1em;border-radius:50%;border:1px solid var(--line);vertical-align:-2px;margin-right:8px}
 .related{display:grid;gap:10px;padding:0;list-style:none}@media(min-width:640px){.related{grid-template-columns:1fr 1fr}}.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;font-weight:600}`;
 
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "nail-colors-for-skin-tone",
+    published: "2026-12-21",
+    updated: "2026-12-21",
+    title: "Nail Colors for Your Skin Tone: Warm, Cool and Neutral Picks",
+    seoTitle: "Nail Polish Colors for Your Skin Tone and Undertone",
+    description:
+      "Nail colors for warm, cool and neutral undertones, how to tell your undertone from your hand, and how to try each shade on your own nails for free.",
+    ogTitle: "Nail colors for your skin tone: warm, cool and neutral picks",
+    lead:
+      "The same polish can look quite different from one hand to the next. Part of the reason is your skin's depth (how light or deep it is) and part is its undertone (warm, cool or neutral). Here's how to work out your undertone from your hand, which shades usually suit each one, and how to see them on a photo of your own nails before you paint or book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> warm undertones (golden or peachy skin) usually suit shades with yellow or orange in them, like ${nailList("warm", 4)}. Cool undertones (pink or rosy skin) usually suit shades with blue in them, like ${nailList("cool", 4)}. Neutral undertones sit in between and can wear most of both, and ${nailList("neutral", 4)} are easy places to start. These are rules of thumb, not rules. The free <a href="/nails/">nail try-on</a> reads your undertone from a photo of your hand and shows its picks on your own nails.</p>`,
+    toc: [
+      ["tone", "Skin tone and undertone are different things"],
+      ["find", "How to find your undertone from your hand"],
+      ["warm", "Nail colors for warm undertones"],
+      ["cool", "Nail colors for cool undertones"],
+      ["neutral", "Nail colors for neutral undertones"],
+      ["nudes", "Finding a nude for your skin tone"],
+      ["try", "See the shades on your own nails"],
+      ["rules", "When to ignore the rules"],
+    ],
+    body: () => `
+<h2 id="tone">Skin tone and undertone are different things</h2>
+<p>Skin tone, or depth, is how light or deep your skin is: fair, medium or deep. Undertone is the colour under the surface: warm (golden, peachy or yellow), cool (pink, red or bluish) or neutral (a mix of both). Two people with the same depth can have different undertones.</p>
+<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin.</p>
+
+<h2 id="find">How to find your undertone from your hand</h2>
+<p>Three quick checks, all in daylight:</p>
+<ul>
+<li><strong>Veins on your inner wrist:</strong> blue or purple veins point to a cool undertone, greenish veins to warm, and a mix of both to neutral.</li>
+<li><strong>Gold or silver:</strong> if silver jewellery looks better against your skin, you're probably cool. If gold does, you're probably warm. If both look fine, you're likely neutral.</li>
+<li><strong>Sun:</strong> skin that burns easily is often cool, and skin that tans easily is often warm.</li>
+</ul>
+<p>These are clues, not answers. If they disagree with each other, you may be neutral, or the light may be throwing you off.</p>
+<p>The <a href="/nails/">nail try-on</a> does a version of this from a photo. It samples the skin on the back of your hand, between the knuckles and the wrist and on the lower part of each finger, leaves out the darkest and brightest spots (shadows and shine), and sorts the colour into a warm, cool or neutral undertone and a fair, medium or deep tone. It shows what it found above its colour picks, for example "warm undertone, medium". Light and cameras change how skin looks, so treat its reading as a starting point too.</p>
+
+<h2 id="warm">Nail colors for warm undertones</h2>
+<p>Warm skin usually looks best next to shades with yellow, orange or gold in them: corals, orange-reds, peach, warm browns and gold. These are the shades the try-on suggests for a warm undertone:</p>
+${nailTable("warm")}
+<p>For a metallic, try gold before silver. If you love red, a brick or orange-based red is the warm version.</p>
+
+<h2 id="cool">Nail colors for cool undertones</h2>
+<p>Cool skin usually suits shades with blue or purple in them: blue-based reds and pinks, purples, and blues. These are the try-on's picks for a cool undertone:</p>
+${nailTable("cool")}
+<p>For a metallic, try silver before gold. For red, a cherry or berry shade is the cool version.</p>
+
+<h2 id="neutral">Nail colors for neutral undertones</h2>
+<p>A neutral undertone has a bit of warm and a bit of cool, so most shades on both lists work. The try-on's picks for neutral sit in the middle:</p>
+${nailTable("neutral")}
+<p>If the checks above gave you mixed answers, start with these.</p>
+
+<h2 id="nudes">Finding a nude for your skin tone</h2>
+<p>Nudes are where depth matters most, because a nude is meant to sit close to your own skin. The try-on has five, from lightest to deepest: ${NUDES.map((n) => `${swatch(n.hex)}${esc(n.name)}`).join(", ")}.</p>
+<p>Try the one closest to your skin, then one lighter and one deeper, and save all three to compare them side by side. Warm skin often prefers a peachier or more golden nude, and cool skin a pinker one. If none is quite right, the try-on also takes any custom colour.</p>
+
+<h2 id="try">See the shades on your own nails</h2>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand, fingers a little apart, in good, even light. You can also use the live camera and take a photo.</li>
+<li>Open the <strong>Colour</strong> tab. Your picks sit at the top, under "Picks for your skin", with the undertone it read.</li>
+<li>Tap a shade to put it on your nails. Change the finish (gloss, matte, jelly, pearl, shimmer or metallic) and the shape if you like.</li>
+<li>Save the looks you like and see up to four side by side on your hand.</li>
+<li>Save the picture, or send it to your nail tech.</li>
+</ol>
+<p>It all runs in your browser, so your photo isn't uploaded anywhere.</p>
+
+<h2 id="rules">When to ignore the rules</h2>
+<p>Undertone advice tells you which shades are easiest to wear, not which ones you're allowed to wear. If the shade you love is on the other list, try it anyway: see it in another finish, on a different shape, or only as an accent. In the try-on you can tap a single nail to give it its own colour, or use <strong>Accent ring fingers</strong> for a glitter accent, and keep a shade from your own list on the rest.</p>
+<p>Trends often ignore undertone too. The try-on's trending looks, such as glazed donut, milky French and cherry mocha, are one tap each, so you can see how they sit on your hand before you commit.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> the shade lists here come from the same colour settings the nail try-on uses for its "Picks for your skin", so what you read matches what you see. Undertone picks are a common salon rule of thumb, not a rule, and light can change how any colour looks on your hand.</p>`,
+    cta: {
+      h: "Try these shades on your own nails",
+      p: "Upload a photo of your hand or use the live camera. Free, no sign-up, and your photo never leaves your phone.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What nail colors suit warm undertones?",
+        a: "Shades with yellow, orange or gold in them usually suit warm undertones: coral, tangerine, brick, peach, mocha, butter yellow and gold.",
+      },
+      {
+        q: "What nail colors suit cool undertones?",
+        a: "Shades with blue or purple in them usually suit cool undertones: cherry and berry reds and pinks, lilac, plum, cobalt, navy and silver.",
+      },
+      {
+        q: "How do I know my undertone?",
+        a: "Look at the veins on your inner wrist in daylight: blue or purple suggests cool, greenish suggests warm, and a mix suggests neutral. Whether gold or silver jewellery looks better on you is another clue. The free nail try-on on lashtryon.com also reads your undertone from a photo of the back of your hand.",
+      },
+      {
+        q: "Is there an app that picks nail colors for my skin tone?",
+        a: "Yes. The nail try-on on lashtryon.com is free and runs in your browser. It reads your skin from a photo of your hand, suggests eight shades for your undertone, and shows them on your own nails.",
+      },
+      {
+        q: "Can I wear a color that isn't for my undertone?",
+        a: "Yes. Undertone advice only tells you which shades are easiest to wear. Trying a shade in another finish, or as an accent nail, is an easy way to see whether it works for you.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try colors and designs on your hand"],
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/about/", "About Lash Try-On"],
+    ],
+  },
   {
     slug: "hybrid-lash-map",
     published: "2026-12-19",
@@ -786,7 +916,7 @@ ${p.body()}
 <section class="cta" aria-labelledby="cta-h">
 <h2 id="cta-h">${esc(p.cta.h)}</h2>
 <p>${esc(p.cta.p)}</p>
-<a class="btn" href="${p.cta.style ? `/?style=${p.cta.style}` : "/"}">${esc(p.cta.btn)}</a>
+<a class="btn" href="${p.cta.href || (p.cta.style ? `/?style=${p.cta.style}` : "/")}">${esc(p.cta.btn)}</a>
 </section>
 
 <section class="faq" aria-labelledby="faq-h">
@@ -796,7 +926,7 @@ ${p.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </dl>
 </section>
 
-${howMade()}
+${p.howMade || howMade()}
 
 <section aria-labelledby="related-h">
 <h2 id="related-h">Keep reading</h2>

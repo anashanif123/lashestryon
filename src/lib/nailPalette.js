@@ -91,12 +91,12 @@ export const NAIL_LOOKS = [
 ];
 
 // Colours that tend to suit each undertone, as a starting point (a common salon rule of thumb, not a rule).
-const BY_UNDERTONE = {
+export const BY_UNDERTONE = {
   warm: ["Coral", "Tangerine", "Brick", "Gold", "Mocha", "Peach", "Emerald", "Butter yellow"],
   cool: ["Berry", "Cherry", "Lilac", "Cobalt", "Navy", "Silver", "Plum", "Ballet pink"],
   neutral: ["Classic red", "Nude", "Rose", "Sage", "Burgundy", "Latte", "Milky white", "Cherry mocha"],
 };
-const BY_DEPTH = {
+export const BY_DEPTH = {
   fair: ["Ballet pink", "Strawberry milk", "Lilac"],
   medium: ["Classic red", "Latte", "Coral"],
   deep: ["Hot pink", "Gold", "Milky white", "Cobalt"],
