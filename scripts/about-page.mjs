@@ -175,6 +175,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 ## Pages
 
 - [Virtual lash try-on](${SITE}/): try lash extension styles on your own selfie, free
+- [Virtual nail try-on](${SITE}/nails/): try nail colours, nail art, finishes and shapes on your own hand with the live camera or a photo, free
 - [About Lash Try-On](${SITE}/about/): what it is, how it works and who makes it
 - [Lash maps by eye shape](${SITE}/lash-map-guide/): lash maps in mm for almond, round, hooded, monolid, downturned and upturned eyes
 - [Classic vs hybrid vs volume lashes](${SITE}/classic-vs-hybrid-vs-volume-lashes/): the lash extension types compared, with 2D to 8D fans explained
@@ -184,6 +185,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 - [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 - [Hybrid lash map](${SITE}/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
+- [Nail colors for your skin tone](${SITE}/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
 
 ## Contact
 

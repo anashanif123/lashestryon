@@ -6,7 +6,7 @@
     <title>Nail Try-On: try nail colours and designs on your own hand, free</title>
     <meta
       name="description"
-      content="Virtual nail try-on: upload a photo of your hand and try 17 polish colours, French tips, ombré, glitter and chrome on your own nails. Free, and your photo stays on your device."
+      content="Virtual nail try-on: use the live camera or a photo of your hand to try 32 polish colours, 15 nail art designs and 7 shapes on your own nails. Free, and your photo stays on your device."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://lashtryon.com/nails/" />
@@ -34,7 +34,8 @@
             "@id": "https://lashtryon.com/nails/#app",
             "name": "Virtual Nail Try-On",
             "url": "https://lashtryon.com/nails/",
-            "description": "Try nail polish colours and designs on a photo of your own hand: solid colours, French tips, ombré, glitter and chrome, in round, square, almond or coffin shapes.",
+            "description": "Try nail polish colours and designs on your own hand, with the live camera or a photo: 32 colours, 15 nail art designs, 6 finishes and 7 shapes, plus accent nails and colour picks for your skin tone.",
+            "featureList": ["Live camera try-on", "Photo try-on", "32 polish colours and any custom colour", "15 nail art designs", "6 finishes", "7 nail shapes and 4 lengths", "Accent nails", "Colour picks for your skin tone", "Save and compare looks"],
             "applicationCategory": "LifestyleApplication",
             "operatingSystem": "Any (web browser)",
             "isAccessibleForFree": true,
@@ -54,7 +55,12 @@
               {
                 "@type": "Question",
                 "name": "Why are some nails missing or a little off?",
-                "acceptedAnswer": { "@type": "Answer", "text": "It works best on the back of the hand with fingers spread. Curled fingers, palms and very close-up photos are harder to read. Use Fine-tune to move or resize the nails." }
+                "acceptedAnswer": { "@type": "Answer", "text": "It works best on the back of the hand with fingers spread. Curled fingers, palms and very close-up photos are harder to read. Tap a nail to move or resize it, or use Adjust for all nails." }
+              },
+              {
+                "@type": "Question",
+                "name": "How are the skin tone picks chosen?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The page reads the colour of the back of your hand and suggests shades that often suit that undertone. Light changes skin colour, so treat it as a starting point." }
               },
               {
                 "@type": "Question",
@@ -71,7 +77,26 @@
     <div id="root">
       <div style="max-width: 720px; margin: 0 auto; padding: 48px 20px; font-family: Manrope, system-ui, sans-serif; color: #2a1d24">
         <h1>Try nail colours and designs on your own hand</h1>
-        <p>Upload a photo of your hand and try polish colours, French tips, ombré, glitter and chrome on your own nails. Free, and your photo stays on your device.</p>
+        <p>Live camera or photo. 32 polish colours, 15 nail art designs, 6 finishes and 7 shapes, plus accent nails, picks for your skin tone and trending looks. Free, and your photo stays on your device.</p>
+        <h2>What you can try</h2>
+        <ul>
+          <li><strong>Live camera:</strong> see the polish on your nails as you move your hand, then take a photo to keep editing.</li>
+          <li><strong>Nail art:</strong> French tip, ombré, chrome, cat eye, aura, marble, half moon, dots, hearts, stars, leopard, swirl and gems.</li>
+          <li><strong>Finishes and shapes:</strong> gloss, matte, jelly, pearl, shimmer and metallic, on round, oval, squoval, square, almond, coffin or stiletto nails.</li>
+          <li><strong>Accent nails:</strong> tap any nail on your photo to give it its own colour or design, or to move and resize it.</li>
+          <li><strong>Picks for your skin:</strong> the page reads the skin tone in your photo and suggests shades that tend to suit it. See <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a>.</li>
+          <li><strong>Colours from a photo:</strong> upload a picture with a colour you love and try its colours on your nails.</li>
+          <li><strong>Trending looks:</strong> glazed donut, milky French, cherry mocha, aura nails and more in one tap.</li>
+          <li><strong>Save and compare:</strong> save looks, see four side by side on your hand, and send the picture to your nail tech.</li>
+        </ul>
+        <h2>How the nail try-on works</h2>
+        <ol>
+          <li>Hold the back of your hand to the live camera, or upload a photo of it in good light.</li>
+          <li>The page finds your fingers and places a nail on each one, right in your browser.</li>
+          <li>Pick a trending look or build your own: colour, nail art, finish, shape and length.</li>
+          <li>Tap single nails for accents, save your favourites, compare them, and send the picture to your nail tech.</li>
+        </ol>
+        <p>Also on Lash Try-On: <a href="/">try lash extensions on your selfie</a> · <a href="/lash-try-on-for-salons/">for salons</a> · <a href="/blog/">blog</a></p>
       </div>
     </div>
     <script type="module" src="/src/nails/main.jsx"></script>
