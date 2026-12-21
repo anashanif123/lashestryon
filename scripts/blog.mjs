@@ -38,7 +38,7 @@ const nailList = (undertone, n) => {
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 };
 const nailTable = (undertone) => `<div class="table-scroll"><table>
-<thead><tr><th scope="col">Shade</th><th scope="col">Colour family</th></tr></thead>
+<thead><tr><th scope="col">Shade</th><th scope="col">Group in the try-on</th></tr></thead>
 <tbody>
 ${picks(undertone).map((c) => `<tr><td>${swatch(c.hex)}<strong>${esc(c.name)}</strong></td><td>${esc(c.group)}</td></tr>`).join("\n")}
 </tbody>
