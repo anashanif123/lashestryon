@@ -279,7 +279,7 @@ ${p.extra()}
 ${faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("\n")}
 </dl>
 </section>
-<p class="related">More maps: <a href="/lash-map-guide/">Lash maps for every eye shape</a> · ${others.join(" · ")} · <a href="/blog/cat-eye-lash-map/">Cat eye lash map</a> · <a href="/blog/wispy-lash-map/">Wispy lash map</a> · <a href="/blog/hybrid-lash-map/">Hybrid lash map</a></p>
+<p class="related">More maps: <a href="/lash-map-guide/">Lash maps for every eye shape</a> · ${others.join(" · ")} · <a href="/lash-extension-styles/">All lash extension styles</a> · <a href="/blog/cat-eye-lash-map/">Cat eye lash map</a> · <a href="/blog/wispy-lash-map/">Wispy lash map</a> · <a href="/blog/hybrid-lash-map/">Hybrid lash map</a></p>
 ${howMade()}
 </article>
 </main>
