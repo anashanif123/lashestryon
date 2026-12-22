@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
+import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -115,6 +115,7 @@ const html = `<!doctype html>
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -124,6 +125,7 @@ const html = `<!doctype html>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
 <style>${css}</style>
 <style>${SITE_CSS}${extraCss}</style>
+${RAMPIFY_TAG}
 </head>
 <body>
 ${siteHeader("about")}

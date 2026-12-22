@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
 import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
 import { NAIL_SHAPES, NAIL_LENGTHS } from "../src/lib/nailRenderer.js";
-import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
+import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -1012,6 +1012,7 @@ function head({ title, description, url, ogType, ogTitle, jsonLd }) {
 <meta name="twitter:image" content="${SITE}/og-image.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1021,6 +1022,7 @@ function head({ title, description, url, ogType, ogTitle, jsonLd }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
 <style>${css}</style>
 <style>${SITE_CSS}${extraCss}</style>
+${RAMPIFY_TAG}
 </head>`;
 }
 
