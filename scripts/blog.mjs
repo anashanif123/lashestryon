@@ -93,6 +93,96 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 
 const POSTS = [
   {
+    slug: "best-virtual-lash-try-on",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    title: "Best Virtual Lash Try-On Apps and Websites, Compared",
+    seoTitle: "Best Virtual Lash Try-On: 5 Apps and Websites Compared",
+    description:
+      "Five virtual lash try-on tools compared: free or paid, app or browser, whether your photo is uploaded and whether you get lash lengths in mm to book with.",
+    ogTitle: "Best virtual lash try-on apps and websites, compared",
+    lead:
+      "Virtual lash try-ons range from quick AI filters to tools that build a lash map you can book. We make Lash Try-On, so it's in this list, but every row below comes from each tool's own page, and we've said where another tool is the better pick.",
+    answer: `<p class="answer"><strong>The short answer:</strong> for a free try-on in your browser with no app and lash lengths in millimetres you can take to your lash artist, use <a href="/">Lash Try-On</a>. For a free iPhone app with a live camera, LashMuse. For lash artists who want booking and a client list in the same app, Lash Create. For lash brands that want try-on in their own shop, Perfect Corp's business try-on.</p>`,
+    toc: [
+      ["table", "The five tools at a glance"],
+      ["each", "What each one is best for"],
+      ["choose", "How to choose"],
+      ["checked", "How we checked"],
+    ],
+    body: () => `
+<h2 id="table">The five tools at a glance</h2>
+<p>Checked on each tool's own page in November and December 2026. Prices and features change, so check before you pay.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">Where</th><th scope="col">Lash map in mm</th><th scope="col">Photo</th></tr></thead>
+<tbody>
+<tr><td><strong>Lash Try-On</strong></td><td>Free, no sign-up</td><td>Browser, no app</td><td>Yes, 5 points, adjustable</td><td>Stays on your device</td></tr>
+<tr><td><strong>LightX AI Eyelash Filter</strong></td><td>Listed as free</td><td>Browser, plus a separate app</td><td>Not mentioned</td><td>Uploaded to the service</td></tr>
+<tr><td><strong>LashMuse</strong></td><td>Free, optional ad for some exports</td><td>iPhone and iPad app</td><td>Not mentioned</td><td>Processed on the device</td></tr>
+<tr><td><strong>Lash Create</strong></td><td>Free download, subscriptions from $9.99 a month</td><td>iPhone and iPad app</td><td>Not mentioned in mm</td><td>Not stated</td></tr>
+<tr><td><strong>Perfect Corp eyelash try-on</strong></td><td>Business pricing, free trial and demo</td><td>Built into a brand's site or app</td><td>Not mentioned</td><td>Live camera or upload</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="each">What each one is best for</h2>
+<h3>Lash Try-On: choosing a set you'll book</h3>
+<p>Free in the browser, with ${LASH_STYLES.length} styles from natural to mega volume. It sizes the lashes from your iris, so 10 mm looks like 10 mm on your eye, and maps them at the inner corner, iris start, pupil, iris end and outer corner. You can change each length, the curl and the fullness, then send the look to your lash artist. Salons can have their own version with their name, lash menu and booking button. It doesn't record video or offer AI makeovers.</p>
+<h3>LightX AI Eyelash Filter: a quick AI look</h3>
+<p>A web tool where you upload a photo, pick a preset such as natural, wispy, cat eye or doll eye, and generate an image. Good for a fast idea of a look. Its page doesn't mention lash lengths, and the photo is uploaded to the service.</p>
+<h3>LashMuse: a free iPhone app with live camera</h3>
+<p>Six lash designs on a photo or the live camera, with adjustable intensity and colour-lens looks, made for sharing. Its listing says face analysis runs on your device. It's iPhone and iPad only, and doesn't give lash maps.</p>
+<h3>Lash Create: an app for lash artists</h3>
+<p>Built for artists rather than clients: 8 styles, 6 curls and over 250 variations for planning sets, plus a booking system, client list, payments and a salon website. Free to download, with Premium, Individual and Salon subscriptions; its listing shows plans from $9.99 a month.</p>
+<h3>Perfect Corp: try-on for lash brands</h3>
+<p>A business tool for lash brands and studios to add try-on to their own website or app, with live camera, photo upload and eye shape recommendations. Pricing is through sales, with a free trial and demo. Not something a client downloads.</p>
+
+<h2 id="choose">How to choose</h2>
+<ul class="check">
+<li><strong>Choosing extensions to book:</strong> pick a tool that shows lengths in mm, so your lash artist can follow the look. Lash Try-On does this for free.</li>
+<li><strong>Just playing with looks:</strong> LightX or LashMuse are quick and free.</li>
+<li><strong>Running a lash business:</strong> Lash Create if you want booking and a client list in one app; <a href="/lash-try-on-for-salons/">Lash Try-On for salons</a> if you want a try-on with your own menu and booking link that clients open from your bio.</li>
+<li><strong>Selling lashes online:</strong> Perfect Corp's business try-on.</li>
+</ul>
+<p>Whatever you use, check the photo privacy. A try-on that runs on your device never needs to send your face anywhere.</p>
+
+<h2 id="checked">How we checked</h2>
+<p>We read each tool's own website or App Store listing and only included what it states. Where a page doesn't say something, the table says "not mentioned" or "not stated" rather than guessing. If you make one of these tools and something here is out of date, <a href="/about/">tell us</a> and we'll fix it.</p>`,
+    cta: {
+      h: "Try lashes on your selfie, free",
+      p: `See ${LASH_STYLES.length} lash styles on your own eyes in real millimetres. No app, no sign-up, and your photo never leaves your phone.`,
+      btn: "Open the free lash try-on",
+    },
+    howMade: `<p class="how-made"><strong>How this comparison was made:</strong> every fact about another tool comes from that tool's own website or App Store listing, read in November and December 2026, and nothing is guessed where a page is silent. We make Lash Try-On, and its facts come from the try-on itself.</p>`,
+    faqs: [
+      {
+        q: "What is the best free virtual lash try-on?",
+        a: "For a free try-on in the browser with lash lengths in mm you can book with, Lash Try-On. For a free iPhone app with a live camera, LashMuse. For a quick AI image, LightX's eyelash filter.",
+      },
+      {
+        q: "Can I try on lash extensions online without an app?",
+        a: "Yes. Lash Try-On and LightX's eyelash filter both run in the browser. Lash Try-On processes your photo on your device and lets you adjust each length in millimetres.",
+      },
+      {
+        q: "Is there a virtual lash try-on for lash artists?",
+        a: "Yes. Lash Create is an iPhone and iPad app for artists with booking built in. Lash Try-On offers salons their own branded try-on with their lash menu and a booking button, which clients open from a link.",
+      },
+      {
+        q: "Do virtual lash try-ons upload my photo?",
+        a: "Some do. LightX's filter works by uploading your photo. LashMuse's listing says face analysis runs on your device, and Lash Try-On never sends your photo to a server.",
+      },
+      {
+        q: "Are virtual lash try-ons accurate?",
+        a: "AI filters give a rough idea of a look. A try-on that sizes lashes in mm from your iris and maps them at the points lash artists use is much closer to what you'll get, though your artist will still fit the set to your natural lashes.",
+      },
+    ],
+    related: [
+      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to preview lash extensions realistically"],
+      ["/lash-extension-styles/", "All 13 lash extension styles, with maps in mm"],
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
+    ],
+  },
+  {
     slug: "nail-shapes-for-your-hands",
     published: "2026-12-22",
     updated: "2026-12-22",
@@ -977,6 +1067,7 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       },
     ],
     related: [
+      ["/blog/best-virtual-lash-try-on/", "Best virtual lash try-on apps and websites, compared"],
       ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
       ["/blog/wispy-lash-map/", "Wispy lash map: lengths and spikes in mm"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
