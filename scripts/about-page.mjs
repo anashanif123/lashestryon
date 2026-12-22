@@ -186,6 +186,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 - [Hybrid lash map](${SITE}/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 - [Nail colors for your skin tone](${SITE}/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
+- [Nail shapes for your hands](${SITE}/blog/nail-shapes-for-your-hands/): which nail shape suits short or long fingers, wide or narrow nail beds and busy hands, almond vs coffin, oval vs squoval
 
 ## Contact
 

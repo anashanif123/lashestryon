@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { NAIL_COLORS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
+import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
+import { NAIL_SHAPES, NAIL_LENGTHS } from "../src/lib/nailRenderer.js";
 import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -49,6 +50,35 @@ const NUDES = ["Sand", "Nude", "Latte", "Mocha", "Espresso"].map((n) => {
   return c;
 });
 
+// Nail shape helpers: shape and length names come from src/lib/nailRenderer.js, the same ones the nail try-on shows.
+const shapeName = (id) => {
+  const s = NAIL_SHAPES.find((x) => x.id === id);
+  if (!s) throw new Error(`Unknown nail shape ${id}`);
+  return s.name;
+};
+const joinAnd = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+const shapeNames = (ids) => joinAnd(ids.map((id) => shapeName(id).toLowerCase()));
+const lengthNames = () => joinAnd(NAIL_LENGTHS.map((l) => l.name.toLowerCase()));
+const SHAPE_GUIDE = [
+  { id: "round", look: "Follows the curve of your fingertip", length: "Any, best on short nails" },
+  { id: "oval", look: "A soft egg shape, rounded all across the tip", length: "Short to medium" },
+  { id: "squoval", look: "A straight edge with rounded corners", length: "Any" },
+  { id: "square", look: "Straight sides and a flat edge with sharp corners", length: "Any" },
+  { id: "almond", look: "Slim sides that taper to a soft, rounded point", length: "Medium or longer" },
+  { id: "coffin", look: "Tapered sides with a flat tip, also called ballerina", length: "Long, usually extensions" },
+  { id: "stiletto", look: "Tapers to a sharp point", length: "Long, usually extensions" },
+];
+if (SHAPE_GUIDE.length !== NAIL_SHAPES.length || NAIL_SHAPES.some((s) => !SHAPE_GUIDE.find((g) => g.id === s.id))) {
+  throw new Error("Nail shapes in the try-on changed: update SHAPE_GUIDE");
+}
+const TREND_SHAPES = joinAnd(
+  ["milky-french", "classic-red", "marble", "matte-black"].map((id) => {
+    const l = NAIL_LOOKS.find((x) => x.id === id);
+    if (!l) throw new Error(`Missing nail look ${id}`);
+    return `${l.name} on ${shapeName(l.look.shape).toLowerCase()} nails`;
+  }),
+);
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -62,6 +92,143 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "nail-shapes-for-your-hands",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    title: "Nail Shapes for Your Hands: Which Shape Suits You, and How to Try It",
+    seoTitle: "Best Nail Shape for Your Hands: Short Fingers, Wide Nail Beds",
+    description:
+      "Which nail shape suits short fingers, long fingers, wide or narrow nail beds and busy hands, almond vs coffin and oval vs squoval, and how to try all seven shapes on your own hand.",
+    ogTitle: "Nail shapes for your hands: which shape suits you",
+    lead:
+      "The shape you file your nails into changes how long your fingers look, how wide your nails look and how easily they chip. Here's what each of the seven common shapes does, which ones nail techs usually suggest for short fingers, long fingers, wide or narrow nail beds and busy hands, and how to see every shape on a photo of your own hand before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> curved shapes, like ${shapeNames(["oval", "almond", "round"])}, make short fingers look longer and wide nail beds look slimmer. Straight-edged shapes, like ${shapeNames(["square", "coffin"])}, suit long, slim fingers and narrow nail beds. ${shapeName("squoval")} is the safe middle that works on most hands and lengths, and ${shapeNames(["round", "squoval"])} are the most practical for short nails and busy hands. ${shapeName("coffin")} and ${shapeName("stiletto").toLowerCase()} need real length, which usually means extensions. The free <a href="/nails/">nail try-on</a> puts all seven shapes on a photo of your own hand, so you can check before you file.</p>`,
+    toc: [
+      ["shapes", "The seven nail shapes at a glance"],
+      ["short", "Best nail shapes for short fingers"],
+      ["long", "Nail shapes for long, slim fingers"],
+      ["wide", "Nail shapes for wide nail beds"],
+      ["narrow", "Nail shapes for narrow nail beds"],
+      ["busy", "Short nails, weak nails and busy hands"],
+      ["vs", "Almond vs coffin, oval vs squoval"],
+      ["try", "Try every shape on your own hand"],
+    ],
+    body: () => `
+<h2 id="shapes">The seven nail shapes at a glance</h2>
+<p>These are the seven shapes in the nail try-on, and the ones most salon menus offer. "Length it needs" is the shortest length where the shape reads clearly; you can always go longer.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Shape</th><th scope="col">What it looks like</th><th scope="col">Length it needs</th></tr></thead>
+<tbody>
+${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><td>${esc(s.look)}</td><td>${esc(s.length)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>Shape and length work together. A short almond and a long almond give quite different looks, so it's worth checking both when you try a shape.</p>
+
+<h2 id="short">Best nail shapes for short fingers</h2>
+<p>The aim with short fingers is to draw the eye past the fingertip, so the finger reads longer. Shapes that taper do that best:</p>
+<ul>
+<li><strong>Oval and almond:</strong> the curved, narrowing tip carries the line of the finger on. Even a little length past the fingertip helps.</li>
+<li><strong>Round:</strong> the best pick if you keep your nails short. It follows the fingertip and doesn't make the nail look wider.</li>
+<li><strong>Squoval:</strong> a good middle if you want a straighter edge, as long as the corners are well softened.</li>
+</ul>
+<p>A wide, very square edge on a short nail tends to make short fingers look shorter, because it stops the line at a hard edge. Lighter or nude shades, and a little length, help too.</p>
+
+<h2 id="long">Nail shapes for long, slim fingers</h2>
+<p>Long, slim fingers can wear almost any shape, so the choice is mostly about style. Straight edges look especially good here:</p>
+<ul>
+<li><strong>Square and squoval:</strong> clean and modern, and they balance very long fingers so they don't look spindly.</li>
+<li><strong>Coffin:</strong> the long, tapered sides and flat tip suit long fingers well.</li>
+<li><strong>Stiletto and long almond:</strong> they'll look dramatic on long fingers. Keep in mind how much length they add to an already long hand.</li>
+</ul>
+
+<h2 id="wide">Nail shapes for wide nail beds</h2>
+<p>The nail bed is the pink part of your nail. If yours is wider than it is long, shapes that narrow toward the tip make it look slimmer:</p>
+<ul>
+<li><strong>Oval and almond:</strong> the tapering sides pull the eye inward. They work best with at least a little length.</li>
+<li><strong>Round:</strong> the easiest option on short nails.</li>
+</ul>
+<p>Square nails keep the full width all the way to the tip, so they tend to make wide nail beds look wider. If you love a straight edge, squoval with soft corners is a gentler version.</p>
+
+<h2 id="narrow">Nail shapes for narrow nail beds</h2>
+<p>Long, narrow nail beds can take straight edges, which add a little width:</p>
+<ul>
+<li><strong>Square:</strong> short or long, it widens a narrow nail.</li>
+<li><strong>Squoval:</strong> a softer version that's easier to keep.</li>
+<li><strong>Coffin:</strong> if you want length, it keeps the width of a square tip.</li>
+</ul>
+<p>Very pointed shapes, like stiletto, can make an already narrow nail look thinner still.</p>
+
+<h2 id="busy">Short nails, weak nails and busy hands</h2>
+<p>If you type a lot, work with your hands, or your nails split easily, shapes without sharp corners or thin points last longest:</p>
+<ul>
+<li><strong>Round:</strong> nothing to catch, and the easiest to keep tidy.</li>
+<li><strong>Squoval:</strong> the straight edge is strong, and the softened corners don't snag like a sharp square.</li>
+<li><strong>Short oval:</strong> a little more elegant, still practical.</li>
+</ul>
+<p>Sharp square corners can catch and chip. Almond and stiletto are weakest at their narrow tip, and coffin and stiletto usually need gel or acrylic extensions to hold their shape, plus regular salon fills.</p>
+
+<h2 id="vs">Almond vs coffin, oval vs squoval</h2>
+<h3>Almond vs coffin nails</h3>
+<p>Both taper from the base toward the tip. Almond ends in a soft rounded point, and coffin (also called ballerina) ends in a flat edge.</p>
+<ul>
+<li><strong>Almond:</strong> softer and more classic. It slims the fingers and works from medium length, so it's possible on strong natural nails.</li>
+<li><strong>Coffin:</strong> bolder and more modern. It needs long length to look like a coffin, so it's usually done with extensions, and it suits long fingers best.</li>
+</ul>
+<h3>Oval vs squoval nails</h3>
+<p>Oval is rounded all the way across the tip. Squoval is a square edge with rounded corners.</p>
+<ul>
+<li><strong>Oval:</strong> more elongating, so it's the better pick for short fingers or wide nail beds.</li>
+<li><strong>Squoval:</strong> stronger at the edge and easier to keep, so it's a favourite for short natural nails and busy hands.</li>
+</ul>
+
+<h2 id="try">Try every shape on your own hand</h2>
+<p>Advice like this describes most hands, not yours. The quickest way to know is to see the shapes on your own fingers.</p>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand, fingers a little apart, in good, even light. You can also use the live camera and take a photo.</li>
+<li>Open the <strong>Shape</strong> tab and tap each shape: ${shapeNames(NAIL_SHAPES.map((s) => s.id))}.</li>
+<li>Change the <strong>Length</strong> (${lengthNames()}) to see how much length each shape needs on your hand.</li>
+<li>Tap <strong>Save look</strong> on the shapes you like, then compare up to four side by side on your hand.</li>
+<li>Save the picture, or send it to your nail tech so they know exactly what to file.</li>
+</ol>
+<p>Some of the try-on's trending looks already come with a shape, for example ${TREND_SHAPES}. It all runs in your browser, so your photo isn't uploaded anywhere.</p>
+<p>Once you've picked a shape, our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> helps with the shade.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> the shapes and lengths listed here are the same ones the nail try-on draws, so what you read matches what you see. The advice on which shape suits which hand is common salon guidance, not a rule. Your nail tech can also tell you what your natural nails can hold.</p>`,
+    cta: {
+      h: "See all seven nail shapes on your hand",
+      p: "Upload a photo of your hand or use the live camera. Free, no sign-up, and your photo never leaves your phone.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What nail shape is best for short fingers?",
+        a: "Shapes that taper make short fingers look longer: oval and almond, or round if you keep your nails short. A little length past the fingertip helps. Wide, very square edges tend to make short fingers look shorter.",
+      },
+      {
+        q: "What nail shape is best for wide nail beds?",
+        a: "Oval and almond make wide nail beds look slimmer, because the sides narrow toward the tip. On short nails, round is the easiest option. Square nails tend to make wide nail beds look wider.",
+      },
+      {
+        q: "What is the most practical nail shape?",
+        a: "Round and squoval. They have no sharp corners or thin points, so they chip and snag less, and they work on short natural nails.",
+      },
+      {
+        q: "Is almond or coffin better?",
+        a: "Almond is softer, slims the fingers and works from medium length, so it's possible on strong natural nails. Coffin is bolder, needs long length and is usually done with extensions. Coffin suits long fingers best.",
+      },
+      {
+        q: "How can I see which nail shape suits me?",
+        a: "Try them on a photo of your hand. The free nail try-on on lashtryon.com shows round, oval, squoval, square, almond, coffin and stiletto nails in four lengths on your own fingers, and lets you compare saved looks side by side.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try shapes, colors and designs on your hand"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/about/", "About Lash Try-On"],
+    ],
+  },
   {
     slug: "nail-colors-for-skin-tone",
     published: "2026-12-21",
@@ -162,7 +329,7 @@ ${nailTable("neutral")}
     ],
     related: [
       ["/nails/", "Virtual nail try-on: try colors and designs on your hand"],
-      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
       ["/about/", "About Lash Try-On"],
     ],
