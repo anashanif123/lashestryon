@@ -13,7 +13,8 @@
     "guide:about": "node scripts/about-page.mjs",
     "guide:salons": "node scripts/salons-page.mjs",
     "guide:blog": "node scripts/blog.mjs",
-    "guide:all": "npm run guide && npm run guide:types && npm run guide:about && npm run guide:salons && npm run guide:blog"
+    "guide:all": "npm run guide && npm run guide:eyes && npm run guide:types && npm run guide:about && npm run guide:salons && npm run guide:blog",
+    "guide:eyes": "node scripts/eye-shape-pages.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

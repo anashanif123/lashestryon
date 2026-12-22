@@ -180,6 +180,8 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Virtual nail try-on](${SITE}/nails/): try nail colours, nail art, finishes and shapes on your own hand with the live camera or a photo, free
 - [About Lash Try-On](${SITE}/about/): what it is, how it works and who makes it
 - [Lash maps by eye shape](${SITE}/lash-map-guide/): lash maps in mm for almond, round, hooded, monolid, downturned and upturned eyes
+- [Lash map for hooded eyes](${SITE}/lash-map-for-hooded-eyes/): open eye, doll eye and softer cat eye maps in mm for hooded eyes, which curl to ask for, and what all 13 styles do on hooded lids
+- [Lash map for almond eyes](${SITE}/lash-map-for-almond-eyes/): cat eye, natural, squirrel and wispy maps in mm for almond eyes, hooded and downturned almond eyes, and what all 13 styles do on almond eyes
 - [Classic vs hybrid vs volume lashes](${SITE}/classic-vs-hybrid-vs-volume-lashes/): the lash extension types compared, with 2D to 8D fans explained
 - [Lash try-on for salons](${SITE}/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
 - [How to try on lash extensions online](${SITE}/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
