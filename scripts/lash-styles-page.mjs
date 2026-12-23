@@ -24,7 +24,7 @@ const DEEPER = {
   volume: ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume"],
   "mega-volume": ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume"],
 };
-const EYE_PAGE = { hooded: "/lash-map-for-hooded-eyes/", almond: "/lash-map-for-almond-eyes/" };
+const EYE_PAGE = { hooded: "/lash-map-for-hooded-eyes/", almond: "/lash-map-for-almond-eyes/", round: "/lash-map-for-round-eyes/", downturned: "/lash-map-for-downturned-eyes/", monolid: "/lash-map-for-monolid-eyes/" };
 
 const GROUPS = [
   {
@@ -179,7 +179,7 @@ ${GROUPS.map((g) => `<section class="group" id="${g.id}" aria-labelledby="${g.id
 
 <section class="panel" aria-labelledby="choose-h">
 <h2 id="choose-h">How to choose a style</h2>
-<p><strong>Start with your eye shape.</strong> Length at the outer corner draws the eye outwards, so it suits round and almond eyes and drags downturned ones. Length at the centre opens the eye, which helps hooded and downturned eyes. The <a href="/lash-map-guide/">lash map guide</a> has starting maps for each shape, and there are full pages for <a href="/lash-map-for-hooded-eyes/">hooded eyes</a> and <a href="/lash-map-for-almond-eyes/">almond eyes</a>.</p>
+<p><strong>Start with your eye shape.</strong> Length at the outer corner draws the eye outwards, so it suits round and almond eyes and drags downturned ones. Length at the centre opens the eye, which helps hooded and downturned eyes. The <a href="/lash-map-guide/">lash map guide</a> has starting maps for each shape, and there are full pages for <a href="/lash-map-for-hooded-eyes/">hooded</a>, <a href="/lash-map-for-almond-eyes/">almond</a>, <a href="/lash-map-for-round-eyes/">round</a>, <a href="/lash-map-for-downturned-eyes/">downturned</a> and <a href="/lash-map-for-monolid-eyes/">monolid</a> eyes.</p>
 <p><strong>Then choose the fullness.</strong> Classic looks like your own lashes, just longer. Hybrid and wispy add texture. Volume and mega volume give a darker, fuller line. <a href="/classic-vs-hybrid-vs-volume-lashes/">Classic vs hybrid vs volume</a> explains the difference.</p>
 <p><strong>Then see it on your own eyes.</strong> A style can look very different on a model than on you.</p>
 </section>
