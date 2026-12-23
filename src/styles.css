@@ -882,6 +882,10 @@ h1 em, h2 em { font-style: italic; color: var(--accent); }
   background: var(--neu-face); box-shadow: var(--neu-1);
 }
 .brand-mark svg { width: 34px; height: 34px; }
+.brand-mark { overflow: hidden; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.brand-wordmark { height: 38px; width: auto; display: block; }
+@media (max-width: 560px) { .brand-wordmark { height: 30px; } }
 .brand-name { font: 400 27px/1 var(--display); letter-spacing: -0.01em; color: var(--ink); }
 .brand-sub { margin-top: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .site-nav { display: flex; gap: 4px; margin-left: auto; padding: 5px; border-radius: 999px; box-shadow: var(--neu-in-1); }
