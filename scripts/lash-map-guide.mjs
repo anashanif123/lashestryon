@@ -15,7 +15,7 @@ const GA_ID = "G-R2H11EXNB8"; // same GA4 stream as the try-on
 const UPDATED = "2026-12-14";
 
 // Eye shapes with a page of their own (scripts/eye-shape-pages.mjs).
-const EYE_PAGE = { hooded: "lash-map-for-hooded-eyes", almond: "lash-map-for-almond-eyes" };
+const EYE_PAGE = { hooded: "lash-map-for-hooded-eyes", almond: "lash-map-for-almond-eyes", round: "lash-map-for-round-eyes", downturned: "lash-map-for-downturned-eyes", monolid: "lash-map-for-monolid-eyes" };
 
 const FAQS = [
   {

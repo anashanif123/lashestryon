@@ -182,6 +182,9 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Lash maps by eye shape](${SITE}/lash-map-guide/): lash maps in mm for almond, round, hooded, monolid, downturned and upturned eyes
 - [Lash map for hooded eyes](${SITE}/lash-map-for-hooded-eyes/): open eye, doll eye and softer cat eye maps in mm for hooded eyes, which curl to ask for, and what all 13 styles do on hooded lids
 - [Lash map for almond eyes](${SITE}/lash-map-for-almond-eyes/): cat eye, natural, squirrel and wispy maps in mm for almond eyes, hooded and downturned almond eyes, and what all 13 styles do on almond eyes
+- [Lash map for round eyes](${SITE}/lash-map-for-round-eyes/): squirrel, cat eye and natural maps in mm for round eyes, why a doll eye makes them rounder, and what all 13 styles do on round eyes
+- [Lash map for downturned eyes](${SITE}/lash-map-for-downturned-eyes/): doll eye, squirrel and lifted cat eye maps in mm for downturned eyes, the CC or D curl, and what all 13 styles do on downturned eyes
+- [Lash map for monolid eyes](${SITE}/lash-map-for-monolid-eyes/): natural, open eye and doll eye maps in mm for monolid eyes, why an L or M curl matters, and what all 13 styles do on monolids
 - [Lash extension styles](${SITE}/lash-extension-styles/): all 13 lash extension styles, from natural and cat eye to wispy and mega volume, each with its lash map in mm, curl and the eye shapes it suits
 - [Classic vs hybrid vs volume lashes](${SITE}/classic-vs-hybrid-vs-volume-lashes/): the lash extension types compared, with 2D to 8D fans explained
 - [Lash try-on for salons](${SITE}/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
