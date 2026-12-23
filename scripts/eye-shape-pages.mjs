@@ -75,7 +75,7 @@ const PAGES = [
         { s: style("open-eye"), note: "The safest start: lift at the pupil, short outer corner." },
         { s: style("doll-eye"), note: "More lift at the centre, for a wide-awake look." },
         {
-          s: { ...cat, name: "Softer cat eye", map: softenOuter(cat.map) },
+          s: { ...cat, name: "Softer cat eye", map: softenOuter(cat.map), curl: "L" },
           spec: `${mmList(softenOuter(cat.map))} mm · L or M curl`,
           note: `A cat eye with the corner brought down from ${cat.map[4]} mm so the fold doesn't drag it. In the try-on, pick Cat Eye and shorten the outer corner.`,
         },
@@ -244,7 +244,7 @@ ${byline(`Updated ${niceDate(p.updated)}`)}
 <p class="answer">${p.answer()}</p>
 
 <section class="panel" aria-labelledby="tell-h">
-<h2 id="tell-h">Are your eyes ${esc(sh.name.toLowerCase())}?</h2>
+<h2 id="tell-h">How to tell if you have ${esc(sh.name.toLowerCase())}</h2>
 <p>${esc(sh.look)}</p>
 <p>${esc(sh.why)}</p>
 </section>

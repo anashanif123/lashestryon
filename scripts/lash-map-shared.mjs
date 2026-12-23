@@ -141,6 +141,7 @@ thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:va
 .map-card figcaption{display:grid;gap:2px;margin-top:6px}
 .spec{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--accent);font-weight:600}
 .blurb{font-size:.9rem;color:var(--muted)}
+svg[role="img"]{overflow:visible}
 svg .lid{fill:none;stroke:var(--ink-soft);stroke-width:2.2;stroke-linecap:round}
 svg .lash{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
 svg .mm{font:700 12px var(--body);fill:var(--accent);text-anchor:middle}
