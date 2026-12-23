@@ -6,8 +6,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { NAIL_COLORS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
-import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
+import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
+import { NAIL_SHAPES, NAIL_LENGTHS } from "../src/lib/nailRenderer.js";
+import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -49,6 +50,35 @@ const NUDES = ["Sand", "Nude", "Latte", "Mocha", "Espresso"].map((n) => {
   return c;
 });
 
+// Nail shape helpers: shape and length names come from src/lib/nailRenderer.js, the same ones the nail try-on shows.
+const shapeName = (id) => {
+  const s = NAIL_SHAPES.find((x) => x.id === id);
+  if (!s) throw new Error(`Unknown nail shape ${id}`);
+  return s.name;
+};
+const joinAnd = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+const shapeNames = (ids) => joinAnd(ids.map((id) => shapeName(id).toLowerCase()));
+const lengthNames = () => joinAnd(NAIL_LENGTHS.map((l) => l.name.toLowerCase()));
+const SHAPE_GUIDE = [
+  { id: "round", look: "Follows the curve of your fingertip", length: "Any, best on short nails" },
+  { id: "oval", look: "A soft egg shape, rounded all across the tip", length: "Short to medium" },
+  { id: "squoval", look: "A straight edge with rounded corners", length: "Any" },
+  { id: "square", look: "Straight sides and a flat edge with sharp corners", length: "Any" },
+  { id: "almond", look: "Slim sides that taper to a soft, rounded point", length: "Medium or longer" },
+  { id: "coffin", look: "Tapered sides with a flat tip, also called ballerina", length: "Long, usually extensions" },
+  { id: "stiletto", look: "Tapers to a sharp point", length: "Long, usually extensions" },
+];
+if (SHAPE_GUIDE.length !== NAIL_SHAPES.length || NAIL_SHAPES.some((s) => !SHAPE_GUIDE.find((g) => g.id === s.id))) {
+  throw new Error("Nail shapes in the try-on changed: update SHAPE_GUIDE");
+}
+const TREND_SHAPES = joinAnd(
+  ["milky-french", "classic-red", "marble", "matte-black"].map((id) => {
+    const l = NAIL_LOOKS.find((x) => x.id === id);
+    if (!l) throw new Error(`Missing nail look ${id}`);
+    return `${l.name} on ${shapeName(l.look.shape).toLowerCase()} nails`;
+  }),
+);
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -62,6 +92,233 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "best-virtual-lash-try-on",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    title: "Best Virtual Lash Try-On Apps and Websites, Compared",
+    seoTitle: "Best Virtual Lash Try-On: 5 Apps and Websites Compared",
+    description:
+      "Five virtual lash try-on tools compared: free or paid, app or browser, whether your photo is uploaded and whether you get lash lengths in mm to book with.",
+    ogTitle: "Best virtual lash try-on apps and websites, compared",
+    lead:
+      "Virtual lash try-ons range from quick AI filters to tools that build a lash map you can book. We make Lash Try-On, so it's in this list, but every row below comes from each tool's own page, and we've said where another tool is the better pick.",
+    answer: `<p class="answer"><strong>The short answer:</strong> for a free try-on in your browser with no app and lash lengths in millimetres you can take to your lash artist, use <a href="/">Lash Try-On</a>. For a free iPhone app with a live camera, LashMuse. For lash artists who want booking and a client list in the same app, Lash Create. For lash brands that want try-on in their own shop, Perfect Corp's business try-on.</p>`,
+    toc: [
+      ["table", "The five tools at a glance"],
+      ["each", "What each one is best for"],
+      ["choose", "How to choose"],
+      ["checked", "How we checked"],
+    ],
+    body: () => `
+<h2 id="table">The five tools at a glance</h2>
+<p>Checked on each tool's own page in November and December 2026. Prices and features change, so check before you pay.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Tool</th><th scope="col">Price</th><th scope="col">Where</th><th scope="col">Lash map in mm</th><th scope="col">Photo</th></tr></thead>
+<tbody>
+<tr><td><strong>Lash Try-On</strong></td><td>Free, no sign-up</td><td>Browser, no app</td><td>Yes, 5 points, adjustable</td><td>Stays on your device</td></tr>
+<tr><td><strong>LightX AI Eyelash Filter</strong></td><td>Listed as free</td><td>Browser, plus a separate app</td><td>Not mentioned</td><td>Uploaded to the service</td></tr>
+<tr><td><strong>LashMuse</strong></td><td>Free, optional ad for some exports</td><td>iPhone and iPad app</td><td>Not mentioned</td><td>Processed on the device</td></tr>
+<tr><td><strong>Lash Create</strong></td><td>Free download, subscriptions from $9.99 a month</td><td>iPhone and iPad app</td><td>Not mentioned in mm</td><td>Not stated</td></tr>
+<tr><td><strong>Perfect Corp eyelash try-on</strong></td><td>Business pricing, free trial and demo</td><td>Built into a brand's site or app</td><td>Not mentioned</td><td>Live camera or upload</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="each">What each one is best for</h2>
+<h3>Lash Try-On: choosing a set you'll book</h3>
+<p>Free in the browser, with ${LASH_STYLES.length} styles from natural to mega volume. It sizes the lashes from your iris, so 10 mm looks like 10 mm on your eye, and maps them at the inner corner, iris start, pupil, iris end and outer corner. You can change each length, the curl and the fullness, then send the look to your lash artist. Salons can have their own version with their name, lash menu and booking button. It doesn't record video or offer AI makeovers.</p>
+<h3>LightX AI Eyelash Filter: a quick AI look</h3>
+<p>A web tool where you upload a photo, pick a preset such as natural, wispy, cat eye or doll eye, and generate an image. Good for a fast idea of a look. Its page doesn't mention lash lengths, and the photo is uploaded to the service.</p>
+<h3>LashMuse: a free iPhone app with live camera</h3>
+<p>Six lash designs on a photo or the live camera, with adjustable intensity and colour-lens looks, made for sharing. Its listing says face analysis runs on your device. It's iPhone and iPad only, and doesn't give lash maps.</p>
+<h3>Lash Create: an app for lash artists</h3>
+<p>Built for artists rather than clients: 8 styles, 6 curls and over 250 variations for planning sets, plus a booking system, client list, payments and a salon website. Free to download, with Premium, Individual and Salon subscriptions; its listing shows plans from $9.99 a month.</p>
+<h3>Perfect Corp: try-on for lash brands</h3>
+<p>A business tool for lash brands and studios to add try-on to their own website or app, with live camera, photo upload and eye shape recommendations. Pricing is through sales, with a free trial and demo. Not something a client downloads.</p>
+
+<h2 id="choose">How to choose</h2>
+<ul class="check">
+<li><strong>Choosing extensions to book:</strong> pick a tool that shows lengths in mm, so your lash artist can follow the look. Lash Try-On does this for free.</li>
+<li><strong>Just playing with looks:</strong> LightX or LashMuse are quick and free.</li>
+<li><strong>Running a lash business:</strong> Lash Create if you want booking and a client list in one app; <a href="/lash-try-on-for-salons/">Lash Try-On for salons</a> if you want a try-on with your own menu and booking link that clients open from your bio.</li>
+<li><strong>Selling lashes online:</strong> Perfect Corp's business try-on.</li>
+</ul>
+<p>Whatever you use, check the photo privacy. A try-on that runs on your device never needs to send your face anywhere.</p>
+
+<h2 id="checked">How we checked</h2>
+<p>We read each tool's own website or App Store listing and only included what it states. Where a page doesn't say something, the table says "not mentioned" or "not stated" rather than guessing. If you make one of these tools and something here is out of date, <a href="/about/">tell us</a> and we'll fix it.</p>`,
+    cta: {
+      h: "Try lashes on your selfie, free",
+      p: `See ${LASH_STYLES.length} lash styles on your own eyes in real millimetres. No app, no sign-up, and your photo never leaves your phone.`,
+      btn: "Open the free lash try-on",
+    },
+    howMade: `<p class="how-made"><strong>How this comparison was made:</strong> every fact about another tool comes from that tool's own website or App Store listing, read in November and December 2026, and nothing is guessed where a page is silent. We make Lash Try-On, and its facts come from the try-on itself.</p>`,
+    faqs: [
+      {
+        q: "What is the best free virtual lash try-on?",
+        a: "For a free try-on in the browser with lash lengths in mm you can book with, Lash Try-On. For a free iPhone app with a live camera, LashMuse. For a quick AI image, LightX's eyelash filter.",
+      },
+      {
+        q: "Can I try on lash extensions online without an app?",
+        a: "Yes. Lash Try-On and LightX's eyelash filter both run in the browser. Lash Try-On processes your photo on your device and lets you adjust each length in millimetres.",
+      },
+      {
+        q: "Is there a virtual lash try-on for lash artists?",
+        a: "Yes. Lash Create is an iPhone and iPad app for artists with booking built in. Lash Try-On offers salons their own branded try-on with their lash menu and a booking button, which clients open from a link.",
+      },
+      {
+        q: "Do virtual lash try-ons upload my photo?",
+        a: "Some do. LightX's filter works by uploading your photo. LashMuse's listing says face analysis runs on your device, and Lash Try-On never sends your photo to a server.",
+      },
+      {
+        q: "Are virtual lash try-ons accurate?",
+        a: "AI filters give a rough idea of a look. A try-on that sizes lashes in mm from your iris and maps them at the points lash artists use is much closer to what you'll get, though your artist will still fit the set to your natural lashes.",
+      },
+    ],
+    related: [
+      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to preview lash extensions realistically"],
+      ["/lash-extension-styles/", "All 13 lash extension styles, with maps in mm"],
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
+    ],
+  },
+  {
+    slug: "nail-shapes-for-your-hands",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    title: "Nail Shapes for Your Hands: Which Shape Suits You, and How to Try It",
+    seoTitle: "Best Nail Shape for Your Hands: Short Fingers, Wide Nail Beds",
+    description:
+      "Which nail shape suits short fingers, long fingers, wide or narrow nail beds and busy hands, almond vs coffin and oval vs squoval, and how to try all seven shapes on your own hand.",
+    ogTitle: "Nail shapes for your hands: which shape suits you",
+    lead:
+      "The shape you file your nails into changes how long your fingers look, how wide your nails look and how easily they chip. Here's what each of the seven common shapes does, which ones nail techs usually suggest for short fingers, long fingers, wide or narrow nail beds and busy hands, and how to see every shape on a photo of your own hand before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> curved shapes, like ${shapeNames(["oval", "almond", "round"])}, make short fingers look longer and wide nail beds look slimmer. Straight-edged shapes, like ${shapeNames(["square", "coffin"])}, suit long, slim fingers and narrow nail beds. ${shapeName("squoval")} is the safe middle that works on most hands and lengths, and ${shapeNames(["round", "squoval"])} are the most practical for short nails and busy hands. ${shapeName("coffin")} and ${shapeName("stiletto").toLowerCase()} need real length, which usually means extensions. The free <a href="/nails/">nail try-on</a> puts all seven shapes on a photo of your own hand, so you can check before you file.</p>`,
+    toc: [
+      ["shapes", "The seven nail shapes at a glance"],
+      ["short", "Best nail shapes for short fingers"],
+      ["long", "Nail shapes for long, slim fingers"],
+      ["wide", "Nail shapes for wide nail beds"],
+      ["narrow", "Nail shapes for narrow nail beds"],
+      ["busy", "Short nails, weak nails and busy hands"],
+      ["vs", "Almond vs coffin, oval vs squoval"],
+      ["try", "Try every shape on your own hand"],
+    ],
+    body: () => `
+<h2 id="shapes">The seven nail shapes at a glance</h2>
+<p>These are the seven shapes in the nail try-on, and the ones most salon menus offer. "Length it needs" is the shortest length where the shape reads clearly; you can always go longer.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Shape</th><th scope="col">What it looks like</th><th scope="col">Length it needs</th></tr></thead>
+<tbody>
+${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><td>${esc(s.look)}</td><td>${esc(s.length)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>Shape and length work together. A short almond and a long almond give quite different looks, so it's worth checking both when you try a shape.</p>
+
+<h2 id="short">Best nail shapes for short fingers</h2>
+<p>The aim with short fingers is to draw the eye past the fingertip, so the finger reads longer. Shapes that taper do that best:</p>
+<ul>
+<li><strong>Oval and almond:</strong> the curved, narrowing tip carries the line of the finger on. Even a little length past the fingertip helps.</li>
+<li><strong>Round:</strong> the best pick if you keep your nails short. It follows the fingertip and doesn't make the nail look wider.</li>
+<li><strong>Squoval:</strong> a good middle if you want a straighter edge, as long as the corners are well softened.</li>
+</ul>
+<p>A wide, very square edge on a short nail tends to make short fingers look shorter, because it stops the line at a hard edge. Lighter or nude shades, and a little length, help too.</p>
+
+<h2 id="long">Nail shapes for long, slim fingers</h2>
+<p>Long, slim fingers can wear almost any shape, so the choice is mostly about style. Straight edges look especially good here:</p>
+<ul>
+<li><strong>Square and squoval:</strong> clean and modern, and they balance very long fingers so they don't look spindly.</li>
+<li><strong>Coffin:</strong> the long, tapered sides and flat tip suit long fingers well.</li>
+<li><strong>Stiletto and long almond:</strong> they'll look dramatic on long fingers. Keep in mind how much length they add to an already long hand.</li>
+</ul>
+
+<h2 id="wide">Nail shapes for wide nail beds</h2>
+<p>The nail bed is the pink part of your nail. If yours is wider than it is long, shapes that narrow toward the tip make it look slimmer:</p>
+<ul>
+<li><strong>Oval and almond:</strong> the tapering sides pull the eye inward. They work best with at least a little length.</li>
+<li><strong>Round:</strong> the easiest option on short nails.</li>
+</ul>
+<p>Square nails keep the full width all the way to the tip, so they tend to make wide nail beds look wider. If you love a straight edge, squoval with soft corners is a gentler version.</p>
+
+<h2 id="narrow">Nail shapes for narrow nail beds</h2>
+<p>Long, narrow nail beds can take straight edges, which add a little width:</p>
+<ul>
+<li><strong>Square:</strong> short or long, it widens a narrow nail.</li>
+<li><strong>Squoval:</strong> a softer version that's easier to keep.</li>
+<li><strong>Coffin:</strong> if you want length, it keeps the width of a square tip.</li>
+</ul>
+<p>Very pointed shapes, like stiletto, can make an already narrow nail look thinner still.</p>
+
+<h2 id="busy">Short nails, weak nails and busy hands</h2>
+<p>If you type a lot, work with your hands, or your nails split easily, shapes without sharp corners or thin points last longest:</p>
+<ul>
+<li><strong>Round:</strong> nothing to catch, and the easiest to keep tidy.</li>
+<li><strong>Squoval:</strong> the straight edge is strong, and the softened corners don't snag like a sharp square.</li>
+<li><strong>Short oval:</strong> a little more elegant, still practical.</li>
+</ul>
+<p>Sharp square corners can catch and chip. Almond and stiletto are weakest at their narrow tip, and coffin and stiletto usually need gel or acrylic extensions to hold their shape, plus regular salon fills.</p>
+
+<h2 id="vs">Almond vs coffin, oval vs squoval</h2>
+<h3>Almond vs coffin nails</h3>
+<p>Both taper from the base toward the tip. Almond ends in a soft rounded point, and coffin (also called ballerina) ends in a flat edge.</p>
+<ul>
+<li><strong>Almond:</strong> softer and more classic. It slims the fingers and works from medium length, so it's possible on strong natural nails.</li>
+<li><strong>Coffin:</strong> bolder and more modern. It needs long length to look like a coffin, so it's usually done with extensions, and it suits long fingers best.</li>
+</ul>
+<h3>Oval vs squoval nails</h3>
+<p>Oval is rounded all the way across the tip. Squoval is a square edge with rounded corners.</p>
+<ul>
+<li><strong>Oval:</strong> more elongating, so it's the better pick for short fingers or wide nail beds.</li>
+<li><strong>Squoval:</strong> stronger at the edge and easier to keep, so it's a favourite for short natural nails and busy hands.</li>
+</ul>
+
+<h2 id="try">Try every shape on your own hand</h2>
+<p>Advice like this describes most hands, not yours. The quickest way to know is to see the shapes on your own fingers.</p>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand, fingers a little apart, in good, even light. You can also use the live camera and take a photo.</li>
+<li>Open the <strong>Shape</strong> tab and tap each shape: ${shapeNames(NAIL_SHAPES.map((s) => s.id))}.</li>
+<li>Change the <strong>Length</strong> (${lengthNames()}) to see how much length each shape needs on your hand.</li>
+<li>Tap <strong>Save look</strong> on the shapes you like, then compare up to four side by side on your hand.</li>
+<li>Save the picture, or send it to your nail tech so they know exactly what to file.</li>
+</ol>
+<p>Some of the try-on's trending looks already come with a shape, for example ${TREND_SHAPES}. It all runs in your browser, so your photo isn't uploaded anywhere.</p>
+<p>Once you've picked a shape, our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> helps with the shade.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> the shapes and lengths listed here are the same ones the nail try-on draws, so what you read matches what you see. The advice on which shape suits which hand is common salon guidance, not a rule. Your nail tech can also tell you what your natural nails can hold.</p>`,
+    cta: {
+      h: "See all seven nail shapes on your hand",
+      p: "Upload a photo of your hand or use the live camera. Free, no sign-up, and your photo never leaves your phone.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What nail shape is best for short fingers?",
+        a: "Shapes that taper make short fingers look longer: oval and almond, or round if you keep your nails short. A little length past the fingertip helps. Wide, very square edges tend to make short fingers look shorter.",
+      },
+      {
+        q: "What nail shape is best for wide nail beds?",
+        a: "Oval and almond make wide nail beds look slimmer, because the sides narrow toward the tip. On short nails, round is the easiest option. Square nails tend to make wide nail beds look wider.",
+      },
+      {
+        q: "What is the most practical nail shape?",
+        a: "Round and squoval. They have no sharp corners or thin points, so they chip and snag less, and they work on short natural nails.",
+      },
+      {
+        q: "Is almond or coffin better?",
+        a: "Almond is softer, slims the fingers and works from medium length, so it's possible on strong natural nails. Coffin is bolder, needs long length and is usually done with extensions. Coffin suits long fingers best.",
+      },
+      {
+        q: "How can I see which nail shape suits me?",
+        a: "Try them on a photo of your hand. The free nail try-on on lashtryon.com shows round, oval, squoval, square, almond, coffin and stiletto nails in four lengths on your own fingers, and lets you compare saved looks side by side.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try shapes, colors and designs on your hand"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/about/", "About Lash Try-On"],
+    ],
+  },
   {
     slug: "nail-colors-for-skin-tone",
     published: "2026-12-21",
@@ -162,7 +419,7 @@ ${nailTable("neutral")}
     ],
     related: [
       ["/nails/", "Virtual nail try-on: try colors and designs on your hand"],
-      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+      ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
       ["/about/", "About Lash Try-On"],
     ],
@@ -810,6 +1067,7 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       },
     ],
     related: [
+      ["/blog/best-virtual-lash-try-on/", "Best virtual lash try-on apps and websites, compared"],
       ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
       ["/blog/wispy-lash-map/", "Wispy lash map: lengths and spikes in mm"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
@@ -845,6 +1103,7 @@ function head({ title, description, url, ogType, ogTitle, jsonLd }) {
 <meta name="twitter:image" content="${SITE}/og-image.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -854,6 +1113,7 @@ function head({ title, description, url, ogType, ogTitle, jsonLd }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
 <style>${css}</style>
 <style>${SITE_CSS}${extraCss}</style>
+${RAMPIFY_TAG}
 </head>`;
 }
 

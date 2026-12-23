@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
+import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SLUG = "classic-vs-hybrid-vs-volume-lashes";
@@ -187,6 +187,7 @@ const html = `<!doctype html>
 <meta name="twitter:image" content="https://lashtryon.com/og-image.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -196,6 +197,7 @@ const html = `<!doctype html>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
 <style>${css}</style>
 <style>${SITE_CSS}${extraCss}</style>
+${RAMPIFY_TAG}
 </head>
 <body>
 ${siteHeader("types")}
@@ -225,7 +227,7 @@ ${TYPES.map(typeSection).join("\n")}
 <dt>Want people to think they're your own lashes?</dt><dd>Classic, or a light hybrid.</dd>
 <dt>Natural lashes sparse or gappy?</dt><dd>Hybrid or volume, because fans fill the gaps that classic can't.</dd>
 <dt>Want a dark, eyeliner-like lash line?</dt><dd>Volume, or mega volume for full glam.</dd>
-<dt>Not sure?</dt><dd>Start with hybrid. It's easy to go lighter or fuller at your next appointment, and our <a href="/blog/hybrid-lash-map/">hybrid lash map</a> gives lengths in mm to start from. The shape of the set comes from the lash map, which you can match to your eyes in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide.</dd>
+<dt>Not sure?</dt><dd>Start with hybrid. It's easy to go lighter or fuller at your next appointment, and our <a href="/blog/hybrid-lash-map/">hybrid lash map</a> gives lengths in mm to start from. The shape of the set comes from the lash map, which you can match to your eyes in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide, or browse every look in <a href="/lash-extension-styles/">lash extension styles</a>.</dd>
 </dl>
 </section>
 

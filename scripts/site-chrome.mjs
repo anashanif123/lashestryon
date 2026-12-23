@@ -25,6 +25,9 @@ const NAV = [
 
 // Who writes the guides (Google: show who made a page and how). Used in every guide's
 // Article/BlogPosting data and in the byline under its title. The About page holds the same Person.
+// Rampify tracker: cookie-free visits and conversions, no consent banner needed. The React pages load the same tag from src/lib/analytics.js.
+export const RAMPIFY_TAG = `<script defer src="https://www.rampify.dev/tracker.js" data-site-id="4f1ebc2e-4013-4545-8ea4-70c8c2fe4791"></script>`;
+
 export const AUTHOR = {
   "@type": "Person",
   "@id": "https://lashtryon.com/about/#maker",

@@ -1,7 +1,10 @@
-// Google Analytics 4 for lashtryon.com (VITE_GA_ID can override the ID). It never loads inside the salon embed or the setup page, so salons' own sites are not tracked.
+// Google Analytics 4 and the Rampify tracker for lashtryon.com (VITE_GA_ID can override the GA ID). Neither loads inside the salon embed or the setup page, so salons' own sites are not tracked.
 import { EMBED, SETUP } from "../config.js";
 
 const GA_ID = import.meta.env.VITE_GA_ID || "G-R2H11EXNB8"; // lashtryon.com web stream
+// Rampify: cookie-free visit and conversion tracking (no consent banner needed). Same tag as scripts/site-chrome.mjs RAMPIFY_TAG.
+const RAMPIFY_SRC = "https://www.rampify.dev/tracker.js";
+const RAMPIFY_SITE_ID = "4f1ebc2e-4013-4545-8ea4-70c8c2fe4791";
 
 let ready = false;
 
@@ -18,6 +21,16 @@ export function initAnalytics() {
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.appendChild(s);
+  const r = document.createElement("script");
+  r.defer = true;
+  r.src = RAMPIFY_SRC;
+  r.dataset.siteId = RAMPIFY_SITE_ID;
+  document.head.appendChild(r);
+}
+
+/** Record a Rampify conversion by label (only the label is sent). Does nothing when tracking is off. */
+export function trackConversion(label) {
+  if (ready) window.rampify?.trackConversion?.({ label });
 }
 
 /** Send one event, such as "photo_added" or "generate_lead". Does nothing when analytics is off. */

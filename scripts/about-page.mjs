@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES } from "../src/lib/lashStyles.js";
-import { SITE_CSS, siteHeader, siteFooter } from "./site-chrome.mjs";
+import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://lashtryon.com";
@@ -115,6 +115,7 @@ const html = `<!doctype html>
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -124,6 +125,7 @@ const html = `<!doctype html>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{anonymize_ip:true});</script>
 <style>${css}</style>
 <style>${SITE_CSS}${extraCss}</style>
+${RAMPIFY_TAG}
 </head>
 <body>
 ${siteHeader("about")}
@@ -178,14 +180,19 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Virtual nail try-on](${SITE}/nails/): try nail colours, nail art, finishes and shapes on your own hand with the live camera or a photo, free
 - [About Lash Try-On](${SITE}/about/): what it is, how it works and who makes it
 - [Lash maps by eye shape](${SITE}/lash-map-guide/): lash maps in mm for almond, round, hooded, monolid, downturned and upturned eyes
+- [Lash map for hooded eyes](${SITE}/lash-map-for-hooded-eyes/): open eye, doll eye and softer cat eye maps in mm for hooded eyes, which curl to ask for, and what all 13 styles do on hooded lids
+- [Lash map for almond eyes](${SITE}/lash-map-for-almond-eyes/): cat eye, natural, squirrel and wispy maps in mm for almond eyes, hooded and downturned almond eyes, and what all 13 styles do on almond eyes
+- [Lash extension styles](${SITE}/lash-extension-styles/): all 13 lash extension styles, from natural and cat eye to wispy and mega volume, each with its lash map in mm, curl and the eye shapes it suits
 - [Classic vs hybrid vs volume lashes](${SITE}/classic-vs-hybrid-vs-volume-lashes/): the lash extension types compared, with 2D to 8D fans explained
 - [Lash try-on for salons](${SITE}/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
+- [Best virtual lash try-on apps and websites, compared](${SITE}/blog/best-virtual-lash-try-on/): Lash Try-On, LightX, LashMuse, Lash Create and Perfect Corp compared on price, app or browser, lash maps in mm and photo privacy
 - [How to try on lash extensions online](${SITE}/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
 - [Eyelash simulator: how to preview lash extensions realistically](${SITE}/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
 - [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 - [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 - [Hybrid lash map](${SITE}/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 - [Nail colors for your skin tone](${SITE}/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
+- [Nail shapes for your hands](${SITE}/blog/nail-shapes-for-your-hands/): which nail shape suits short or long fingers, wide or narrow nail beds and busy hands, almond vs coffin, oval vs squoval
 
 ## Contact
 
