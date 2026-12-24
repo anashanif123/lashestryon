@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin } from "../src/lib/nailPalette.js";
-import { NAIL_SHAPES, NAIL_LENGTHS } from "../src/lib/nailRenderer.js";
+import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin, colorName } from "../src/lib/nailPalette.js";
+import { NAIL_SHAPES, NAIL_LENGTHS, NAIL_DESIGNS, NAIL_FINISHES } from "../src/lib/nailRenderer.js";
 import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,6 +79,40 @@ const TREND_SHAPES = joinAnd(
   }),
 );
 
+// Nail design helpers for the "try nail designs" post: design, finish and look names come from src/lib.
+const DESIGN_NOTES = {
+  solid: "One even colour over the whole nail",
+  french: "A nude base with a coloured tip, classic in white",
+  ombre: "The second colour at the cuticle fading into the main colour at the tip",
+  glitter: "Fine light and dark sparkle all over the nail",
+  chrome: "A mirror-like shine that runs across the nail",
+  "cat-eye": "A dark base with a soft diagonal band of light, like magnetic polish",
+  aura: "A soft glow of the second colour in the middle of the nail",
+  marble: "Thin, veined lines of the second colour, like stone",
+  "half-moon": "A crescent of the second colour at the base of the nail",
+  dots: "Small dots of the second colour",
+  hearts: "Little hearts in the second colour",
+  stars: "Small stars in the second colour",
+  leopard: "Leopard spots in the second colour",
+  swirl: "Flowing swirls of the second colour",
+  gem: "One stone near the cuticle with a sparkle",
+};
+if (NAIL_DESIGNS.length !== Object.keys(DESIGN_NOTES).length || NAIL_DESIGNS.some((d) => !DESIGN_NOTES[d.id])) {
+  throw new Error("Nail designs in the try-on changed: update DESIGN_NOTES");
+}
+const nameOf = (list, id) => list.find((x) => x.id === id)?.name ?? id;
+const shadeOf = (hex) => (String(hex).toLowerCase() === "#ffffff" ? "white" : colorName(hex).toLowerCase());
+const designOf = (id) => (id === "french" ? "French tip" : nameOf(NAIL_DESIGNS, id).toLowerCase());
+const lookText = (l) => {
+  const parts = [
+    l.look.design === "solid" ? `solid ${shadeOf(l.look.color)}` : `${designOf(l.look.design)} in ${shadeOf(l.look.color)}`,
+    nameOf(NAIL_FINISHES, l.look.finish).toLowerCase(),
+    `${nameOf(NAIL_LENGTHS, l.look.length).toLowerCase()} ${nameOf(NAIL_SHAPES, l.look.shape).toLowerCase()} nails`,
+  ];
+  return `${parts.join(", ")}${l.accent ? `, with ${l.accent.design === "solid" ? shadeOf(l.accent.color) : designOf(l.accent.design)} ring fingers` : ""}.`;
+};
+const ACCENT_LOOKS = joinAnd(NAIL_LOOKS.filter((l) => l.accent).map((l) => l.name.toLowerCase()));
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -92,6 +126,128 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "try-nail-designs-on-your-hand",
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    title: "How to Try Nail Designs on Your Hand Online, Free",
+    seoTitle: "Try Nail Designs on Your Hand Online: Free Nail Art Try-On",
+    description:
+      "How to try nail designs, colours and shapes on a photo of your own hand for free in your browser: every nail art design, accent nails, tips for a realistic preview, and what a try-on can't show.",
+    ogTitle: "How to try nail designs on your hand online, free",
+    lead:
+      "Saving nail pictures from other people's hands only tells you so much: the same chrome or French tip looks different on your skin, your fingers and your nail length. A nail try-on puts the design on a photo of your own hand. Here's how to do it for free in your browser, every design you can try, how to get a realistic preview, and what a preview can't tell you.",
+    answer: `<p class="answer"><strong>The short answer:</strong> open the free <a href="/nails/">nail try-on</a>, hold the back of your hand to the live camera or upload a photo of it, then pick a colour, one of ${NAIL_DESIGNS.length} nail art designs, a finish, a shape and a length. Tap single nails to make accents, save the looks you like, compare four side by side on your hand, and send the picture to your nail tech. It runs in your browser, so there's no app to download and your photo stays on your device.</p>`,
+    toc: [
+      ["steps", "Try a nail design on your hand, step by step"],
+      ["designs", "Every nail art design you can try"],
+      ["finish", "Finishes, shapes and length"],
+      ["accent", "Accent nails and mixed sets"],
+      ["looks", "Trending looks in one tap"],
+      ["photo", "How to get a realistic preview"],
+      ["limits", "What a try-on can't show you"],
+      ["app", "Browser try-on or nail design app?"],
+    ],
+    body: () => `
+<h2 id="steps">Try a nail design on your hand, step by step</h2>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> on your phone or computer. There's nothing to install and no sign-up.</li>
+<li>Hold the back of your hand to the <strong>live camera</strong> to see polish on your nails as you move, or upload a photo of your hand. You can take a photo from the camera view to keep editing it.</li>
+<li>The page finds your fingers and places a nail on each one, right in your browser.</li>
+<li>Pick a <strong>trending look</strong>, or build your own: colour, nail art design, finish, shape and length.</li>
+<li>Tap any single nail to give it its own colour or design, or to move and resize it if it sits a little off.</li>
+<li>Tap <strong>Save look</strong> on the ones you like, then compare up to four side by side on your hand.</li>
+<li>Save the picture, or send it to your nail tech so they can see exactly what you want.</li>
+</ol>
+
+<h2 id="designs">Every nail art design you can try</h2>
+<p>These are the ${NAIL_DESIGNS.length} designs in the try-on. Designs marked "two colours" use a second colour you pick, for example milky white, gold or black.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Design</th><th scope="col">What it looks like</th><th scope="col">Colours</th></tr></thead>
+<tbody>
+${NAIL_DESIGNS.map((d) => `<tr><td><strong>${esc(d.name)}</strong></td><td>${esc(DESIGN_NOTES[d.id])}</td><td>${d.accent ? "Two colours" : "One colour"}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>A good way to choose is to try the same design in two or three colours. A French tip in classic white, a chrome in silver and the same chrome in pink can feel like three different manicures.</p>
+
+<h2 id="finish">Finishes, shapes and length</h2>
+<p>Every design can take one of ${NAIL_FINISHES.length} finishes: ${joinAnd(NAIL_FINISHES.map((f) => f.name.toLowerCase()))}. The finish changes how light sits on the nail, so a matte red and a gloss red look quite different on camera.</p>
+<p>Then set the shape (${shapeNames(NAIL_SHAPES.map((s) => s.id))}) and the length (${lengthNames()}). Long designs like marble or cat eye usually read best on medium or longer nails, while dots, half moons and solid colours work well short. If you're not sure which shape to pick, our guide to <a href="/blog/nail-shapes-for-your-hands/">nail shapes for your hands</a> goes through each one.</p>
+
+<h2 id="accent">Accent nails and mixed sets</h2>
+<p>Many sets don't use one design on all ten nails. In the try-on you can tap a single nail on your photo and give it its own colour, second colour, design or finish. That's how you test a glitter ring finger on a plain set, one heart nail on each hand, or a full mismatched set. Some trending looks already have different ring-finger nails, like ${ACCENT_LOOKS}.</p>
+
+<h2 id="looks">Trending looks in one tap</h2>
+<p>If you'd rather start from a finished look, the try-on has ${NAIL_LOOKS.length} ready-made ones, each with its own colour, design, finish, shape and length:</p>
+<ul>
+${NAIL_LOOKS.map((l) => `<li>${swatch(l.look.color)}<strong>${esc(l.name)}:</strong> ${esc(lookText(l))}</li>`).join("\n")}
+</ul>
+<p>Pick one, then change anything you like, for example keep the design but swap the shape, and save both to compare.</p>
+
+<h2 id="photo">How to get a realistic preview</h2>
+<ul class="check">
+<li>Use the back of your hand, fingers a little apart and flat, with every nail in view.</li>
+<li>Stand in soft daylight, near a window. Yellow indoor light and strong shadows change how colours look.</li>
+<li>Keep the hand still and close enough that the nails are clear, not a tiny part of the picture.</li>
+<li>If a nail sits off its finger, tap it and move or resize it.</li>
+<li>Try a colour you already own first. If it looks like it does in real life, you can trust the rest more.</li>
+</ul>
+<p>Not sure which shade to start with? The try-on reads the skin tone in your photo and suggests colours that tend to suit it. Our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> explains how. You can also upload a picture with a colour you love and try its colours on your nails.</p>
+
+<h2 id="limits">What a try-on can't show you</h2>
+<p>A try-on is a preview, not a manicure. It's good for comparing designs, colours, shapes and lengths on your own hand, and for showing your nail tech what you want. It won't show:</p>
+<ul>
+<li><strong>How opaque a real polish is:</strong> some shades need two or three coats, and sheer polishes show more of your natural nail.</li>
+<li><strong>Exact effects:</strong> real chrome powder, magnetic cat eye and glitter catch light in ways a flat picture can only suggest.</li>
+<li><strong>What your nails can hold:</strong> long coffin or stiletto nails usually need gel or acrylic extensions. Your nail tech can tell you what your natural nails can take.</li>
+<li><strong>Hand-painted detail:</strong> a nail artist's own designs will differ from the try-on's patterns. Use the picture as a starting point for the conversation.</li>
+</ul>
+
+<h2 id="app">Browser try-on or nail design app?</h2>
+<p>App stores have many nail design apps. They need a download, some use AI to make new nail art, and some ask for an account or charge for more designs. A browser try-on like ours does one thing: it puts real-looking polish on your own hand so you can compare looks.</p>
+<ul>
+<li><strong>No download:</strong> it opens from a link, on phone or computer.</li>
+<li><strong>Private:</strong> your photo is processed on your device and isn't uploaded.</li>
+<li><strong>Free:</strong> all designs, colours, finishes and shapes, with no account.</li>
+</ul>
+<p>If you want brand-new AI-made designs, an app may suit you better. If you want to see a design you already have in mind on your own hand, the browser is quicker.</p>
+<p>Nail techs and salons can have their own version of the try-on, with their name, colours and booking button, so clients can choose a design before the appointment. <a href="/#contact">Ask about a salon version</a>.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> the designs, finishes, shapes, lengths and trending looks listed here come straight from the nail try-on's own code, so what you read matches what you see on the page. We describe other nail apps only in general terms, because they change often.</p>`,
+    cta: {
+      h: "Try nail designs on your hand now",
+      p: "Use the live camera or a photo of your hand. Free, no sign-up, and your photo never leaves your device.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "How can I try nail designs on my own hand?",
+        a: "Open the free nail try-on on lashtryon.com, hold your hand to the live camera or upload a photo of the back of your hand, and pick a colour, design, finish, shape and length. You can tap single nails for accents and compare saved looks side by side.",
+      },
+      {
+        q: "Is there a free nail design app with no download?",
+        a: "Yes. The nail try-on on lashtryon.com runs in your phone or computer browser, so there's nothing to install and no account. All designs, colours, finishes and shapes are free.",
+      },
+      {
+        q: "Is my hand photo uploaded anywhere?",
+        a: "No. The try-on finds your fingers and draws the nails in your browser, so your photo stays on your device unless you choose to save or send the picture.",
+      },
+      {
+        q: "Which nail art designs can I try?",
+        a: `${joinAnd(NAIL_DESIGNS.map((d) => d.name))}, in ${NAIL_FINISHES.length} finishes and ${NAIL_SHAPES.length} shapes.`,
+      },
+      {
+        q: "How accurate is a virtual nail try-on?",
+        a: "It's good for comparing colours, designs, shapes and lengths on your own hand. It can't show how many coats a real polish needs or exactly how chrome, glitter or magnetic polish catch light, so treat it as a preview to show your nail tech.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try designs on your hand"],
+      ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
+    ],
+  },
   {
     slug: "best-virtual-lash-try-on",
     published: "2026-12-22",
@@ -315,7 +471,7 @@ ${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><
     related: [
       ["/nails/", "Virtual nail try-on: try shapes, colors and designs on your hand"],
       ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
-      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/blog/try-nail-designs-on-your-hand/", "How to try nail designs on your hand online"],
       ["/about/", "About Lash Try-On"],
     ],
   },

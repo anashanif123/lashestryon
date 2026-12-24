@@ -36,6 +36,7 @@ Lash Try-On lives at https://lashtryon.com/. It is a web app (React, Google Medi
 - [Cat eye lash map](https://lashtryon.com/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 - [Hybrid lash map](https://lashtryon.com/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 - [Nail colors for your skin tone](https://lashtryon.com/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
+- [Try nail designs on your hand](https://lashtryon.com/blog/try-nail-designs-on-your-hand/): how to try nail art designs, colours, finishes and shapes on a photo of your own hand, free in the browser, and what a try-on can't show
 - [Nail shapes for your hands](https://lashtryon.com/blog/nail-shapes-for-your-hands/): which nail shape suits short or long fingers, wide or narrow nail beds and busy hands, almond vs coffin, oval vs squoval
 
 ## Contact
