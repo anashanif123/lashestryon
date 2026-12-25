@@ -34,6 +34,7 @@ Lash Try-On lives at https://lashtryon.com/. It is a web app (React, Google Medi
 - [Eyelash simulator: how to preview lash extensions realistically](https://lashtryon.com/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
 - [Wispy lash map](https://lashtryon.com/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 - [Cat eye lash map](https://lashtryon.com/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
+- [Doll eye lash map](https://lashtryon.com/blog/doll-eye-lash-map/): a doll eye lash map in mm, the softer open eye map, doll eye vs cat eye, and which eye shapes it suits
 - [Hybrid lash map](https://lashtryon.com/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 - [Nail colors for your skin tone](https://lashtryon.com/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
 - [Try nail designs on your hand](https://lashtryon.com/blog/try-nail-designs-on-your-hand/): how to try nail art designs, colours, finishes and shapes on a photo of your own hand, free in the browser, and what a try-on can't show

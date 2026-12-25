@@ -19,6 +19,8 @@ const niceDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric"
 // Pages that go deeper on one style.
 const DEEPER = {
   "cat-eye": ["/blog/cat-eye-lash-map/", "Cat eye lash map"],
+  "doll-eye": ["/blog/doll-eye-lash-map/", "Doll eye lash map"],
+  "open-eye": ["/blog/doll-eye-lash-map/#open", "Doll eye vs open eye"],
   wispy: ["/blog/wispy-lash-map/", "Wispy lash map"],
   hybrid: ["/blog/hybrid-lash-map/", "Hybrid lash map"],
   volume: ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume"],
