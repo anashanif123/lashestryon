@@ -196,6 +196,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Doll eye lash map](${SITE}/blog/doll-eye-lash-map/): a doll eye lash map in mm, the softer open eye map, doll eye vs cat eye, and which eye shapes it suits
 - [Hybrid lash map](${SITE}/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 - [Nail colors for your skin tone](${SITE}/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
+- [Best nail colors for pale skin](${SITE}/blog/nail-colors-for-pale-skin/): soft and deep nail colors for pale and fair skin, the right red and nude for each undertone, and how to try them on your hand
 - [Try nail designs on your hand](${SITE}/blog/try-nail-designs-on-your-hand/): how to try nail art designs, colours, finishes and shapes on a photo of your own hand, free in the browser, and what a try-on can't show
 - [Nail shapes for your hands](${SITE}/blog/nail-shapes-for-your-hands/): which nail shape suits short or long fingers, wide or narrow nail beds and busy hands, almond vs coffin, oval vs squoval
 

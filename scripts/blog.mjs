@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin, colorName } from "../src/lib/nailPalette.js";
+import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, BY_DEPTH, colorsForSkin, colorName } from "../src/lib/nailPalette.js";
 import { NAIL_SHAPES, NAIL_LENGTHS, NAIL_DESIGNS, NAIL_FINISHES } from "../src/lib/nailRenderer.js";
 import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
@@ -113,6 +113,36 @@ const lookText = (l) => {
 };
 const ACCENT_LOOKS = joinAnd(NAIL_LOOKS.filter((l) => l.accent).map((l) => l.name.toLowerCase()));
 
+// Pale skin helpers for the "nail colors for pale skin" post: every shade must exist in src/lib/nailPalette.js.
+const shade = (name) => {
+  const c = NAIL_COLORS.find((x) => x.name === name);
+  if (!c) throw new Error(`Missing nail colour ${name}: update the pale skin post`);
+  return c;
+};
+const shadeTable = (rows) => `<div class="table-scroll"><table>
+<thead><tr><th scope="col">Shade</th><th scope="col">Group in the try-on</th><th scope="col">Why it works on pale skin</th></tr></thead>
+<tbody>
+${rows.map(([n, why]) => { const c = shade(n); return `<tr><td>${swatch(c.hex)}<strong>${esc(c.name)}</strong></td><td>${esc(c.group)}</td><td>${esc(why)}</td></tr>`; }).join("\n")}
+</tbody>
+</table></div>`;
+const PALE_SOFT_NOTES = {
+  "Ballet pink": "A sheer, cool pink that looks clean and close to the nail",
+  "Strawberry milk": "A milky pink with a little warmth, soft without looking washed out",
+  Lilac: "A pale purple that reads fresh on fair, rosy skin",
+};
+if (BY_DEPTH.fair.some((n) => !PALE_SOFT_NOTES[n]) || Object.keys(PALE_SOFT_NOTES).length !== BY_DEPTH.fair.length) {
+  throw new Error("Fair-skin shades in nailPalette.js changed: update PALE_SOFT_NOTES");
+}
+const PALE_SOFT = [...BY_DEPTH.fair.map((n) => [n, PALE_SOFT_NOTES[n]]), ["Milky white", "Softer than stark white, and the base of the milky French and glazed donut looks"], ["Rose", "A muted pink that adds a little colour without much contrast"]];
+const PALE_DEEP = [
+  ["Burgundy", "Deep wine red: high contrast on fair skin, and easy to wear in winter"],
+  ["Cherry mocha", "A brown-red that looks rich rather than harsh"],
+  ["Navy", "Softer than black, with the same crisp contrast"],
+  ["Plum", "A deep purple, especially good on cool, pink skin"],
+  ["Emerald", "A deep green that suits warm and olive-leaning fair skin"],
+  ["Black", "The strongest contrast; try it matte or on short nails first"],
+];
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -127,9 +157,114 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 
 const POSTS = [
   {
+    slug: "nail-colors-for-pale-skin",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    title: "Best Nail Colors for Pale Skin: Soft, Deep and Red Picks",
+    seoTitle: "Best Nail Colors for Pale and Fair Skin, by Undertone",
+    description:
+      "Best nail colors for pale and fair skin: soft pinks, deep shades, the right red and nude for your undertone, and a free way to try them on your hand.",
+    ogTitle: "Best nail colors for pale skin: soft, deep and red picks",
+    lead:
+      "Pale skin makes some shades look clean and bright and others look flat. Very pale nudes and yellow-heavy shades can blend into fair skin, while soft pinks and deep, rich colours tend to stand out well. Here's what usually works on pale and fair skin, how your undertone changes the picks, how to choose a red and a nude, and how to see each shade on a photo of your own hand first.",
+    answer: `<p class="answer"><strong>The short answer:</strong> on pale skin, two kinds of shade usually look best. Soft, milky shades like ${joinAnd(PALE_SOFT.slice(0, 4).map(([n]) => n.toLowerCase()))} look clean without disappearing. Deep shades like ${joinAnd(PALE_DEEP.slice(0, 4).map(([n]) => n.toLowerCase()))} give a strong contrast that fair skin shows off well. Then let your undertone pick the details: blue-based shades for cool, pink skin and golden or orange-based ones for warm skin. These are rules of thumb, not rules. The free <a href="/nails/">nail try-on</a> reads your skin from a photo of your hand and shows shades on your own nails.</p>`,
+    toc: [
+      ["why", "Why pale skin changes how polish looks"],
+      ["soft", "Soft shades that suit pale skin"],
+      ["deep", "Deep shades for contrast"],
+      ["undertone", "Pale skin with warm, cool or neutral undertones"],
+      ["red", "The best red for pale skin"],
+      ["nude", "Nudes for pale skin"],
+      ["try", "Try the shades on your own hand"],
+    ],
+    body: () => `
+<h2 id="why">Why pale skin changes how polish looks</h2>
+<p>A nail colour always sits next to your skin, so how it looks depends on the contrast between the two. Fair skin is light, so deep shades stand out sharply and pale shades sit close to it. That's why the same beige can look polished on one hand and flat on another, and why a burgundy can look very bold on fair skin.</p>
+<p>Depth (how light or deep your skin is) is only half of it. Pale skin can still be warm, cool or neutral underneath. If you haven't worked out your undertone yet, our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> has three quick checks you can do with your hand.</p>
+
+<h2 id="soft">Soft shades that suit pale skin</h2>
+<p>Sheer and milky shades are the easiest everyday colours on fair skin. They give a clean, finished look and don't fight with redness or veins on the hand. These are the soft shades in the try-on's palette that work well:</p>
+${shadeTable(PALE_SOFT)}
+<p>For a finish, a jelly or pearl finish suits these shades well, because a little shine keeps them from looking chalky. Two popular looks in the try-on are built on them: strawberry milk (a jelly pink) and glazed donut (milky white with a pearl chrome).</p>
+
+<h2 id="deep">Deep shades for contrast</h2>
+<p>If you like a bolder manicure, pale skin is a good canvas for dark colours. The contrast makes the shape of each nail stand out, so neat, even nails matter more. These deep shades from the palette are good to try:</p>
+${shadeTable(PALE_DEEP)}
+<p>Very dark shades show chips and regrowth more on fair skin, so a short length and an oval, round or squoval shape are an easy place to start. Our guide to <a href="/blog/nail-shapes-for-your-hands/">nail shapes for your hands</a> helps with the shape.</p>
+
+<h2 id="undertone">Pale skin with warm, cool or neutral undertones</h2>
+<p>Within pale skin, undertone decides which version of a colour looks best. The try-on reads both from your photo, for example "cool undertone, fair", and its picks follow your undertone. These are its picks for each one:</p>
+<h3>Fair skin with a cool undertone</h3>
+<p>Pink, rosy or bluish fair skin, often skin that burns easily. Blue-based pinks, purples and blues usually suit it, and silver before gold.</p>
+${nailTable("cool")}
+<h3>Fair skin with a warm undertone</h3>
+<p>Fair skin with a golden or peachy cast, sometimes with freckles. Corals, peach and warm browns usually suit it, and gold before silver. Very yellow shades can make fair warm skin look sallow, so try butter yellow on a single nail first.</p>
+${nailTable("warm")}
+<h3>Fair skin with a neutral undertone</h3>
+<p>A mix of both, where gold and silver both look fine. Most shades on both lists work, and these sit in the middle:</p>
+${nailTable("neutral")}
+
+<h2 id="red">The best red for pale skin</h2>
+<p>Red is a classic on fair skin because the contrast is so strong. Pick the red by undertone:</p>
+<ul>
+<li>${swatch(shade("Cherry").hex)}<strong>Cool undertone:</strong> a blue-based red like cherry, or berry for something deeper.</li>
+<li>${swatch(shade("Brick").hex)}<strong>Warm undertone:</strong> an orange-based red like brick, or coral for a brighter, summery red.</li>
+<li>${swatch(shade("Classic red").hex)}<strong>Neutral undertone:</strong> a true classic red, which sits between the two.</li>
+</ul>
+<p>For a softer red that still reads as red, burgundy and cherry mocha both work on most fair skin. In the try-on, the classic red and cherry mocha looks are one tap each.</p>
+
+<h2 id="nude">Nudes for pale skin</h2>
+<p>Nudes are where pale skin needs the most care. A nude that matches fair skin exactly can make nails seem to disappear, and a nude with too much yellow can make the hand look tired. Many people find a nude that is a little pinker or peachier than their skin looks better than an exact match.</p>
+<p>The try-on's two lightest nudes are ${swatch(NUDES[0].hex)}${esc(NUDES[0].name)} and ${swatch(NUDES[1].hex)}${esc(NUDES[1].name)}. On fair skin, also try ballet pink and milky white as nudes: they give the same clean look with a little more contrast. If none is quite right, the try-on takes any custom colour.</p>
+
+<h2 id="try">Try the shades on your own hand</h2>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand in soft daylight, fingers a little apart, or use the live camera.</li>
+<li>Open the <strong>Colour</strong> tab. Your picks sit at the top, under "Picks for your skin", with the undertone and depth it read.</li>
+<li>Try one soft shade and one deep shade from this guide, each in two finishes, and save all four.</li>
+<li>Compare the saved looks side by side on your hand, then save the picture or send it to your nail tech.</li>
+</ol>
+<p>Indoor yellow light makes fair skin look warmer than it is, and that changes both the skin reading and how shades look. Daylight near a window gives the most honest preview. It all runs in your browser, so your photo isn't uploaded anywhere.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> every shade named here is one of the colours in the nail try-on, and the undertone tables use the same picks it shows under "Picks for your skin". The soft and deep shade choices for pale skin are our own suggestions based on common salon advice, not rules, and light can change how any colour looks on your hand.</p>`,
+    cta: {
+      h: "See these shades on your own nails",
+      p: "Upload a photo of your hand or use the live camera. Free, no sign-up, and your photo never leaves your device.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What nail color looks best on pale skin?",
+        a: "Soft, milky shades like ballet pink, strawberry milk and milky white, and deep shades like burgundy, navy and plum usually look best on pale skin. Choose the exact shade by undertone: blue-based for cool skin, golden or orange-based for warm skin.",
+      },
+      {
+        q: "What color red looks best on fair skin?",
+        a: "A blue-based red like cherry suits fair skin with a cool undertone, an orange-based red like brick suits a warm undertone, and a true classic red suits a neutral undertone. Burgundy is a softer red that works on most fair skin.",
+      },
+      {
+        q: "Do nude nails suit pale skin?",
+        a: "Yes, but an exact skin-colour match can make nails look like they disappear. A nude that is slightly pinker or peachier than your skin, or a milky white, usually looks cleaner on fair skin.",
+      },
+      {
+        q: "Are dark nail colors good for pale skin?",
+        a: "Yes. Deep shades like burgundy, navy, plum, emerald and black give a strong contrast on pale skin. They show chips more, so short, neat nails are an easy way to start.",
+      },
+      {
+        q: "How can I see which nail colors suit my pale skin?",
+        a: "Use the free nail try-on on lashtryon.com. It reads your undertone and skin depth from a photo of your hand, suggests shades, and shows any colour on your own nails so you can compare them side by side.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try colors on your hand"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
+      ["/blog/try-nail-designs-on-your-hand/", "How to try nail designs on your hand online"],
+    ],
+  },
+  {
     slug: "doll-eye-lash-map",
-    published: "2026-12-25",
-    updated: "2026-12-25",
+    published: "2026-12-28",
+    updated: "2026-12-28",
     title: "Doll Eye Lash Map: Lengths in mm, Open Eye Version and Who It Suits",
     seoTitle: "Doll Eye Lash Map in mm: Lengths, Curl and Open Eye Version",
     description:
@@ -658,7 +793,7 @@ ${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><
     body: () => `
 <h2 id="tone">Skin tone and undertone are different things</h2>
 <p>Skin tone, or depth, is how light or deep your skin is: fair, medium or deep. Undertone is the colour under the surface: warm (golden, peachy or yellow), cool (pink, red or bluish) or neutral (a mix of both). Two people with the same depth can have different undertones.</p>
-<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin.</p>
+<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin. If your skin is fair, see our guide to the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a>.</p>
 
 <h2 id="find">How to find your undertone from your hand</h2>
 <p>Three quick checks, all in daylight:</p>
@@ -734,7 +869,7 @@ ${nailTable("neutral")}
     related: [
       ["/nails/", "Virtual nail try-on: try colors and designs on your hand"],
       ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
-      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/blog/nail-colors-for-pale-skin/", "Best nail colors for pale skin"],
       ["/about/", "About Lash Try-On"],
     ],
   },
