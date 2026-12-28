@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
-import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, colorsForSkin, colorName } from "../src/lib/nailPalette.js";
+import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, BY_DEPTH, colorsForSkin, colorName } from "../src/lib/nailPalette.js";
 import { NAIL_SHAPES, NAIL_LENGTHS, NAIL_DESIGNS, NAIL_FINISHES } from "../src/lib/nailRenderer.js";
 import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
 
@@ -113,6 +113,36 @@ const lookText = (l) => {
 };
 const ACCENT_LOOKS = joinAnd(NAIL_LOOKS.filter((l) => l.accent).map((l) => l.name.toLowerCase()));
 
+// Pale skin helpers for the "nail colors for pale skin" post: every shade must exist in src/lib/nailPalette.js.
+const shade = (name) => {
+  const c = NAIL_COLORS.find((x) => x.name === name);
+  if (!c) throw new Error(`Missing nail colour ${name}: update the pale skin post`);
+  return c;
+};
+const shadeTable = (rows) => `<div class="table-scroll"><table>
+<thead><tr><th scope="col">Shade</th><th scope="col">Group in the try-on</th><th scope="col">Why it works on pale skin</th></tr></thead>
+<tbody>
+${rows.map(([n, why]) => { const c = shade(n); return `<tr><td>${swatch(c.hex)}<strong>${esc(c.name)}</strong></td><td>${esc(c.group)}</td><td>${esc(why)}</td></tr>`; }).join("\n")}
+</tbody>
+</table></div>`;
+const PALE_SOFT_NOTES = {
+  "Ballet pink": "A sheer, cool pink that looks clean and close to the nail",
+  "Strawberry milk": "A milky pink with a little warmth, soft without looking washed out",
+  Lilac: "A pale purple that reads fresh on fair, rosy skin",
+};
+if (BY_DEPTH.fair.some((n) => !PALE_SOFT_NOTES[n]) || Object.keys(PALE_SOFT_NOTES).length !== BY_DEPTH.fair.length) {
+  throw new Error("Fair-skin shades in nailPalette.js changed: update PALE_SOFT_NOTES");
+}
+const PALE_SOFT = [...BY_DEPTH.fair.map((n) => [n, PALE_SOFT_NOTES[n]]), ["Milky white", "Softer than stark white, and the base of the milky French and glazed donut looks"], ["Rose", "A muted pink that adds a little colour without much contrast"]];
+const PALE_DEEP = [
+  ["Burgundy", "Deep wine red: high contrast on fair skin, and easy to wear in winter"],
+  ["Cherry mocha", "A brown-red that looks rich rather than harsh"],
+  ["Navy", "Softer than black, with the same crisp contrast"],
+  ["Plum", "A deep purple, especially good on cool, pink skin"],
+  ["Emerald", "A deep green that suits warm and olive-leaning fair skin"],
+  ["Black", "The strongest contrast; try it matte or on short nails first"],
+];
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -126,6 +156,269 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "nail-colors-for-pale-skin",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    title: "Best Nail Colors for Pale Skin: Soft, Deep and Red Picks",
+    seoTitle: "Best Nail Colors for Pale and Fair Skin, by Undertone",
+    description:
+      "Best nail colors for pale and fair skin: soft pinks, deep shades, the right red and nude for your undertone, and a free way to try them on your hand.",
+    ogTitle: "Best nail colors for pale skin: soft, deep and red picks",
+    lead:
+      "Pale skin makes some shades look clean and bright and others look flat. Very pale nudes and yellow-heavy shades can blend into fair skin, while soft pinks and deep, rich colours tend to stand out well. Here's what usually works on pale and fair skin, how your undertone changes the picks, how to choose a red and a nude, and how to see each shade on a photo of your own hand first.",
+    answer: `<p class="answer"><strong>The short answer:</strong> on pale skin, two kinds of shade usually look best. Soft, milky shades like ${joinAnd(PALE_SOFT.slice(0, 4).map(([n]) => n.toLowerCase()))} look clean without disappearing. Deep shades like ${joinAnd(PALE_DEEP.slice(0, 4).map(([n]) => n.toLowerCase()))} give a strong contrast that fair skin shows off well. Then let your undertone pick the details: blue-based shades for cool, pink skin and golden or orange-based ones for warm skin. These are rules of thumb, not rules. The free <a href="/nails/">nail try-on</a> reads your skin from a photo of your hand and shows shades on your own nails.</p>`,
+    toc: [
+      ["why", "Why pale skin changes how polish looks"],
+      ["soft", "Soft shades that suit pale skin"],
+      ["deep", "Deep shades for contrast"],
+      ["undertone", "Pale skin with warm, cool or neutral undertones"],
+      ["red", "The best red for pale skin"],
+      ["nude", "Nudes for pale skin"],
+      ["try", "Try the shades on your own hand"],
+    ],
+    body: () => `
+<h2 id="why">Why pale skin changes how polish looks</h2>
+<p>A nail colour always sits next to your skin, so how it looks depends on the contrast between the two. Fair skin is light, so deep shades stand out sharply and pale shades sit close to it. That's why the same beige can look polished on one hand and flat on another, and why a burgundy can look very bold on fair skin.</p>
+<p>Depth (how light or deep your skin is) is only half of it. Pale skin can still be warm, cool or neutral underneath. If you haven't worked out your undertone yet, our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> has three quick checks you can do with your hand.</p>
+
+<h2 id="soft">Soft shades that suit pale skin</h2>
+<p>Sheer and milky shades are the easiest everyday colours on fair skin. They give a clean, finished look and don't fight with redness or veins on the hand. These are the soft shades in the try-on's palette that work well:</p>
+${shadeTable(PALE_SOFT)}
+<p>For a finish, a jelly or pearl finish suits these shades well, because a little shine keeps them from looking chalky. Two popular looks in the try-on are built on them: strawberry milk (a jelly pink) and glazed donut (milky white with a pearl chrome).</p>
+
+<h2 id="deep">Deep shades for contrast</h2>
+<p>If you like a bolder manicure, pale skin is a good canvas for dark colours. The contrast makes the shape of each nail stand out, so neat, even nails matter more. These deep shades from the palette are good to try:</p>
+${shadeTable(PALE_DEEP)}
+<p>Very dark shades show chips and regrowth more on fair skin, so a short length and an oval, round or squoval shape are an easy place to start. Our guide to <a href="/blog/nail-shapes-for-your-hands/">nail shapes for your hands</a> helps with the shape.</p>
+
+<h2 id="undertone">Pale skin with warm, cool or neutral undertones</h2>
+<p>Within pale skin, undertone decides which version of a colour looks best. The try-on reads both from your photo, for example "cool undertone, fair", and its picks follow your undertone. These are its picks for each one:</p>
+<h3>Fair skin with a cool undertone</h3>
+<p>Pink, rosy or bluish fair skin, often skin that burns easily. Blue-based pinks, purples and blues usually suit it, and silver before gold.</p>
+${nailTable("cool")}
+<h3>Fair skin with a warm undertone</h3>
+<p>Fair skin with a golden or peachy cast, sometimes with freckles. Corals, peach and warm browns usually suit it, and gold before silver. Very yellow shades can make fair warm skin look sallow, so try butter yellow on a single nail first.</p>
+${nailTable("warm")}
+<h3>Fair skin with a neutral undertone</h3>
+<p>A mix of both, where gold and silver both look fine. Most shades on both lists work, and these sit in the middle:</p>
+${nailTable("neutral")}
+
+<h2 id="red">The best red for pale skin</h2>
+<p>Red is a classic on fair skin because the contrast is so strong. Pick the red by undertone:</p>
+<ul>
+<li>${swatch(shade("Cherry").hex)}<strong>Cool undertone:</strong> a blue-based red like cherry, or berry for something deeper.</li>
+<li>${swatch(shade("Brick").hex)}<strong>Warm undertone:</strong> an orange-based red like brick, or coral for a brighter, summery red.</li>
+<li>${swatch(shade("Classic red").hex)}<strong>Neutral undertone:</strong> a true classic red, which sits between the two.</li>
+</ul>
+<p>For a softer red that still reads as red, burgundy and cherry mocha both work on most fair skin. In the try-on, the classic red and cherry mocha looks are one tap each.</p>
+
+<h2 id="nude">Nudes for pale skin</h2>
+<p>Nudes are where pale skin needs the most care. A nude that matches fair skin exactly can make nails seem to disappear, and a nude with too much yellow can make the hand look tired. Many people find a nude that is a little pinker or peachier than their skin looks better than an exact match.</p>
+<p>The try-on's two lightest nudes are ${swatch(NUDES[0].hex)}${esc(NUDES[0].name)} and ${swatch(NUDES[1].hex)}${esc(NUDES[1].name)}. On fair skin, also try ballet pink and milky white as nudes: they give the same clean look with a little more contrast. If none is quite right, the try-on takes any custom colour.</p>
+
+<h2 id="try">Try the shades on your own hand</h2>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand in soft daylight, fingers a little apart, or use the live camera.</li>
+<li>Open the <strong>Colour</strong> tab. Your picks sit at the top, under "Picks for your skin", with the undertone and depth it read.</li>
+<li>Try one soft shade and one deep shade from this guide, each in two finishes, and save all four.</li>
+<li>Compare the saved looks side by side on your hand, then save the picture or send it to your nail tech.</li>
+</ol>
+<p>Indoor yellow light makes fair skin look warmer than it is, and that changes both the skin reading and how shades look. Daylight near a window gives the most honest preview. It all runs in your browser, so your photo isn't uploaded anywhere.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> every shade named here is one of the colours in the nail try-on, and the undertone tables use the same picks it shows under "Picks for your skin". The soft and deep shade choices for pale skin are our own suggestions based on common salon advice, not rules, and light can change how any colour looks on your hand.</p>`,
+    cta: {
+      h: "See these shades on your own nails",
+      p: "Upload a photo of your hand or use the live camera. Free, no sign-up, and your photo never leaves your device.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What nail color looks best on pale skin?",
+        a: "Soft, milky shades like ballet pink, strawberry milk and milky white, and deep shades like burgundy, navy and plum usually look best on pale skin. Choose the exact shade by undertone: blue-based for cool skin, golden or orange-based for warm skin.",
+      },
+      {
+        q: "What color red looks best on fair skin?",
+        a: "A blue-based red like cherry suits fair skin with a cool undertone, an orange-based red like brick suits a warm undertone, and a true classic red suits a neutral undertone. Burgundy is a softer red that works on most fair skin.",
+      },
+      {
+        q: "Do nude nails suit pale skin?",
+        a: "Yes, but an exact skin-colour match can make nails look like they disappear. A nude that is slightly pinker or peachier than your skin, or a milky white, usually looks cleaner on fair skin.",
+      },
+      {
+        q: "Are dark nail colors good for pale skin?",
+        a: "Yes. Deep shades like burgundy, navy, plum, emerald and black give a strong contrast on pale skin. They show chips more, so short, neat nails are an easy way to start.",
+      },
+      {
+        q: "How can I see which nail colors suit my pale skin?",
+        a: "Use the free nail try-on on lashtryon.com. It reads your undertone and skin depth from a photo of your hand, suggests shades, and shows any colour on your own nails so you can compare them side by side.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try colors on your hand"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
+      ["/blog/try-nail-designs-on-your-hand/", "How to try nail designs on your hand online"],
+    ],
+  },
+  {
+    slug: "doll-eye-lash-map",
+    published: "2026-12-28",
+    updated: "2026-12-28",
+    title: "Doll Eye Lash Map: Lengths in mm, Open Eye Version and Who It Suits",
+    seoTitle: "Doll Eye Lash Map in mm: Lengths, Curl and Open Eye Version",
+    description:
+      "A doll eye lash map in mm, point by point: why the longest lash sits over the pupil, the softer open eye map, doll eye vs cat eye, and which eye shapes it suits.",
+    ogTitle: "Doll eye lash map: lengths in mm, open eye version and who it suits",
+    lead:
+      "A doll eye set makes the eye look rounder and more awake, and it all comes down to where the longest lashes sit: right over the pupil. Here's a doll eye lash map in millimetres, the softer open eye map, how it compares with a cat eye, which eye shapes it suits, and how to see it on your own eyes before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> a doll eye lash map is longest at the pupil and shorter towards both corners. A good starting point, and the one the Doll Eye style in <a href="/">Lash Try-On</a> uses, is <span class="code">${esc(style("doll-eye").map.join("-"))} mm</span> in a ${esc(style("doll-eye").curl)} curl, 0.15 mm classic lashes. For a softer, more everyday version, the open eye map is <span class="code">${esc(style("open-eye").map.join("-"))} mm</span> in a C curl. Both suit downturned eyes well, and with an L or M curl they work on hooded eyes and monolids too.</p>`,
+    toc: [
+      ["what", "What makes a lash map a doll eye"],
+      ["map", "A starting doll eye lash map in mm"],
+      ["open", "Doll eye vs open eye"],
+      ["cat", "Doll eye or cat eye?"],
+      ["shapes", "Which eye shapes suit a doll eye"],
+      ["types", "Classic, hybrid, volume and clusters"],
+      ["try", "Try a doll eye map on your own eyes"],
+      ["artist", "What to agree with your lash artist"],
+    ],
+    body: () => {
+      const d = style("doll-eye");
+      const o = style("open-eye");
+      const points = ["Inner corner", "Iris start", "Pupil", "Iris end", "Outer corner"];
+      const notes = [
+        "Short, so the inner corner stays light and comfortable",
+        "Starts to build towards the centre",
+        "Longest point: this height is what makes the eye look round and open",
+        "Steps back down, so the length stays in the middle",
+        "Shorter again, so nothing pulls the eye outwards or down",
+      ];
+      const peak = Math.max(...d.map);
+      return `
+<h2 id="what">What makes a lash map a doll eye</h2>
+<p>A lash map gives one length at each of five points along your eye: the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner. In a doll eye map the numbers rise to the pupil and then fall again, so the longest lashes sit in the middle of the eye.</p>
+<p>Length in the middle adds height where the eye is already tallest. That's what gives the wide, round, wide-awake look people call doll eyes. In the try-on, the Doll Eye style also tips its lashes very slightly towards the inner side, so they stand up over the centre instead of sweeping out.</p>
+
+<h2 id="map">A starting doll eye lash map in mm</h2>
+<p>This is the map behind the Doll Eye style in the try-on. Its spec card reads <span class="code">${esc(spec("doll-eye"))}</span>.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Point on the eye</th><th scope="col">Length</th><th scope="col">Why</th></tr></thead>
+<tbody>
+${d.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td><td>${notes[i]}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>The clear peak of ${peak} mm at the pupil, 2 mm longer than the points on either side, is what makes it read as a doll eye. The ${esc(d.curl)} curl, a little stronger than C, lifts the centre lashes so the eye looks more open from the front. These are starting lengths, not rules. Your lash artist will fit them to the length and strength of your own lashes.</p>
+<p>Find the pupil with your eyes open and looking straight ahead. If the peak is placed with the eyes closed, it often lands too far in or out, and the set looks lopsided once you open your eyes.</p>
+
+<h2 id="open">Doll eye vs open eye</h2>
+<p>An open eye map follows the same idea, longest in the middle, but every step is gentler. It's the version to choose if a full doll eye feels too dramatic for every day.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Style</th><th scope="col">What it looks like</th><th scope="col">Spec card</th></tr></thead>
+<tbody>
+<tr><td><strong>Doll Eye</strong></td><td>${esc(d.blurb)}</td><td><span class="code">${esc(spec("doll-eye"))}</span></td></tr>
+<tr><td><strong>Open Eye</strong></td><td>${esc(o.blurb)}</td><td><span class="code">${esc(spec("open-eye"))}</span></td></tr>
+<tr><td><strong>Natural</strong></td><td>${esc(style("natural").blurb)}</td><td><span class="code">${esc(spec("natural"))}</span></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Open eye</strong> peaks at ${Math.max(...o.map)} mm instead of ${peak} mm, starts at ${o.map[0]} mm at the inner corner, and drops to ${o.map[4]} mm at the outer corner. It uses a C curl, so the lift is softer.</li>
+<li><strong>Doll eye</strong> has the taller peak and the stronger ${esc(d.curl)} curl, so the round, wide-eyed effect is easier to see, especially in photos.</li>
+<li><strong>Natural</strong> is longest where the iris ends rather than at the pupil, so it barely changes the shape of the eye. It's a good comparison if you want to see how much a doll eye is doing.</li>
+</ul>
+
+<h2 id="cat">Doll eye or cat eye?</h2>
+<p>These two are opposites. A doll eye puts the length in the middle, so the eye looks rounder and taller. A <a href="/blog/cat-eye-lash-map/">cat eye</a> puts it at the outer corner, ${esc(style("cat-eye").map.join("-"))} mm, so the eye looks longer and lifted at the side, a bit like winged eyeliner.</p>
+<ul>
+<li><strong>Choose a doll eye</strong> if your eyes turn down at the outer corner, if you have hooded lids, or if you simply want a brighter, more open look.</li>
+<li><strong>Choose a cat eye</strong> if your eyes are round and you'd like them to look longer, or if you love a flicked, lifted corner.</li>
+<li><strong>Not sure?</strong> Try both on the same selfie. The difference is easy to see side by side, and it often settles the question in a few seconds.</li>
+</ul>
+
+<h2 id="shapes">Which eye shapes suit a doll eye</h2>
+<p>These match the starting points in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide:</p>
+<ul>
+<li><strong>Downturned eyes:</strong> one of the best picks. Length in the middle lifts the eye, and the short outer corner doesn't drag it further down. See the <a href="/lash-map-for-downturned-eyes/">lash map for downturned eyes</a>.</li>
+<li><strong>Hooded eyes:</strong> a good choice, because the longest lashes sit in the centre, where the fold of the lid hides them least. Ask for an L or M curl so they clear the fold. The open eye map is the safest place to start. See the <a href="/lash-map-for-hooded-eyes/">lash map for hooded eyes</a>.</li>
+<li><strong>Monolid eyes:</strong> the curl matters more than the map. With an L or M curl, a doll eye gives the most lift at the centre. With a C curl, the lashes can look straight or point down. See the <a href="/lash-map-for-monolid-eyes/">lash map for monolid eyes</a>.</li>
+<li><strong>Upturned eyes:</strong> a doll eye balances the natural lift at the outer corner with height in the middle.</li>
+<li><strong>Almond eyes:</strong> it works, it just changes the look. A doll eye makes almond eyes rounder and more open, while a cat eye stretches them. See the <a href="/lash-map-for-almond-eyes/">lash map for almond eyes</a>.</li>
+<li><strong>Round eyes:</strong> go carefully. Adding height where the eye is already tallest can look surprised rather than lifted. If you love the doll look, drop the pupil by 1 mm and ask for a C curl, or try a squirrel or cat eye map instead. See the <a href="/lash-map-for-round-eyes/">lash map for round eyes</a>.</li>
+</ul>
+<p>Wide-set eyes also tend to suit a doll or open eye, because the length pulls attention to the centre. For close-set eyes, a map with more length towards the outer corner usually balances them better. Not sure which shape you have? When you add a selfie, Lash Try-On reads your eye shape and suggests styles to start with.</p>
+
+<h2 id="types">Classic, hybrid, volume and clusters</h2>
+<p>"Doll eye" describes where the length goes, not how many lashes are in each fan, so you can have it in any lash type:</p>
+<ul>
+<li><strong>Classic doll eye:</strong> one extension on each natural lash. This is how the Doll Eye style starts in the try-on, at 0.15 mm.</li>
+<li><strong>Volume doll eye:</strong> open the lash map editor on Doll Eye and change the type to 3D or 5D. The try-on switches to a finer lash that's safe for that fan size, 0.10 mm for 3D and 0.07 mm for 5D, and keeps the same doll eye lengths.</li>
+<li><strong>Hybrid doll eye:</strong> start from the Hybrid style, a mix of classic lashes and light 3D fans, and set the lengths to ${esc(d.map.join("-"))} mm in the lash map editor. Our <a href="/blog/hybrid-lash-map/">hybrid lash map</a> post explains the mix.</li>
+<li><strong>DIY clusters:</strong> the same idea works with five clusters per eye. Put the longest cluster above the pupil, step down on both sides, and use the nearest lengths in your kit. The try-on draws salon-style extensions rather than clusters, but the map itself carries over.</li>
+</ul>
+<p>For what 2D, 3D and 5D mean, see <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.</p>
+
+<h2 id="try">Try a doll eye map on your own eyes</h2>
+<ol class="steps">
+<li><strong>Add a selfie.</strong> Face the camera straight on, eyes open, in soft daylight. The try-on sizes the lashes in millimetres from your iris.</li>
+<li><strong>Pick Doll Eye</strong> from the lash menu. The lengths are drawn along your own lash line.</li>
+<li><strong>Compare it.</strong> Use <strong>See all styles</strong> to put Doll Eye next to Open Eye, Natural and Cat Eye on your eyes.</li>
+<li><strong>Change the map.</strong> Open the lash map editor and make any of the five points longer or shorter, 1 mm at a time. Taking 1 mm off the pupil gives a softer doll eye.</li>
+<li><strong>Try another curl.</strong> Switch to D for even more lift, back to C for a softer look, or to L or M for hooded eyes and monolids.</li>
+<li><strong>Save image.</strong> It saves your photo with the lash map, curl and thickness printed underneath, ready to show your lash artist.</li>
+</ol>
+
+<h2 id="artist">What to agree with your lash artist</h2>
+<p>A saved look gives your artist the exact map. Also tell them how round you want the eye to look, and whether you'd like a full doll eye or the softer open eye. If your natural lashes are short or fine, they may suggest a shorter peak so the set stays healthy.</p>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Your doll eye set, in one note</h2>
+<ul class="check">
+<li>The lash map in mm, from your saved look</li>
+<li>How bold: open eye for soft, doll eye for a rounder look</li>
+<li>Lash type: classic, hybrid or volume</li>
+<li>Curl and thickness from the spec card</li>
+</ul>
+</section>`;
+    },
+    cta: {
+      h: "See a doll eye on your selfie",
+      p: `Try Doll Eye, Open Eye and the other ${LASH_STYLES.length - 2} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Try doll eye lashes",
+      style: "doll-eye",
+    },
+    faqs: [
+      {
+        q: "What is a doll eye lash map?",
+        a: `A doll eye lash map is longest at the pupil and shorter towards both corners, so the eye looks rounder and more open. A common starting point is ${style("doll-eye").map.join("-")} mm in a ${style("doll-eye").curl} curl.`,
+      },
+      {
+        q: "What lengths are used for doll eye lashes?",
+        a: `Often around ${style("doll-eye").map[0]} mm at the inner corner, ${style("doll-eye").map[2]} mm at the pupil and ${style("doll-eye").map[4]} mm at the outer corner. Your lash artist will adjust the lengths to what your natural lashes can hold.`,
+      },
+      {
+        q: "What's the difference between doll eye and open eye lashes?",
+        a: `Both are longest in the middle. An open eye map is gentler: ${style("open-eye").map.join("-")} mm in a C curl, against ${style("doll-eye").map.join("-")} mm in a ${style("doll-eye").curl} curl for a doll eye. Open eye suits everyday wear; doll eye gives a rounder, more dramatic look.`,
+      },
+      {
+        q: "Should I get doll eye or cat eye lashes?",
+        a: "A doll eye puts the length in the middle and makes the eye look rounder. A cat eye puts it at the outer corner and makes the eye look longer. Doll eye usually suits downturned and hooded eyes better; cat eye suits round eyes that you'd like to look longer.",
+      },
+      {
+        q: "Is a doll eye good for hooded eyes?",
+        a: "Usually yes, because the longest lashes sit in the centre, where the fold hides them least. Ask for an L or M curl so the lashes lift clear of the fold. An open eye map is a softer place to start.",
+      },
+      {
+        q: "Can I try a doll eye lash map on my own eyes?",
+        a: "Yes. Lash Try-On has Doll Eye and Open Eye styles you can try on your own selfie for free, change in millimetres and save for your lash artist.",
+      },
+    ],
+    related: [
+      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/blog/cat-eye-lash-map/", "Cat eye lash map: lengths, curl and who it suits"],
+      ["/lash-map-for-downturned-eyes/", "Lash map for downturned eyes"],
+      ["/lash-extension-styles/", `All ${LASH_STYLES.length} lash extension styles`],
+    ],
+  },
   {
     slug: "try-nail-designs-on-your-hand",
     published: "2026-12-24",
@@ -500,7 +793,7 @@ ${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><
     body: () => `
 <h2 id="tone">Skin tone and undertone are different things</h2>
 <p>Skin tone, or depth, is how light or deep your skin is: fair, medium or deep. Undertone is the colour under the surface: warm (golden, peachy or yellow), cool (pink, red or bluish) or neutral (a mix of both). Two people with the same depth can have different undertones.</p>
-<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin.</p>
+<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin. If your skin is fair, see our guide to the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a>.</p>
 
 <h2 id="find">How to find your undertone from your hand</h2>
 <p>Three quick checks, all in daylight:</p>
@@ -576,7 +869,7 @@ ${nailTable("neutral")}
     related: [
       ["/nails/", "Virtual nail try-on: try colors and designs on your hand"],
       ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
-      ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
+      ["/blog/nail-colors-for-pale-skin/", "Best nail colors for pale skin"],
       ["/about/", "About Lash Try-On"],
     ],
   },
@@ -782,7 +1075,7 @@ ${c.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
 <ul>
 <li><strong>Squirrel</strong> is the softer option. It peaks where the iris ends and then drops back at the outer corner, so you get lift without a long, swept corner.</li>
 <li><strong>Fox Eye</strong> is the bolder one. The outer corner goes to 14 mm and the lashes sweep further outwards, for a snatched look.</li>
-<li><strong>Doll Eye</strong> is longest at the pupil instead. If you're torn between a cat eye and a doll eye, try both on your selfie: one stretches the eye outwards, the other makes it look rounder and more open.</li>
+<li><strong>Doll Eye</strong> is longest at the pupil instead (see our <a href="/blog/doll-eye-lash-map/">doll eye lash map</a>). If you're torn between a cat eye and a doll eye, try both on your selfie: one stretches the eye outwards, the other makes it look rounder and more open.</li>
 </ul>
 
 <h2 id="shapes">Which eye shapes suit a cat eye</h2>
