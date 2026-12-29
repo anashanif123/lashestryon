@@ -625,7 +625,7 @@ ${NAIL_LOOKS.map((l) => `<li>${swatch(l.look.color)}<strong>${esc(l.name)}:</str
       },
     ],
     related: [
-      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to preview lash extensions realistically"],
+      ["/blog/eyelash-extension-simulator/", "Eyelash salon simulator: be the lash artist on your own selfie"],
       ["/lash-extension-styles/", "All 13 lash extension styles, with maps in mm"],
       ["/blog/how-to-try-on-lash-extensions-online/", "How to try on lash extensions online"],
       ["/lash-try-on-for-salons/", "Lash try-on for lash salons"],
@@ -1419,7 +1419,7 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       },
     ],
     related: [
-      ["/blog/eyelash-extension-simulator/", "Eyelash simulator: how to tell if it's realistic"],
+      ["/blog/eyelash-extension-simulator/", "Eyelash salon simulator: be the lash artist on your selfie"],
       ["/blog/wispy-lash-map/", "Wispy lash map: lengths and spikes in mm"],
       ["/lash-map-guide/", "Lash maps by eye shape, in mm"],
       ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
@@ -1429,16 +1429,17 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
   {
     slug: "eyelash-extension-simulator",
     published: "2026-12-15",
-    updated: "2026-12-15",
-    title: "Eyelash Simulator: How to Preview Lash Extensions Realistically",
-    seoTitle: "Eyelash Simulator: See Lash Extensions on You, in Real mm",
+    updated: "2026-12-29",
+    title: "Eyelash Salon Simulator: Be the Lash Artist on Your Own Selfie",
+    seoTitle: "Eyelash Salon Simulator: Be the Lash Artist on Your Selfie",
     description:
-      "What an eyelash simulator is, the three kinds you'll find, and five checks that show whether the lashes you see match what a lash artist can do.",
-    ogTitle: "Eyelash simulator: how to preview lash extensions realistically",
+      "A free, real-life eyelash salon simulator: pick the set, map lengths in mm, choose curl and thickness, and see the lashes on your own selfie.",
+    ogTitle: "Eyelash salon simulator: be the lash artist on your own selfie",
     lead:
-      "An eyelash simulator shows lash extensions on a photo of your face. Some are quick filters, some are AI images, and some measure your eyes and build the set the way a lash artist would. Here's how to tell them apart, and how to check that what you see is something you can actually book.",
-    answer: `<p class="answer"><strong>The short answer:</strong> an eyelash simulator is a tool that draws lash extensions onto your own photo so you can preview a style before you book. The realistic ones size the lashes in millimetres to your eye, place them at the five mapping points lash artists use, and only offer curl and thickness combinations a real set can have. <a href="/">Lash Try-On</a> is a free eyelash simulator that works this way in your browser.</p>`,
+      "An eyelash salon simulator lets you play the lash artist: you choose the set, map the lengths, pick the curl and thickness, and see the finished lashes. Most lash salon games do that on a cartoon face. Here you do it on your own selfie, with the same measurements a real lash artist uses, and below are the checks that show whether any eyelash simulator is realistic.",
+    answer: `<p class="answer"><strong>The short answer:</strong> an eyelash salon simulator, or eyelash simulator, is a tool that draws lash extensions onto a face so you can try a set the way a lash artist would build it. On your own photo, it also shows how a style looks on you before you book. The realistic ones size the lashes in millimetres to your eye, place them at the five mapping points lash artists use, and only offer curl and thickness combinations a real set can have. <a href="/">Lash Try-On</a> is a free eyelash simulator that works this way in your browser.</p>`,
     toc: [
+      ["salon", "Play a lash salon on your own photo"],
       ["what", "What an eyelash simulator does"],
       ["kinds", "The three kinds of lash simulator"],
       ["checks", "Five checks for a realistic simulator"],
@@ -1447,6 +1448,18 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
       ["limits", "What no simulator can show"],
     ],
     body: () => `
+<h2 id="salon">Play a lash salon on your own photo</h2>
+<p>In a lash salon game you get a client, choose the lashes and apply them. <a href="/">Lash Try-On</a> follows the same steps a real lash appointment does, and the client is you:</p>
+<ol class="steps">
+<li><strong>The client sits down.</strong> Upload a selfie or use your camera. The simulator finds your eyes and measures them from your iris.</li>
+<li><strong>The consultation.</strong> Look at the styles suggested for your eye shape, or tap See every style on you to compare all ${LASH_STYLES.length} side by side, from Natural to Mega Volume.</li>
+<li><strong>Choose the set.</strong> Pick classic, hybrid or volume, and a shape such as cat eye, doll eye, wispy or squirrel.</li>
+<li><strong>Map the lashes.</strong> Change the length at the five points artists use: inner corner, iris start, pupil, iris end and outer corner. A 10 mm lash is drawn at 10 mm on your eye.</li>
+<li><strong>Curl and thickness.</strong> Switch between J, B, C, CC, D, L and M curls and the thicknesses a real lash line can hold, and watch the set change.</li>
+<li><strong>The finished look.</strong> Save the image with its spec card, which lists the lash map, curl, thickness and type, ready to show a real lash artist.</li>
+</ol>
+<p>It's free, needs no app or sign-up, and your photo stays on your phone. If you came here for a lash salon game from an app store, this is the real-life version: the sets you build here are ones you can actually book.</p>
+
 <h2 id="what">What an eyelash simulator does</h2>
 <p>An eyelash simulator, or lash extension simulator, takes a photo of your face and adds lash extensions to it. You pick a style such as natural, cat eye or volume and see it on your own eyes instead of on a model's.</p>
 <p>The aim is simple: a set of extensions stays on for weeks, so it's worth seeing a style on yourself before an artist spends a couple of hours applying it. How useful the preview is depends on how the simulator builds the lashes.</p>
@@ -1489,11 +1502,19 @@ ${w.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
 <h2 id="limits">What no simulator can show</h2>
 <p>A simulator shows a style on a photo. It can't feel how strong your natural lashes are or how many there are, and those decide what your lashes can safely carry. Your lash artist may adjust the length or thickness at the appointment. That's normal, and a saved look with its lash map makes the adjustment easy to talk about.</p>`,
     cta: {
-      h: "Try a free eyelash simulator",
+      h: "Open the free eyelash salon simulator",
       p: `See ${LASH_STYLES.length} lash styles on your own selfie, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
       btn: "Open the lash simulator",
     },
     faqs: [
+      {
+        q: "What is an eyelash salon simulator?",
+        a: "An eyelash salon simulator lets you play the lash artist: choose a lash set, map the lengths, pick the curl and thickness and see the result. Lash Try-On does this for free on your own selfie, using real lash maps in millimetres.",
+      },
+      {
+        q: "Is this a lash salon game?",
+        a: "No. Lash salon games use cartoon faces. Lash Try-On is a real-life simulator: you build the set on your own photo with the measurements lash artists use, so you can book the look you made.",
+      },
       {
         q: "What is an eyelash simulator?",
         a: "An eyelash simulator is a tool that adds lash extensions to a photo of your face, so you can preview styles such as natural, cat eye or volume on your own eyes before you book.",

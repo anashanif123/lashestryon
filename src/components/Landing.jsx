@@ -173,7 +173,7 @@ export default function Landing({ styles, salonName, notice, onUpload, onCamera,
             </span>
           </h1>
           <p className="nx-lead">
-            A free virtual lash try-on: try {styles.length} lash extension styles on your own selfie, in real
+            A free virtual lash try-on and eyelash simulator: try {styles.length} lash extension styles on your own selfie, in real
             millimetres, then take the look to {mainSite ? "your lash artist" : salonName}.
           </p>
           <div className="nx-cta">

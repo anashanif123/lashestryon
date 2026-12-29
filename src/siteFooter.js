@@ -15,7 +15,7 @@ const COLUMNS = [
       ["/lash-map-guide/", "Lash maps by eye shape"],
       ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume"],
       ["/blog/how-to-try-on-lash-extensions-online/", "Try on lashes online"],
-      ["/blog/eyelash-extension-simulator/", "Eyelash simulator guide"],
+      ["/blog/eyelash-extension-simulator/", "Eyelash salon simulator"],
     ],
   ],
   [

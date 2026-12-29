@@ -190,7 +190,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Lash try-on for salons](${SITE}/lash-try-on-for-salons/): what a salon's own version includes and how clients use it
 - [Best virtual lash try-on apps and websites, compared](${SITE}/blog/best-virtual-lash-try-on/): Lash Try-On, LightX, LashMuse, Lash Create and Perfect Corp compared on price, app or browser, lash maps in mm and photo privacy
 - [How to try on lash extensions online](${SITE}/blog/how-to-try-on-lash-extensions-online/): a step-by-step guide to previewing lash styles on your selfie before you book
-- [Eyelash simulator: how to preview lash extensions realistically](${SITE}/blog/eyelash-extension-simulator/): the kinds of eyelash simulator and five checks for a realistic one
+- [Eyelash salon simulator](${SITE}/blog/eyelash-extension-simulator/): play the lash artist on your own selfie (set, lash map in mm, curl, thickness), the kinds of eyelash simulator and five checks for a realistic one
 - [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 - [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 - [Doll eye lash map](${SITE}/blog/doll-eye-lash-map/): a doll eye lash map in mm, the softer open eye map, doll eye vs cat eye, and which eye shapes it suits
