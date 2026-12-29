@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LASH_STYLES, specText } from "../src/lib/lashStyles.js";
+import { LASH_STYLES, CURLS, curlTurns, specText } from "../src/lib/lashStyles.js";
 import { NAIL_COLORS, NAIL_LOOKS, BY_UNDERTONE, BY_DEPTH, colorsForSkin, colorName } from "../src/lib/nailPalette.js";
 import { NAIL_SHAPES, NAIL_LENGTHS, NAIL_DESIGNS, NAIL_FINISHES } from "../src/lib/nailRenderer.js";
 import { SITE_CSS, RAMPIFY_TAG, siteHeader, siteFooter, AUTHOR, PUBLISHER, byline, howMade } from "./site-chrome.mjs";
@@ -143,6 +143,30 @@ const PALE_DEEP = [
   ["Black", "The strongest contrast; try it matte or on short nails first"],
 ];
 
+// Curl helpers for the "C curl vs D curl" post: angles and shapes come from CURLS and curlTurns in
+// src/lib/lashStyles.js, the same ones the try-on uses to draw lashes on the photo.
+const CURL_LEN = 11;
+const curlShape = (id) => {
+  if (!CURLS[id]) throw new Error(`Unknown curl ${id}`);
+  const turns = curlTurns(id, 28);
+  const seg = CURL_LEN / turns.length;
+  const pts = [[0, 0]];
+  for (const a of turns) {
+    const [x, y] = pts.at(-1);
+    pts.push([x + Math.cos(a) * seg, y + Math.sin(a) * seg]);
+  }
+  const [rx, ry] = pts.at(-1);
+  return { pts, reach: rx.toFixed(1), lift: ry.toFixed(1) };
+};
+const curlFigure = (id) => {
+  const { pts } = curlShape(id);
+  const s = 15; // px per mm
+  const ox = 34;
+  const oy = 160;
+  const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${(ox + x * s).toFixed(1)} ${(oy - y * s).toFixed(1)}`).join("");
+  return `<figure class="map-card"><svg viewBox="0 0 220 190" role="img" aria-label="${esc(CURLS[id].label)} curl from the side: an ${CURL_LEN} mm lash bending about ${CURLS[id].angle} degrees"><path d="M${ox - 16} ${oy + 10}Q${ox} ${oy + 6} ${ox} ${oy}" class="lid"/><path d="${d}" class="lash" fill="none"/><text x="${ox}" y="${oy + 24}" class="end">lash line</text></svg><figcaption><strong>${esc(CURLS[id].label)} curl</strong><span class="spec">About ${CURLS[id].angle}° · ${CURL_LEN} mm</span><span class="blurb">${esc(CURLS[id].note)}</span></figcaption></figure>`;
+};
+
 const extraCss = `.steps{padding-left:1.3em}.steps>li{margin:0 0 10px}.answer{font-size:1.06rem;margin:0}.answer strong{color:var(--ink)}
 .toc{font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow-sm)}.toc strong{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.toc ol{margin:6px 0 0;padding-left:1.3em}.toc li{margin:3px 0}
 article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{margin-top:0}
@@ -156,6 +180,146 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "c-curl-vs-d-curl-lashes",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    title: "C Curl vs D Curl Lashes: The Difference, Side by Side, and Which to Choose",
+    seoTitle: "C Curl vs D Curl Lashes: Difference and Which to Choose",
+    description:
+      "C curl vs D curl lash extensions: how much each one lifts, why D looks shorter, which suits your eye shape, natural lashes and glasses, and where CC, L and M fit.",
+    ogTitle: "C curl vs D curl lashes: the difference and which to choose",
+    lead:
+      "C and D are the two curls most people choose between when they book lash extensions. The letters describe how far the lash bends from its base to its tip. Here's what that looks like, how it changes the length you see, which one suits your eyes, and how to try both on your own selfie before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> a C curl is an even, natural-looking curve, about ${CURLS.C.angle}° from base to tip in <a href="/">Lash Try-On</a>. A D curl bends further, about ${CURLS.D.angle}°, so it lifts the lashes higher and makes the eye look more open, but the same length looks a little shorter. Choose C for an everyday, natural look and on round or almond eyes. Choose D, or CC in between, for more lift, on downturned eyes or if your own lashes are straight. For hooded eyes and monolids, an L or M curl usually works better than either.</p>`,
+    toc: [
+      ["what", "What C and D actually mean"],
+      ["side", "C curl vs D curl, side by side"],
+      ["length", "Why a D curl looks shorter"],
+      ["choose", "Which curl suits you"],
+      ["others", "Where CC, J, B, L and M fit"],
+      ["mix", "Mixing C and D in one set"],
+      ["try", "Try C and D on your own eyes"],
+    ],
+    body: () => {
+      const ids = Object.keys(CURLS);
+      const usedBy = (id) => LASH_STYLES.filter((s) => s.curl === id).map((s) => s.name);
+      const c = curlShape("C");
+      const d = curlShape("D");
+      return `
+<h2 id="what">What C and D actually mean</h2>
+<p>Lash suppliers name their curls with letters, roughly by how much the lash bends: J is the straightest, then B, C, CC and D. L and M are a different shape, with a flat base and then a lift. The letter only tells you the curl. Length, thickness and lash type are chosen separately, so a C curl can be a short classic lash or a long volume fan.</p>
+<p>Brands don't all bend their lashes the same way, so one brand's D can be close to another's CC. The angles below are the ones the try-on uses to draw each curl. They follow common supplier charts, and they're a fair guide to how the curls compare, but ask your lash artist which brand they use if you want to match a look exactly.</p>
+
+<h2 id="side">C curl vs D curl, side by side</h2>
+<p>Here's the same 11 mm lash in each curl, seen from the side, drawn with the same curve maths the try-on uses on your photo.</p>
+<div class="maps">${curlFigure("C")}${curlFigure("D")}</div>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">C curl</th><th scope="col">D curl</th></tr></thead>
+<tbody>
+<tr><td><strong>Shape</strong></td><td>${esc(CURLS.C.note)}</td><td>${esc(CURLS.D.note)}</td></tr>
+<tr><td><strong>Bend, base to tip</strong></td><td>About ${CURLS.C.angle}°</td><td>About ${CURLS.D.angle}°</td></tr>
+<tr><td><strong>Looks</strong></td><td>Natural, like well-curled mascara lashes</td><td>Lifted and wide awake, more dramatic</td></tr>
+<tr><td><strong>Best for</strong></td><td>Everyday sets, round and almond eyes, lashes with some natural curl</td><td>Downturned eyes, straight natural lashes, volume and dramatic sets</td></tr>
+<tr><td><strong>Go easy if</strong></td><td>Your lashes point down or your lids are hooded: C can look straight</td><td>Your eyes are round or your lashes already curl a lot: D can look too wide</td></tr>
+<tr><td><strong>Styles in the try-on</strong></td><td>${esc(joinAnd(usedBy("C")))}</td><td>${esc(joinAnd(usedBy("D")))}</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="length">Why a D curl looks shorter</h2>
+<p>The more a lash bends, the more of its length goes up instead of out. In the try-on's drawing, an 11 mm C curl reaches about ${c.reach} mm out from the lash line and lifts about ${c.lift} mm. The same 11 mm in a D curl reaches about ${d.reach} mm and lifts about ${d.lift} mm. From the front the lashes look lifted. From the side they look a little shorter.</p>
+<p>That's why many lash artists go up about half a millimetre to a millimetre when a client moves from C to D and wants the same length. Your artist will decide that from your natural lashes, because a longer lash is also a heavier one.</p>
+
+<h2 id="choose">Which curl suits you</h2>
+<p>These match the curls in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide:</p>
+<ul>
+<li><strong>Almond eyes:</strong> C or CC. Almond eyes suit most maps, so the curl is about how much lift you like. See the <a href="/lash-map-for-almond-eyes/">lash map for almond eyes</a>.</li>
+<li><strong>Round eyes:</strong> usually C. A D curl points the lashes up where the eye is already tall and can make round eyes look rounder. See the <a href="/lash-map-for-round-eyes/">lash map for round eyes</a>.</li>
+<li><strong>Downturned eyes:</strong> CC or D. The extra lift in the middle helps the eye look less tired. See the <a href="/lash-map-for-downturned-eyes/">lash map for downturned eyes</a>.</li>
+<li><strong>Upturned eyes:</strong> C or CC, because the eye already has its own lift.</li>
+<li><strong>Hooded eyes:</strong> neither C nor D is the best start. A C curl begins bending at once and often hides under the fold. An L or M curl carries the lash out from under the fold first. If your lid is only partly hooded, CC or D may be enough. See the <a href="/lash-map-for-hooded-eyes/">lash map for hooded eyes</a>.</li>
+<li><strong>Monolid eyes:</strong> L or M usually lift best, because the lashes often grow straight or slightly down. See the <a href="/lash-map-for-monolid-eyes/">lash map for monolid eyes</a>.</li>
+</ul>
+<p>Your natural lashes matter too:</p>
+<ul>
+<li><strong>Straight lashes:</strong> a D curl gives the lift they don't have on their own. A C curl can look flat on them.</li>
+<li><strong>Lashes that already curl:</strong> a C curl usually looks most natural. A D curl on top of a strong natural curl can look very wide.</li>
+<li><strong>You wear glasses:</strong> a stronger curl keeps long lashes from touching the lenses, so D is often the more comfortable pick.</li>
+<li><strong>Retention:</strong> the extension holds on along its flat base. A strongly curled lash has less straight base to hold on with, so on very straight natural lashes some artists pick CC over D to balance lift and how long the set lasts.</li>
+</ul>
+
+<h2 id="others">Where CC, J, B, L and M fit</h2>
+<p>The try-on has all ${ids.length} curls in the lash map editor. Here's what each one does:</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Curl</th><th scope="col">Bend</th><th scope="col">What it looks like</th></tr></thead>
+<tbody>
+${ids.map((id) => `<tr><td><strong>${esc(CURLS[id].label)}</strong></td><td>About ${CURLS[id].angle}°</td><td>${esc(CURLS[id].note)}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p><strong>CC</strong> is the in-between curl for anyone stuck choosing between C and D: more lift than C without the full drama of D. The try-on's ${esc(joinAnd(usedBy("CC")))} styles use it. <strong>J and B</strong> are for a barely-there look, close to your own lashes. <strong>L and M</strong> look different from the side: a flat base, then the lift, which is why they work on hooded eyes and monolids.</p>
+
+<h2 id="mix">Mixing C and D in one set</h2>
+<p>Lash artists often mix curls in one set. A common way is C at the inner corner, where a strong curl can poke or look odd, and D across the middle and outer part of the eye for lift. In a <a href="/blog/doll-eye-lash-map/">doll eye</a>, the stronger curl sits over the pupil to make the eye look rounder. In a <a href="/blog/cat-eye-lash-map/">cat eye</a>, a softer curl at the outer corner keeps the wing swept out instead of pointing up.</p>
+<p>The try-on draws one curl for the whole set, so use it to pick the main curl, then ask your artist about a mix.</p>
+
+<h2 id="try">Try C and D on your own eyes</h2>
+<ol class="steps">
+<li><strong>Add a selfie.</strong> Face the camera straight on, eyes open, in soft daylight. The try-on sizes the lashes in millimetres from your iris.</li>
+<li><strong>Pick a style</strong> from the lash menu, for example Natural, which starts in a C curl.</li>
+<li><strong>Open the lash map editor</strong> and tap <strong>C</strong>, then <strong>D</strong>. The lashes on your photo redraw in the new curl, and the editor shows the curl's angle and what it does.</li>
+<li><strong>Try CC, L or M</strong> if neither looks right, especially if your lids are hooded.</li>
+<li><strong>Save image.</strong> It saves your photo with the lash map, curl and thickness printed underneath, ready to show your lash artist.</li>
+</ol>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Before you book</h2>
+<ul class="check">
+<li>The curl you liked on your selfie: C, CC, D, L or M</li>
+<li>The lash map in mm, from your saved look</li>
+<li>Whether your lashes are straight or already curl</li>
+<li>If you wear glasses, say so: it can change the curl and length</li>
+</ul>
+</section>`;
+    },
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> the curl angles, notes and drawings come from the try-on's own code, so what you read matches what it draws on your photo. Curl names follow common lash supplier charts, but brands bend their lashes slightly differently. The advice on which curl suits which eye is common salon guidance, not a rule.</p>`,
+    cta: {
+      h: "See C and D curls on your selfie",
+      p: `Switch between all ${Object.keys(CURLS).length} curls on your own eyes, with ${LASH_STYLES.length} lash styles and lengths in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Try lash curls on my selfie",
+    },
+    faqs: [
+      {
+        q: "What is the difference between C curl and D curl lashes?",
+        a: `A C curl is an even, natural curve, about ${CURLS.C.angle}° from base to tip. A D curl bends further, about ${CURLS.D.angle}°, so it lifts the lashes higher and looks more dramatic. The same length looks a little shorter in a D curl because more of it goes up.`,
+      },
+      {
+        q: "Is C or D curl more natural?",
+        a: "C curl. It looks like well-curled natural lashes, which is why it's the most popular curl for everyday sets. J and B are even softer.",
+      },
+      {
+        q: "Does a D curl make lashes look shorter?",
+        a: "A little, from the side. A D curl turns more of the lash upwards, so it reaches less far out than a C curl of the same length. Many artists add about half a millimetre to a millimetre when switching from C to D.",
+      },
+      {
+        q: "Which curl is best for hooded eyes?",
+        a: "Usually L or M, not C or D. Their flat base carries the lash out from under the fold before it lifts. If your lid is only partly hooded, CC or D may give enough lift.",
+      },
+      {
+        q: "What is a CC curl?",
+        a: `CC sits between C and D, about ${CURLS.CC.angle}°. It gives more lift than C without the full curl of D, and it's a good pick if you can't decide between the two.`,
+      },
+      {
+        q: "Can I try C and D curls on my own eyes?",
+        a: `Yes. Lash Try-On lets you switch between all ${Object.keys(CURLS).length} curls on your own selfie for free, along with the lengths in millimetres, and save the look for your lash artist.`,
+      },
+    ],
+    related: [
+      ["/lash-map-guide/", "Lash maps by eye shape, with the curl to ask for"],
+      ["/lash-map-for-hooded-eyes/", "Lash map for hooded eyes: the L and M curls"],
+      ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume lashes"],
+      ["/lash-extension-styles/", `All ${LASH_STYLES.length} lash extension styles`],
+    ],
+  },
   {
     slug: "nail-colors-for-pale-skin",
     published: "2026-12-28",
@@ -363,7 +527,7 @@ ${d.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
 <li><strong>Pick Doll Eye</strong> from the lash menu. The lengths are drawn along your own lash line.</li>
 <li><strong>Compare it.</strong> Use <strong>See all styles</strong> to put Doll Eye next to Open Eye, Natural and Cat Eye on your eyes.</li>
 <li><strong>Change the map.</strong> Open the lash map editor and make any of the five points longer or shorter, 1 mm at a time. Taking 1 mm off the pupil gives a softer doll eye.</li>
-<li><strong>Try another curl.</strong> Switch to D for even more lift, back to C for a softer look, or to L or M for hooded eyes and monolids.</li>
+<li><strong>Try another curl.</strong> Switch to D for even more lift, back to C for a softer look, or to L or M for hooded eyes and monolids. Our <a href="/blog/c-curl-vs-d-curl-lashes/">C curl vs D curl</a> guide explains the difference.</li>
 <li><strong>Save image.</strong> It saves your photo with the lash map, curl and thickness printed underneath, ready to show your lash artist.</li>
 </ol>
 
