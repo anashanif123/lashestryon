@@ -198,6 +198,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [C curl vs D curl lashes](${SITE}/blog/c-curl-vs-d-curl-lashes/): the difference between C and D curl lash extensions, why D looks shorter, which curl suits each eye shape, and where CC, L and M fit
 - [Nail colors for your skin tone](${SITE}/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
 - [Best nail colors for pale skin](${SITE}/blog/nail-colors-for-pale-skin/): soft and deep nail colors for pale and fair skin, the right red and nude for each undertone, and how to try them on your hand
+- [Best nail colors for dark skin](${SITE}/blog/nail-colors-for-dark-skin/): brights, metallics, deep shades and brown nudes for dark and brown skin, the right red for each undertone, and how to try them on your hand
 - [Try nail designs on your hand](${SITE}/blog/try-nail-designs-on-your-hand/): how to try nail art designs, colours, finishes and shapes on a photo of your own hand, free in the browser, and what a try-on can't show
 - [Nail shapes for your hands](${SITE}/blog/nail-shapes-for-your-hands/): which nail shape suits short or long fingers, wide or narrow nail beds and busy hands, almond vs coffin, oval vs squoval
 
