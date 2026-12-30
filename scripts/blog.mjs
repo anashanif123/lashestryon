@@ -119,8 +119,8 @@ const shade = (name) => {
   if (!c) throw new Error(`Missing nail colour ${name}: update the pale skin post`);
   return c;
 };
-const shadeTable = (rows) => `<div class="table-scroll"><table>
-<thead><tr><th scope="col">Shade</th><th scope="col">Group in the try-on</th><th scope="col">Why it works on pale skin</th></tr></thead>
+const shadeTable = (rows, why = "Why it works on pale skin") => `<div class="table-scroll"><table>
+<thead><tr><th scope="col">Shade</th><th scope="col">Group in the try-on</th><th scope="col">${esc(why)}</th></tr></thead>
 <tbody>
 ${rows.map(([n, why]) => { const c = shade(n); return `<tr><td>${swatch(c.hex)}<strong>${esc(c.name)}</strong></td><td>${esc(c.group)}</td><td>${esc(why)}</td></tr>`; }).join("\n")}
 </tbody>
@@ -141,6 +141,29 @@ const PALE_DEEP = [
   ["Plum", "A deep purple, especially good on cool, pink skin"],
   ["Emerald", "A deep green that suits warm and olive-leaning fair skin"],
   ["Black", "The strongest contrast; try it matte or on short nails first"],
+];
+
+// Dark skin helpers for the "nail colors for dark skin" post: every shade must exist in src/lib/nailPalette.js.
+const DARK_BRIGHT_NOTES = {
+  "Hot pink": "A vivid pink that glows against brown and deep skin",
+  Gold: "Warm metallic shine that looks rich on deep skin, plain or as an accent nail",
+  "Milky white": "A soft white with strong contrast, cleaner than stark white",
+  Cobalt: "A bright, saturated blue that stands out without looking harsh",
+};
+if (BY_DEPTH.deep.some((n) => !DARK_BRIGHT_NOTES[n]) || Object.keys(DARK_BRIGHT_NOTES).length !== BY_DEPTH.deep.length) {
+  throw new Error("Deep-skin shades in nailPalette.js changed: update DARK_BRIGHT_NOTES");
+}
+const DARK_BRIGHT = [
+  ...BY_DEPTH.deep.map((n) => [n, DARK_BRIGHT_NOTES[n]]),
+  ["Tangerine", "A juicy orange, best on warm brown skin and in summer"],
+  ["Butter yellow", "A soft yellow that looks fresh on deep skin, where it can wash out fair skin"],
+];
+const DARK_DEEP = [
+  ["Burgundy", "A tonal wine red that looks rich rather than bold on deep skin"],
+  ["Plum", "A deep purple, especially good on cool brown skin"],
+  ["Emerald", "A jewel green that suits warm and olive-leaning brown skin"],
+  ["Navy", "A deep blue that reads softer than black"],
+  ["Black", "Glossy or matte, a classic that looks sleek on deep skin"],
 ];
 
 // Curl helpers for the "C curl vs D curl" post: angles and shapes come from CURLS and curlTurns in
@@ -180,6 +203,111 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "nail-colors-for-dark-skin",
+    published: "2026-12-30",
+    updated: "2026-12-30",
+    title: "Best Nail Colors for Dark Skin: Brights, Deep Shades and Nudes",
+    seoTitle: "Best Nail Colors for Dark and Brown Skin, by Undertone",
+    description:
+      "Best nail colors for dark and brown skin: brights, metallics, deep shades, the right red and nude for your undertone, and a free way to try them on your hand.",
+    ogTitle: "Best nail colors for dark skin: brights, deep shades and nudes",
+    lead:
+      "Dark and brown skin can carry almost any nail colour, but some shades glow and others look a little flat. Bright, saturated shades and metallics tend to stand out, deep shades give a rich, tonal look, and the right nude is usually a brown, not a beige. Here's what usually works on brown and deep skin, how your undertone changes the picks, how to choose a red and a nude, and how to see each shade on a photo of your own hand first.",
+    answer: `<p class="answer"><strong>The short answer:</strong> on dark and brown skin, brights, whites and metallics like ${joinAnd(DARK_BRIGHT.slice(0, 4).map(([n]) => n.toLowerCase()))} usually look best, because the contrast makes them glow. Deep shades like ${joinAnd(DARK_DEEP.slice(0, 3).map(([n]) => n.toLowerCase()))} look rich and polished. For a nude, pick a brown close to your own skin, like latte, mocha or espresso. Then let your undertone pick the details: golden and orange-based shades for warm skin, blue-based ones for cool skin. These are rules of thumb, not rules. The free <a href="/nails/">nail try-on</a> reads your skin from a photo of your hand and shows shades on your own nails.</p>`,
+    toc: [
+      ["why", "Why dark skin changes how polish looks"],
+      ["bright", "Brights, whites and metallics"],
+      ["deep", "Deep shades for a rich, tonal look"],
+      ["undertone", "Brown and deep skin with warm, cool or neutral undertones"],
+      ["red", "The best red for dark skin"],
+      ["nude", "Nudes for brown and dark skin"],
+      ["try", "Try the shades on your own hand"],
+    ],
+    body: () => `
+<h2 id="why">Why dark skin changes how polish looks</h2>
+<p>A nail colour always sits next to your skin, so how it looks depends on the contrast between the two. On brown and deep skin, light and bright shades stand out sharply, and dark shades sit close to the skin for a softer, tonal look. That's why a pale beige that looks neat on fair skin can look chalky on deep skin, and why a hot pink can look striking.</p>
+<p>Depth (how light or deep your skin is) is only half of it. Dark skin can be warm, cool or neutral underneath, just like any other skin. If you haven't worked out your undertone yet, our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> has three quick checks you can do with your hand.</p>
+
+<h2 id="bright">Brights, whites and metallics</h2>
+<p>Saturated colours are where deep skin shines. When the try-on reads your skin as deep, these are the extra picks it adds to your undertone's list, plus two more brights from the palette that work well:</p>
+${shadeTable(DARK_BRIGHT, "Why it works on dark skin")}
+<p>A gloss or jelly finish keeps brights looking juicy. Gold also works as one accent nail next to a deep shade; the party glitter look in the try-on (navy with gold glitter ring fingers) is one tap.</p>
+
+<h2 id="deep">Deep shades for a rich, tonal look</h2>
+<p>Dark shades don't give the high contrast they give on fair skin. Instead they look tonal and expensive, which is why they're a favourite for autumn and winter. These deep shades from the palette are good to try:</p>
+${shadeTable(DARK_DEEP, "Why it works on dark skin")}
+<p>A shimmer, metallic or cat eye finish helps a very dark shade show up against deep skin. The velvet cat eye look in the try-on puts a soft band of light over burgundy.</p>
+
+<h2 id="undertone">Brown and deep skin with warm, cool or neutral undertones</h2>
+<p>Undertone decides which version of a colour looks best. The try-on reads both from your photo, for example "warm undertone, deep", and its picks follow your undertone first. These are its picks for each one:</p>
+<h3>Brown or deep skin with a warm undertone</h3>
+<p>Skin with a golden, red-brown or copper glow, where gold jewellery usually looks best. Oranges, corals, warm browns and gold usually suit it.</p>
+${nailTable("warm")}
+<h3>Brown or deep skin with a cool undertone</h3>
+<p>Skin with a blue, ashy or rosy cast, where silver often looks best. Blue-based pinks, purples, blues and silver usually suit it.</p>
+${nailTable("cool")}
+<h3>Brown or deep skin with a neutral undertone</h3>
+<p>A mix of both, where gold and silver both look fine. Most shades on both lists work, and these sit in the middle:</p>
+${nailTable("neutral")}
+
+<h2 id="red">The best red for dark skin</h2>
+<p>Red looks great on deep skin. Pick it by undertone:</p>
+<ul>
+<li>${swatch(shade("Brick").hex)}<strong>Warm undertone:</strong> an orange-based red like brick, or coral for a brighter, summery red.</li>
+<li>${swatch(shade("Cherry").hex)}<strong>Cool undertone:</strong> a blue-based red like cherry, or berry for something deeper.</li>
+<li>${swatch(shade("Classic red").hex)}<strong>Neutral undertone:</strong> a true classic red, which sits between the two.</li>
+</ul>
+<p>For a darker red, burgundy and cherry mocha both look rich on brown and deep skin. In the try-on, the classic red and cherry mocha looks are one tap each.</p>
+
+<h2 id="nude">Nudes for brown and dark skin</h2>
+<p>Most "nude" polish is made for light skin, which is why a beige nude can look grey or chalky on deep skin. A nude for brown skin is a brown: aim for a shade close to your skin, or one step lighter or deeper.</p>
+<p>The try-on's nudes run from light to deep: ${NUDES.map((c) => `${swatch(c.hex)}${esc(c.name)}`).join(", ")}. On medium brown skin, start with ${esc(NUDES[2].name.toLowerCase())}; on deep skin, try ${esc(NUDES[3].name.toLowerCase())} and ${esc(NUDES[4].name.toLowerCase())}. If none is quite right, the try-on takes any custom colour, so you can match your own skin closely.</p>
+
+<h2 id="try">Try the shades on your own hand</h2>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand in soft daylight, fingers a little apart, or use the live camera.</li>
+<li>Open the <strong>Colour</strong> tab. Your picks sit at the top, under "Picks for your skin", with the undertone and depth it read.</li>
+<li>Try one bright shade, one deep shade and one nude from this guide, and save each one.</li>
+<li>Compare the saved looks side by side on your hand, then save the picture or send it to your nail tech.</li>
+</ol>
+<p>Dim or yellow indoor light can make deep skin read darker or warmer than it is, which changes both the skin reading and how shades look. Daylight near a window gives the most honest preview. It all runs in your browser, so your photo isn't uploaded anywhere.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> every shade named here is one of the colours in the nail try-on, and the undertone tables and bright shades use the same picks it shows under "Picks for your skin". The other shade choices for dark skin are our own suggestions based on common salon advice, not rules, and light can change how any colour looks on your hand.</p>`,
+    cta: {
+      h: "See these shades on your own nails",
+      p: "Upload a photo of your hand or use the live camera. Free, no sign-up, and your photo never leaves your device.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What nail color looks best on dark skin?",
+        a: "Saturated brights like hot pink, cobalt, tangerine and gold, and a soft milky white usually stand out most on dark skin. Deep shades like burgundy, plum and emerald give a rich, tonal look. Choose the exact shade by undertone: golden or orange-based for warm skin, blue-based for cool skin.",
+      },
+      {
+        q: "What nail colors look good on brown skin?",
+        a: "Brown skin suits most bright shades, gold, coral and orange-reds if it is warm, and berry, cobalt and purple if it is cool. Brown nudes like latte and mocha make an easy everyday choice.",
+      },
+      {
+        q: "What color red looks best on dark skin?",
+        a: "An orange-based red like brick suits a warm undertone, a blue-based red like cherry suits a cool undertone, and a true classic red suits a neutral undertone. Burgundy and cherry mocha are deeper reds that work on most dark skin.",
+      },
+      {
+        q: "What is the best nude nail color for dark skin?",
+        a: "A brown close to your own skin, or one step lighter or deeper. Beige nudes made for light skin can look grey on deep skin, so try latte, mocha or espresso instead, or match your skin with a custom colour.",
+      },
+      {
+        q: "How can I see which nail colors suit my dark skin?",
+        a: "Use the free nail try-on on lashtryon.com. It reads your undertone and skin depth from a photo of your hand, suggests shades, and shows any colour on your own nails so you can compare them side by side.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try colors on your hand"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/blog/nail-colors-for-pale-skin/", "Best nail colors for pale skin"],
+      ["/blog/try-nail-designs-on-your-hand/", "How to try nail designs on your hand online"],
+    ],
+  },
   {
     slug: "c-curl-vs-d-curl-lashes",
     published: "2026-12-29",
@@ -957,7 +1085,7 @@ ${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><
     body: () => `
 <h2 id="tone">Skin tone and undertone are different things</h2>
 <p>Skin tone, or depth, is how light or deep your skin is: fair, medium or deep. Undertone is the colour under the surface: warm (golden, peachy or yellow), cool (pink, red or bluish) or neutral (a mix of both). Two people with the same depth can have different undertones.</p>
-<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin. If your skin is fair, see our guide to the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a>.</p>
+<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin. If your skin is fair, see our guide to the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a>; if it is brown or deep, see the <a href="/blog/nail-colors-for-dark-skin/">best nail colors for dark skin</a>.</p>
 
 <h2 id="find">How to find your undertone from your hand</h2>
 <p>Three quick checks, all in daylight:</p>
@@ -1034,7 +1162,7 @@ ${nailTable("neutral")}
       ["/nails/", "Virtual nail try-on: try colors and designs on your hand"],
       ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands: which shape suits you"],
       ["/blog/nail-colors-for-pale-skin/", "Best nail colors for pale skin"],
-      ["/about/", "About Lash Try-On"],
+      ["/blog/nail-colors-for-dark-skin/", "Best nail colors for dark skin"],
     ],
   },
   {
