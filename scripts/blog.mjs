@@ -204,6 +204,158 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 
 const POSTS = [
   {
+    slug: "squirrel-lash-map",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    title: "Squirrel Lash Map: Lengths in mm, Squirrel vs Cat Eye, and Who It Suits",
+    seoTitle: "Squirrel Lash Map in mm: Lengths, Curl and Squirrel vs Cat Eye",
+    description:
+      "A squirrel lash map in mm, point by point: why the peak sits where the iris ends, squirrel vs cat eye vs fox eye, which eye shapes it suits, and how to try it.",
+    ogTitle: "Squirrel lash map: lengths in mm, squirrel vs cat eye, and who it suits",
+    lead:
+      "A squirrel set lifts the outer part of the eye without the long, swept corner of a cat eye. It all comes down to one point: the longest lashes sit where the iris ends, and the corner steps back down. Here's a squirrel lash map in millimetres, how it compares with a cat eye and a fox eye, which eye shapes it suits, and how to see it on your own eyes before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> a squirrel lash map is short from the inner corner to the pupil, peaks where the iris ends, then drops at the outer corner. A good starting point, and the one the Squirrel style in <a href="/">Lash Try-On</a> uses, is <span class="code">${esc(style("squirrel").map.join("-"))} mm</span> in a ${esc(style("squirrel").curl)} curl, 0.15 mm classic lashes. It suits round, downturned and almond eyes well, and with an L or M curl it works on hooded eyes too.</p>`,
+    toc: [
+      ["what", "What makes a lash map a squirrel"],
+      ["map", "A starting squirrel lash map in mm"],
+      ["compare", "Squirrel vs cat eye vs fox eye"],
+      ["shapes", "Which eye shapes suit a squirrel map"],
+      ["types", "Classic, hybrid, volume and clusters"],
+      ["try", "Try a squirrel map on your own eyes"],
+      ["artist", "What to agree with your lash artist"],
+    ],
+    body: () => {
+      const q = style("squirrel");
+      const c = style("cat-eye");
+      const f = style("fox-eye");
+      const points = ["Inner corner", "Iris start", "Pupil", "Iris end", "Outer corner"];
+      const notes = [
+        "Short, so the inner corner stays light and comfortable",
+        "Still short: the set stays soft across the inner half",
+        "Starts to build towards the outer third",
+        "Longest point: this is where the lift comes from",
+        "Steps back down, so the corner lifts instead of pulling out",
+      ];
+      const peak = Math.max(...q.map);
+      if (q.map.indexOf(peak) !== 3 || q.map[4] >= peak) throw new Error("Squirrel map no longer peaks at the iris end");
+      return `
+<h2 id="what">What makes a lash map a squirrel</h2>
+<p>A lash map gives one length at each of five points along your eye: the inner corner, where the iris starts, the pupil, where the iris ends and the outer corner. In a squirrel map the numbers stay short across the inner half, rise to their longest where the iris ends, then come down again at the very corner.</p>
+<p>That drop at the end is the whole difference from a cat eye. The length still sits towards the outside, so the eye looks lifted and a little longer, but the corner itself stays shorter, so the set looks soft rather than winged. In the try-on, the Squirrel style also sweeps its lashes slightly outwards, less than Cat Eye does.</p>
+
+<h2 id="map">A starting squirrel lash map in mm</h2>
+<p>This is the map behind the Squirrel style in the try-on. Its spec card reads <span class="code">${esc(spec("squirrel"))}</span>.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Point on the eye</th><th scope="col">Length</th><th scope="col">Why</th></tr></thead>
+<tbody>
+${q.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td><td>${notes[i]}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>The peak of ${peak} mm where the iris ends, ${peak - q.map[4]} mm longer than the outer corner, is what makes it read as a squirrel. These are starting lengths, not rules. Your lash artist will fit them to the length and strength of your own lashes, and may move every number down by 1 mm if your natural lashes are short or fine.</p>
+<p>Find the end of the iris with your eyes open and looking straight ahead. If the peak is placed with the eyes closed, it can land too close to the corner, and then the set looks like a cat eye instead.</p>
+
+<h2 id="compare">Squirrel vs cat eye vs fox eye</h2>
+<p>All three put the length towards the outside of the eye. They differ in where the longest lash sits and how long the corner is.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Style</th><th scope="col">What it looks like</th><th scope="col">Spec card</th></tr></thead>
+<tbody>
+<tr><td><strong>Squirrel</strong></td><td>${esc(q.blurb)}</td><td><span class="code">${esc(spec("squirrel"))}</span></td></tr>
+<tr><td><strong>Cat Eye</strong></td><td>${esc(c.blurb)}</td><td><span class="code">${esc(spec("cat-eye"))}</span></td></tr>
+<tr><td><strong>Fox Eye</strong></td><td>${esc(f.blurb)}</td><td><span class="code">${esc(spec("fox-eye"))}</span></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Squirrel</strong> peaks at ${peak} mm where the iris ends and drops to ${q.map[4]} mm at the corner. Lift without a wing: the softest of the three.</li>
+<li><strong>Cat eye</strong> keeps building to ${c.map[4]} mm at the outer corner, so the eye looks longer, a bit like winged eyeliner. See our <a href="/blog/cat-eye-lash-map/">cat eye lash map</a>.</li>
+<li><strong>Fox eye</strong> goes furthest, ${f.map[4]} mm at the corner with a strong outward sweep, for a sharp, snatched look.</li>
+</ul>
+<p>If you like the idea of a cat eye but worry it will look too dramatic, or it pulls your eye down, a squirrel map is usually the one to try first.</p>
+
+<h2 id="shapes">Which eye shapes suit a squirrel map</h2>
+<p>These match the starting points in our <a href="/lash-map-guide/">lash maps by eye shape</a> guide:</p>
+<ul>
+<li><strong>Round eyes:</strong> one of the best picks. Length past the iris draws the eye outwards, so it looks longer, without a heavy corner. See the <a href="/lash-map-for-round-eyes/">lash map for round eyes</a>.</li>
+<li><strong>Downturned eyes:</strong> a good choice, because the corner is shorter than the point before it, so the lashes lift the outer third instead of following the slope down. A CC or D curl helps. See the <a href="/lash-map-for-downturned-eyes/">lash map for downturned eyes</a>.</li>
+<li><strong>Almond eyes:</strong> keeps the natural lift of an almond eye and adds a little length, softer than a cat eye. See the <a href="/lash-map-for-almond-eyes/">lash map for almond eyes</a>.</li>
+<li><strong>Hooded eyes:</strong> works better than a full cat eye, because the longest lash sits before the corner, where the fold hides it less. Ask for an L or M curl so the lashes clear the fold. See the <a href="/lash-map-for-hooded-eyes/">lash map for hooded eyes</a>.</li>
+<li><strong>Monolid eyes:</strong> the curl matters more than the map. With an L or M curl, a squirrel map adds lift at the outer third. See the <a href="/lash-map-for-monolid-eyes/">lash map for monolid eyes</a>.</li>
+<li><strong>Upturned eyes:</strong> you already have lift at the corner, so a squirrel map can make it stronger. A natural or <a href="/blog/doll-eye-lash-map/">doll eye</a> map keeps it more balanced.</li>
+</ul>
+<p>Close-set eyes also tend to suit a squirrel or cat eye, because length towards the outside makes the eyes look further apart. Not sure which shape you have? When you add a selfie, Lash Try-On reads your eye shape and suggests styles to start with.</p>
+
+<h2 id="types">Classic, hybrid, volume and clusters</h2>
+<p>"Squirrel" describes where the length goes, not how many lashes are in each fan, so you can have it in any lash type:</p>
+<ul>
+<li><strong>Classic squirrel:</strong> one extension on each natural lash. This is how the Squirrel style starts in the try-on, at 0.15 mm.</li>
+<li><strong>Volume squirrel:</strong> open the lash map editor on Squirrel and change the type to 3D or 5D. The try-on switches to a finer lash that's safe for that fan size, 0.10 mm for 3D and 0.07 mm for 5D, and keeps the same squirrel lengths.</li>
+<li><strong>Hybrid squirrel:</strong> start from the Hybrid style, a mix of classic lashes and light 3D fans, and set the lengths to ${esc(q.map.join("-"))} mm in the lash map editor. Our <a href="/blog/hybrid-lash-map/">hybrid lash map</a> post explains the mix.</li>
+<li><strong>DIY clusters:</strong> the same idea works with five clusters per eye. Keep the inner two short, put the longest cluster above the end of the iris, and use a shorter one at the corner. The try-on draws salon-style extensions rather than clusters, but the map itself carries over.</li>
+</ul>
+<p>For what 2D, 3D and 5D mean, see <a href="/classic-vs-hybrid-vs-volume-lashes/">classic vs hybrid vs volume lashes</a>.</p>
+
+<h2 id="try">Try a squirrel map on your own eyes</h2>
+<ol class="steps">
+<li><strong>Add a selfie.</strong> Face the camera straight on, eyes open, in soft daylight. The try-on sizes the lashes in millimetres from your iris.</li>
+<li><strong>Pick Squirrel</strong> from the lash menu. The lengths are drawn along your own lash line.</li>
+<li><strong>Compare it.</strong> Use <strong>See all styles</strong> to put Squirrel next to Cat Eye, Fox Eye and Natural on your eyes.</li>
+<li><strong>Change the map.</strong> Open the lash map editor and make any of the five points longer or shorter, 1 mm at a time. Adding 1 mm to the outer corner moves it towards a cat eye; taking 1 mm off the peak makes it softer.</li>
+<li><strong>Try another curl.</strong> Switch to CC or D for more lift at the outer third, or to L or M for hooded eyes and monolids. Our <a href="/blog/c-curl-vs-d-curl-lashes/">C curl vs D curl</a> guide explains the difference.</li>
+<li><strong>Save image.</strong> It saves your photo with the lash map, curl and thickness printed underneath, ready to show your lash artist.</li>
+</ol>
+
+<h2 id="artist">What to agree with your lash artist</h2>
+<p>A saved look gives your artist the exact map. Also tell them how much lift you want at the outer third, and whether you'd rather keep the corner soft or move a little towards a cat eye. If your natural lashes are short or fine, they may suggest a shorter peak so the set stays healthy.</p>
+
+<section class="panel" aria-labelledby="checklist-h">
+<h2 id="checklist-h">Your squirrel set, in one note</h2>
+<ul class="check">
+<li>The lash map in mm, from your saved look</li>
+<li>How bold: squirrel for soft lift, cat eye or fox eye for a longer corner</li>
+<li>Lash type: classic, hybrid or volume</li>
+<li>Curl and thickness from the spec card</li>
+</ul>
+</section>`;
+    },
+    cta: {
+      h: "See a squirrel map on your selfie",
+      p: `Try Squirrel, Cat Eye, Fox Eye and the other ${LASH_STYLES.length - 3} styles on your own eyes, in real millimetres. Free, no sign-up, and your photo never leaves your phone.`,
+      btn: "Try squirrel lashes",
+      style: "squirrel",
+    },
+    faqs: [
+      {
+        q: "What is a squirrel lash map?",
+        a: `A squirrel lash map stays short across the inner half of the eye, peaks where the iris ends and drops again at the outer corner. That lifts the outer third without a long, winged corner. A common starting point is ${style("squirrel").map.join("-")} mm in a ${style("squirrel").curl} curl.`,
+      },
+      {
+        q: "What lengths are used for squirrel lashes?",
+        a: `Often around ${style("squirrel").map[0]} mm at the inner corner, ${style("squirrel").map[3]} mm where the iris ends and ${style("squirrel").map[4]} mm at the outer corner. Your lash artist will adjust the lengths to what your natural lashes can hold.`,
+      },
+      {
+        q: "What's the difference between squirrel and cat eye lashes?",
+        a: `Both put the length towards the outside. A cat eye keeps building to the corner, ${style("cat-eye").map.join("-")} mm, so the eye looks longer and winged. A squirrel peaks before the corner, ${style("squirrel").map.join("-")} mm, so you get lift with a softer, shorter corner.`,
+      },
+      {
+        q: "Which eye shapes suit squirrel lashes?",
+        a: "Round, downturned and almond eyes suit a squirrel map well, because it adds lift at the outer third without dragging the corner down. On hooded eyes and monolids, pair it with an L or M curl so the lashes clear the lid.",
+      },
+      {
+        q: "Are squirrel lashes good for hooded eyes?",
+        a: "Usually better than a cat eye, because the longest lash sits before the corner, where the fold hides it less. Ask for an L or M curl so the lashes lift clear of the fold.",
+      },
+      {
+        q: "Can I try a squirrel lash map on my own eyes?",
+        a: "Yes. Lash Try-On has a Squirrel style you can try on your own selfie for free, compare with Cat Eye and Fox Eye, change in millimetres and save for your lash artist.",
+      },
+    ],
+    related: [
+      ["/blog/cat-eye-lash-map/", "Cat eye lash map: lengths, curl and who it suits"],
+      ["/lash-map-for-round-eyes/", "Lash map for round eyes"],
+      ["/lash-map-for-downturned-eyes/", "Lash map for downturned eyes"],
+      ["/lash-extension-styles/", `All ${LASH_STYLES.length} lash extension styles`],
+    ],
+  },
+  {
     slug: "nail-colors-for-dark-skin",
     published: "2026-12-30",
     updated: "2026-12-30",
@@ -1365,7 +1517,7 @@ ${c.map.map((v, i) => `<tr><td><strong>${points[i]}</strong></td><td>${v} mm</td
 </tbody>
 </table></div>
 <ul>
-<li><strong>Squirrel</strong> is the softer option. It peaks where the iris ends and then drops back at the outer corner, so you get lift without a long, swept corner.</li>
+<li><strong>Squirrel</strong> is the softer option (see our <a href="/blog/squirrel-lash-map/">squirrel lash map</a>). It peaks where the iris ends and then drops back at the outer corner, so you get lift without a long, swept corner.</li>
 <li><strong>Fox Eye</strong> is the bolder one. The outer corner goes to 14 mm and the lashes sweep further outwards, for a snatched look.</li>
 <li><strong>Doll Eye</strong> is longest at the pupil instead (see our <a href="/blog/doll-eye-lash-map/">doll eye lash map</a>). If you're torn between a cat eye and a doll eye, try both on your selfie: one stretches the eye outwards, the other makes it look rounder and more open.</li>
 </ul>

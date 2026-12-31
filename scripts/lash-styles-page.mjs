@@ -21,6 +21,7 @@ const DEEPER = {
   "cat-eye": ["/blog/cat-eye-lash-map/", "Cat eye lash map"],
   "doll-eye": ["/blog/doll-eye-lash-map/", "Doll eye lash map"],
   "open-eye": ["/blog/doll-eye-lash-map/#open", "Doll eye vs open eye"],
+  squirrel: ["/blog/squirrel-lash-map/", "Squirrel lash map"],
   wispy: ["/blog/wispy-lash-map/", "Wispy lash map"],
   hybrid: ["/blog/hybrid-lash-map/", "Hybrid lash map"],
   volume: ["/classic-vs-hybrid-vs-volume-lashes/", "Classic vs hybrid vs volume"],
