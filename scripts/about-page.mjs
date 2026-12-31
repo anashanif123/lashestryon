@@ -194,6 +194,7 @@ ${FACTS.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
 - [Wispy lash map](${SITE}/blog/wispy-lash-map/): a wispy lash map in mm, spike lengths and where to place spikes for each eye shape
 - [Cat eye lash map](${SITE}/blog/cat-eye-lash-map/): a cat eye lash map in mm, softer and bolder versions, and which eye shapes it suits
 - [Doll eye lash map](${SITE}/blog/doll-eye-lash-map/): a doll eye lash map in mm, the softer open eye map, doll eye vs cat eye, and which eye shapes it suits
+- [Squirrel lash map](${SITE}/blog/squirrel-lash-map/): a squirrel lash map in mm, why the peak sits where the iris ends, squirrel vs cat eye vs fox eye, and which eye shapes it suits
 - [Hybrid lash map](${SITE}/blog/hybrid-lash-map/): a hybrid lash map in mm, how classic lashes and fans are mixed, and cat eye or doll eye hybrids
 - [C curl vs D curl lashes](${SITE}/blog/c-curl-vs-d-curl-lashes/): the difference between C and D curl lash extensions, why D looks shorter, which curl suits each eye shape, and where CC, L and M fit
 - [Nail colors for your skin tone](${SITE}/blog/nail-colors-for-skin-tone/): which nail colors suit warm, cool and neutral undertones, and how to tell your undertone from your hand
