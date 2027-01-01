@@ -166,6 +166,33 @@ const DARK_DEEP = [
   ["Black", "Glossy or matte, a classic that looks sleek on deep skin"],
 ];
 
+// "What color nails should I get" helpers: every shade and look must exist in src/lib/nailPalette.js.
+const lookName = (id) => {
+  const l = NAIL_LOOKS.find((x) => x.id === id);
+  if (!l) throw new Error(`Missing nail look ${id}: update the what-color post`);
+  return l.name;
+};
+const WHICH_QUIZ = [
+  ["Something safe for work", ["Ballet pink", "Milky white", "Nude"], "milky-french"],
+  ["A classic that never dates", ["Classic red", "Cherry", "Burgundy"], "classic-red"],
+  ["A soft, clean look", ["Strawberry milk", "Rose", "Milky white"], "glazed-donut"],
+  ["Something cosy for winter", ["Burgundy", "Cherry mocha", "Plum"], "cherry-mocha"],
+  ["Fresh colour for spring", ["Lilac", "Baby blue", "Sage"], "sage-moon"],
+  ["Bright and fun for summer", ["Coral", "Tangerine", "Hot pink"], "butter"],
+  ["Bold and edgy", ["Black", "Navy", "Emerald"], "matte-black"],
+  ["A bit of sparkle for a party", ["Navy", "Gold", "Silver"], "party-glitter"],
+];
+const WHICH_WINTER = ["Burgundy", "Cherry mocha", "Plum", "Navy", "Emerald"];
+const WHICH_SAFE = [
+  ["Milky white", "Soft and clean, and less stark than pure white"],
+  ["Nude", "Close to many skin tones, so it reads as neat bare nails"],
+  ["Ballet pink", "A sheer pink that hides chips and regrowth well"],
+  ["Classic red", "A true red that suits most undertones and outfits"],
+  ["Black", "Goes with any colour, glossy or matte"],
+];
+for (const n of [...WHICH_QUIZ.flatMap(([, s]) => s), ...WHICH_WINTER, ...WHICH_SAFE.map(([n]) => n)]) shade(n);
+WHICH_QUIZ.forEach(([, , l]) => lookName(l));
+
 // Curl helpers for the "C curl vs D curl" post: angles and shapes come from CURLS and curlTurns in
 // src/lib/lashStyles.js, the same ones the try-on uses to draw lashes on the photo.
 const CURL_LEN = 11;
@@ -203,6 +230,128 @@ article h2{margin-top:1.4em}article .panel h2,article .cta h2,article .faq h2{ma
 // ---------- Posts ----------
 
 const POSTS = [
+  {
+    slug: "what-color-nails-should-i-get",
+    published: "2027-01-01",
+    updated: "2027-01-01",
+    title: "What Color Nails Should I Get? How to Pick Your Next Shade",
+    seoTitle: "What Color Nails Should I Get? A Quick Guide to Picking a Shade",
+    description:
+      "What color nails should you get? Pick by occasion, season, skin undertone, nail length and how long you need it to last, then try your top three on your hand.",
+    ogTitle: "What color nails should I get? How to pick your next shade",
+    lead:
+      "Standing in front of a wall of polish with no idea what to pick is normal. It gets easier if you answer a few quick questions in order: what the nails are for, what time of year it is, what your skin's undertone is, how long your nails are and how long the colour has to last. Here's how each one narrows it down, a table you can use like a quiz, and how to see your top three on a photo of your own hand before you book.",
+    answer: `<p class="answer"><strong>The short answer:</strong> if you can't decide, go with a shade that works almost anywhere: ${joinAnd(WHICH_SAFE.map(([n]) => n.toLowerCase()))}. To choose something with more personality, pick by occasion first, then season, then let your undertone choose the version: golden and orange-based shades for warm skin, blue-based ones for cool skin. Narrow it to three, then see them on your own hand in the free <a href="/nails/">nail try-on</a>.</p>`,
+    toc: [
+      ["quiz", "Quick picks: if you want this, try that"],
+      ["occasion", "Start with what the nails are for"],
+      ["season", "Match the season"],
+      ["undertone", "Let your undertone pick the version"],
+      ["length", "Think about length and shape"],
+      ["last", "How long does it need to last?"],
+      ["safe", "Shades that go with everything"],
+      ["try", "Still stuck? Try your top three"],
+    ],
+    body: () => `
+<h2 id="quiz">Quick picks: if you want this, try that</h2>
+<p>Find the line that sounds most like you. Every shade and look here is in the nail try-on, so you can check it on your hand straight after.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">If you want…</th><th scope="col">Try these shades</th><th scope="col">Ready-made look to start from</th></tr></thead>
+<tbody>
+${WHICH_QUIZ.map(([want, shades, look]) => `<tr><td><strong>${esc(want)}</strong></td><td>${shades.map((n) => `${swatch(shade(n).hex)}${esc(n)}`).join(", ")}</td><td>${esc(lookName(look))}</td></tr>`).join("\n")}
+</tbody>
+</table></div>
+
+<h2 id="occasion">Start with what the nails are for</h2>
+<p>This narrows things down fastest, because it decides how loud the colour can be.</p>
+<ul>
+<li><strong>Work, an interview or every day:</strong> soft, clean shades like ballet pink, milky white, nude or rose. They look neat in any setting and don't clash with your clothes.</li>
+<li><strong>A date, a party or a night out:</strong> a classic red, cherry or burgundy, or a dark base with one sparkly accent nail. The party glitter look in the try-on puts gold glitter on the ring fingers over navy.</li>
+<li><strong>A holiday or a summer event:</strong> brights like coral, tangerine, hot pink or lime, which look best against a little sun.</li>
+<li><strong>A wedding:</strong> as a guest, a soft pink, rose or a milky French is easy to match with any outfit. If you're the bride, the milky French and glazed donut looks are good starting points to show your nail tech.</li>
+</ul>
+
+<h2 id="season">Match the season</h2>
+<p>Seasons are only a habit, not a rule, but they're a quick way to pick when you have no other idea.</p>
+<ul>
+<li><strong>Winter (right now):</strong> deep, rich shades like ${joinAnd(WHICH_WINTER.map((n) => n.toLowerCase()))}. The velvet cat eye and cherry mocha looks are one tap each.</li>
+<li><strong>Spring:</strong> soft pastels like lilac, baby blue, sage and butter yellow.</li>
+<li><strong>Summer:</strong> brights like coral, tangerine, hot pink and lime, or a clean milky white.</li>
+<li><strong>Autumn:</strong> warm, earthy shades like brick, mocha, emerald and burgundy.</li>
+</ul>
+
+<h2 id="undertone">Let your undertone pick the version</h2>
+<p>Once you know you want "a red" or "a pink", your skin's undertone helps pick which one. Look at the veins on your wrist in daylight: greenish usually means warm, blue or purple usually means cool, and a mix means neutral. Our guide to <a href="/blog/nail-colors-for-skin-tone/">nail colors for your skin tone</a> has more ways to check.</p>
+<ul>
+<li><strong>Warm undertone:</strong> golden and orange-based shades, like ${nailList("warm", 5)}.</li>
+<li><strong>Cool undertone:</strong> blue-based shades, like ${nailList("cool", 5)}.</li>
+<li><strong>Neutral undertone:</strong> most shades work, and these sit in the middle: ${nailList("neutral", 5)}.</li>
+</ul>
+<p>How light or deep your skin is matters too, mostly for nudes, where the aim is a shade close to your own skin. See the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a> and the <a href="/blog/nail-colors-for-dark-skin/">best nail colors for dark skin</a>. The try-on reads both your undertone and depth from a photo of your hand and lists its picks at the top of the Colour tab.</p>
+
+<h2 id="length">Think about length and shape</h2>
+<ul>
+<li><strong>Short nails:</strong> dark shades like burgundy, navy or black look sleek and neat when they're short. A nude close to your skin makes short nails look a little longer.</li>
+<li><strong>Long nails:</strong> carry almost anything, including nail art like French tips, chrome or marble. Very bright or very dark shades look bolder the longer the nail.</li>
+<li><strong>Shape:</strong> a soft almond or oval suits most colours. Sharp shapes like stiletto and coffin make bold shades look even bolder. See <a href="/blog/nail-shapes-for-your-hands/">which nail shape suits your hands</a>.</li>
+</ul>
+
+<h2 id="last">How long does it need to last?</h2>
+<p>If you won't be back at the salon for a while, or you do your own nails, pick a shade that forgives chips and growth. Sheer and milky shades like ballet pink, strawberry milk and milky white hide small chips and the gap at the cuticle well. Dark shades and brights show every chip, so they look best when you can touch them up. A matte finish also shows wear faster than a gloss.</p>
+
+<h2 id="safe">Shades that go with everything</h2>
+<p>If the nails have to work with every outfit for the next two weeks, these are the safest picks from the palette:</p>
+${shadeTable(WHICH_SAFE, "Why it goes with everything")}
+
+<h2 id="try">Still stuck? Try your top three</h2>
+<p>A shade in the bottle, or on someone else's hand online, can look very different on yours. The quickest way to decide is to see your shortlist on your own nails:</p>
+<ol class="steps">
+<li>Open the <a href="/nails/">nail try-on</a> and add a photo of the back of your hand in soft daylight, or use the live camera.</li>
+<li>Check the picks for your skin at the top of the <strong>Colour</strong> tab, and tap any shade from this guide.</li>
+<li>Try a finish (gloss, matte, jelly, pearl, shimmer or metallic) and a shape, or start from a ready-made look.</li>
+<li>Save your top three, compare them side by side on your hand, then keep the picture or send it to your nail tech.</li>
+</ol>
+<p>It's free, needs no sign-up, and runs in your browser, so your photo isn't uploaded anywhere. For nail art ideas, see <a href="/blog/try-nail-designs-on-your-hand/">how to try nail designs on your hand</a>.</p>`,
+    howMade: `<p class="how-made"><strong>How this guide was made:</strong> every shade and ready-made look named here is one of the options in the nail try-on, and the undertone lists use the same picks it shows under "Picks for your skin". The advice on occasions, seasons and length is our own, based on common salon advice, not rules.</p>`,
+    cta: {
+      h: "Pick your next shade on your own hand",
+      p: "Upload a photo of your hand or use the live camera, try any shade, finish or shape, and compare your favourites. Free, no sign-up, and your photo never leaves your device.",
+      btn: "Open the nail try-on",
+      href: "/nails/",
+    },
+    faqs: [
+      {
+        q: "What color nails should I get if I can't decide?",
+        a: "Pick a shade that works almost anywhere, like a milky white, a nude close to your skin, a soft ballet pink or a classic red. Or narrow it down by occasion and season, choose three, and compare them on a photo of your own hand in a nail try-on.",
+      },
+      {
+        q: "What nail color goes with everything?",
+        a: "Milky white, a nude close to your skin tone, ballet pink, classic red and black are the easiest shades to wear with any outfit. Nudes and milky shades are the most low-key; red and black make more of a statement but still go with most colours.",
+      },
+      {
+        q: "What nail color should I get for winter?",
+        a: "Deep, rich shades are the usual winter picks: burgundy, cherry mocha, plum, navy and emerald. A cat eye or shimmer finish over a dark shade also looks festive.",
+      },
+      {
+        q: "What nail color lasts the longest without looking chipped?",
+        a: "Sheer and milky shades like ballet pink, strawberry milk and milky white hide small chips and regrowth best. Dark shades and brights show chips sooner, and matte finishes show wear faster than gloss.",
+      },
+      {
+        q: "How do I know which nail color suits my skin?",
+        a: "Check your undertone: golden and orange-based shades usually suit warm skin, blue-based shades suit cool skin, and most shades suit neutral skin. The free nail try-on on lashtryon.com reads your undertone from a photo of your hand and suggests shades.",
+      },
+      {
+        q: "Can I try nail colors on my own hand before my appointment?",
+        a: "Yes. The free nail try-on on lashtryon.com shows any colour, finish, shape and nail art on a photo of your hand or on the live camera, and lets you save and compare looks to show your nail tech.",
+      },
+    ],
+    related: [
+      ["/nails/", "Virtual nail try-on: try colors on your hand"],
+      ["/blog/nail-colors-for-skin-tone/", "Nail colors for your skin tone"],
+      ["/blog/nail-shapes-for-your-hands/", "Nail shapes for your hands"],
+      ["/blog/try-nail-designs-on-your-hand/", "How to try nail designs on your hand online"],
+    ],
+  },
   {
     slug: "squirrel-lash-map",
     published: "2026-12-31",
@@ -1237,7 +1386,7 @@ ${SHAPE_GUIDE.map((s) => `<tr><td><strong>${esc(shapeName(s.id))}</strong></td><
     body: () => `
 <h2 id="tone">Skin tone and undertone are different things</h2>
 <p>Skin tone, or depth, is how light or deep your skin is: fair, medium or deep. Undertone is the colour under the surface: warm (golden, peachy or yellow), cool (pink, red or bluish) or neutral (a mix of both). Two people with the same depth can have different undertones.</p>
-<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin. If your skin is fair, see our guide to the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a>; if it is brown or deep, see the <a href="/blog/nail-colors-for-dark-skin/">best nail colors for dark skin</a>.</p>
+<p>Most advice on nail colour for your skin tone is really about undertone. Depth matters most for nudes, where the aim is a shade close to your skin. If your skin is fair, see our guide to the <a href="/blog/nail-colors-for-pale-skin/">best nail colors for pale skin</a>; if it is brown or deep, see the <a href="/blog/nail-colors-for-dark-skin/">best nail colors for dark skin</a>. If you're still choosing between shades, our guide on <a href="/blog/what-color-nails-should-i-get/">what color nails to get</a> also looks at occasion, season and nail length.</p>
 
 <h2 id="find">How to find your undertone from your hand</h2>
 <p>Three quick checks, all in daylight:</p>
